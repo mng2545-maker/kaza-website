@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 480">
+<defs>
+ <g id="cloud" fill="#ffffff"><path d="M0 0c2-16 21-23 36-18 12-39 79-40 85 3Q152-23 158 0Z"/><path d="M-27 7H82v3H-27zm124 0h81v3H97z"/></g>
+ <path id="birds" fill="none" stroke="#223552" stroke-linecap="round" stroke-width="3" d="M0 0Q12-2 20 7 26-6 40-7m12 24q10-1 14 7 5-10 14-10M116-12q9 0 12 5 2-8 12-9"/>
+</defs>
+<circle cx="855" cy="125" r="104" fill="#ffffff"/>
+<use href="#cloud" x="242" y="116"/><use href="#cloud" transform="translate(1152 75) scale(.72)"/>
+<use href="#birds" x="458" y="66"/><use href="#birds" transform="translate(991 101) scale(.72)"/>
+</svg>

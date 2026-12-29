@@ -1,0 +1,112 @@
+/* St. Louis correspondence */
+.envelope {
+  --edge: clamp(32px,3.5vw,64px);
+  box-shadow: 0 2px 0 var(--rule), 0 24px 54px #0a122052;
+  min-width: 0;
+}
+.envelope form, .envelope #proof { padding:var(--edge) }
+.envelope form { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 32px }
+.envelope .salute, .envelope #proof h2 {
+  width:max-content;
+  font:600 clamp(44px,4.7vw,78px)/1 Caveat, cursive;
+  letter-spacing:-.04em;
+  rotate:-4deg;
+  margin:0 0 4px;
+}
+.envelope .postage { right:5%; top:calc(.7 * var(--edge)); width:16%; pointer-events:none; rotate:6deg }
+.postage .stamp {
+  position:static;
+  width:100%;
+  rotate:0deg;
+  opacity:1;
+  filter:drop-shadow(0 1px 1px #141f3120);
+  mask:radial-gradient(circle at left,transparent 5%,#000 6%) left/52% 8.333% repeat-y,
+       radial-gradient(circle at right,transparent 5%,#000 6%) right/52% 8.333% repeat-y;
+}
+.postage .cancel { width:147%; right:54%; top:25%; opacity:.7; rotate:-19deg }
+.envelope legend { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+.envelope fieldset { margin:0; min-width:0 }
+.envelope .seg { width:max-content; gap:24px }
+.envelope .seg span {
+  font-size:clamp(16px,1.48vw,24px);
+  border:0;
+  border-radius:0;
+  padding:0;
+  position:relative;
+  color:var(--soft);
+  letter-spacing:-.035em;
+}
+.envelope .seg :checked + span, .envelope .seg label:hover span { color:var(--navy); background:transparent }
+.seg span::after {
+  content:"";
+  position:absolute;
+  inset:auto -3px 0;
+  height:7px;
+  background:var(--slate);
+  clip-path:polygon(0 64%,15% 32%,42% 6%,78% 12%,97% 37%,100% 70%,72% 52%,35% 74%,2% 100%);
+  transform-origin:left;
+  transform:scaleX(0);
+}
+.seg :checked + span::after { transform:scaleX(1) }
+.envelope .f { min-width:0 }
+.envelope .f label, .envelope #proof dt {
+  display:block;
+  font-size:14px;
+  font-weight:500;
+  color:var(--soft);
+}
+.envelope .f :is(input,select,textarea), .envelope #proof dd {
+  font-size:clamp(17px,1.4vw,23px);
+  min-width:0;
+  letter-spacing:-.02em;
+  border-color:#8092aa;
+  padding:6px 0;
+}
+.envelope .f :focus { border-color:var(--navy) }
+.envelope .f [aria-invalid=true] { border-color:var(--steel); box-shadow:0 1px var(--steel) }
+.envelope .f :is(input,textarea)::placeholder { color:#5c6b80 }
+.dispatch { display:flex; align-items:center; gap:18px; margin-top:4px }
+.dispatch .preview-note { text-wrap:balance; flex:1; max-width:17em; font-size:13px; line-height:1.4 }
+.envelope #msg { color:var(--steel); font-size:15px }
+.envelope #proof dl { margin:65px 0 0 }
+.envelope #proof dd { border-bottom:1px solid #8092aa; margin:0 0 18px }
+.envelope #proof p { font-size:14px; padding:2px 0 16px }
+@media (max-width:1150px) {
+  .dispatch { gap:14px }
+  .envelope #send { padding-inline:19px; font-size:15px }
+}
+@media (max-width:620px) {
+  .envelope { --edge:5.5vw }
+  .envelope form, .envelope #proof { padding-block:32px 24px }
+  .envelope form { grid-template-columns:minmax(0,1fr); gap:16px }
+  .envelope .postage { top:23px; width:18% }
+  .dispatch { flex-direction:column; align-items:stretch; gap:12px }
+  .dispatch .preview-note { text-align:center; max-width:none }
+  .envelope #proof dl { margin-top:40px }
+}
+@media (max-width:365px) {
+  .envelope .salute, .envelope #proof h2 { font-size:36px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .seg span::after { transition:transform .43s var(--ease) }
+  .postage .cancel { animation:postmark .42s .85s var(--ease) both }
+  .envelope:has(#proof:not([hidden])) .cancel { animation:frank .55s .22s var(--ease) both }
+  @keyframes frank {
+    from { opacity:0; transform:translateY(-26px) scale(1.55) }
+    50% { opacity:.95; transform:scale(.95) }
+  }
+  .envelope #proof dd { animation:write-in .6s var(--ease) both }
+  .envelope #proof dd:nth-of-type(2) { animation-delay:.07s }
+  .envelope #proof dd:nth-of-type(3) { animation-delay:.14s }
+  .envelope #proof dd:nth-of-type(4) { animation-delay:.21s }
+  @keyframes write-in { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+}
+/* Match the two address rows so the card stays put while changing roles. */
+.envelope .f textarea { min-height:131px; resize:vertical }
+.post-title p { text-wrap:balance }
+@media (max-width:620px) {
+  .envelope .f textarea { min-height:125px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .envelope * { transition:none }
+}

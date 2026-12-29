@@ -1,0 +1,48 @@
+/* The two skyline prints share one drawing. Its fragment lights the windows. */
+.city-scene{position:relative;isolation:isolate}
+.city-scene::before,.print .evening{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.city-scene::before{content:"";background:linear-gradient(var(--navy) 0%,var(--steel) 85%);z-index:-1}
+.city-scene.dusk::before,.dusk .evening{opacity:1}
+.dusk .print>img:first-child{opacity:0}
+.dusk .horizon{color:var(--white)}
+.dusk .lights rect{stroke:var(--white);stroke-width:2}
+.sky-tools{display:flex;align-items:center;justify-content:center;gap:18px}
+.lights{border:none;cursor:pointer;padding:10px 0;background:none;color:inherit;display:none}
+.js .lights{display:block}
+.lights svg{display:block;width:48px;fill:currentColor}
+.dusk .lights circle{transform:translateX(22px);fill:var(--white)}
+.dusk .lights rect{fill:var(--steel)}
+.dusk .lights path{transform:translateX(-22px);fill:var(--highlight)}
+.horizon p{max-width:26em;text-wrap:balance}
+.plans li{position:relative}
+.plans li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--navy)}
+.plans li:first-child::before{background:var(--slate);box-shadow:0 0 0 5px var(--tint)}
+/* The ticket stub stays legible even on a phone. */
+.posters button{container-type:inline-size;color:var(--navy);border:clamp(4px,.55vw,10px) solid var(--white)}
+.posters button[aria-pressed=true]{cursor:pointer}
+.posters button img{height:75%;object-position:center}
+.posters button:nth-child(2){background:var(--ice);border-color:var(--ice)}
+.posters button:nth-child(3){background:#94afd2;border-color:#94afd2}
+.ticket{display:grid;height:25%;align-items:center;grid-template-columns:1fr auto;grid-template-rows:auto auto;padding:2% 4% 1%;font:600 3.9cqw/1 var(--font);text-transform:uppercase;letter-spacing:.08em;text-align:left}
+.ticket b{grid-row:2;grid-column:1/-1;font:400 14cqw/.92 var(--display);letter-spacing:-.04em;text-transform:none}
+.ticket span:last-child{grid-column:2}
+.ticket span:first-child{grid-column:1}
+.ticket::before{content:"";position:absolute;top:75%;left:0;right:0;border-top:1px dashed}
+.next-event{display:none;align-items:center;background:none;border:none;color:inherit;gap:12px;padding:10px 0;margin-bottom:20px;font:600 16px var(--font)}
+.js .next-event{display:inline-flex}
+.next-event:hover svg{translate:5px}
+@media(prefers-reduced-motion:no-preference){
+ .city-scene::before,.print .evening{transition:opacity .74s}
+ .print>img:first-child{animation:none;transition:opacity .74s}
+ .print{animation:shore 1.24s var(--ease) both}
+ .horizon{transition:color .74s}
+ .lights *{transition:transform .5s var(--ease),fill .5s}
+ .posters button img{transition:scale .85s var(--ease);transform-origin:center bottom}
+ .posters button[aria-pressed=true]:hover img{scale:1.035}
+ @supports (animation-timeline:view()){
+  .emblem svg,.emblem img{animation:open-mark linear both;animation-timeline:view();animation-range:cover 47% cover 74%;transform-origin:50% 55%}
+  .emblem img{animation-name:open-photo}
+  @keyframes open-mark{to{transform:scale(3.25)}}
+  @keyframes open-photo{to{width:100%;left:0;top:0;height:100%;object-position:center;border-radius:50% 50% 0 0}}
+ }
+}

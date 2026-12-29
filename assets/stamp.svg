@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<defs>
+<path id="top" d="M23 80a57 57 0 0 1 114 0"/>
+<path id="bottom" d="M13 80a67 67 0 0 0 134 0"/>
+</defs>
+<circle cx="80" cy="80" r="78" fill="#b1c8e4"/>
+<g fill="#141f31" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" letter-spacing="3">
+<text><textPath href="#top" startOffset="50%">ST. LOUIS</textPath></text>
+<text><textPath href="#bottom" startOffset="50%">MISSOURI</textPath></text>
+<path d="M14 80l3-6 2 6 7 1-5 5 1 6-6-3-6 3 2-7-5-4Zm127 0 3-6 2 6 7 1-5 5 1 6-6-3-6 3 2-7-5-4Z"/>
+<path d="M36 111C53 12 106 12 124 111H113C104 22 56 22 47 111Z"/>
+</g>
+<circle cx="80" cy="91" r="14" fill="#ffffff"/>
+<path stroke="#141f31" stroke-width="3" stroke-linecap="round" d="M32 111h96m-67 7h32m8 0h7"/>
+</svg>

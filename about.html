@@ -1,70 +1,72 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" id="top"><head><meta charset="utf-8">
 <title>About | Kaza</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Kaza is an early-stage company building a social app for people moving to a new city.">
-<meta name="theme-color" content="#121d2d">
-<link rel="icon" href="assets/icon.svg?v=6" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<meta name="theme-color" content="#f5f8fc">
+<link rel="icon" href="assets/icon.svg?v=23" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=23">
+<link rel="preload" as="image" href="assets/door-mark.svg?v=23">
+<link rel="stylesheet" href="assets/rooms.css?v=23">
 <script>document.documentElement.classList.add('js')</script>
-</head><body>
+<link rel="stylesheet" href="assets/local.css?v=23">
+</head><body class="inner about-page">
 
-<header class="pad w">
+<header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
 <a href="app.html">The app</a>
-<a href="mission.html">Mission</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html" aria-current=page>About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
 </nav>
+<a class="btn header-cta" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <details class="menu"><summary>Menu</summary><div>
 <a href="index.html">Home</a>
 <a href="app.html">The app</a>
-<a href="mission.html">Mission</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html" aria-current=page>About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
+<a href="join.html">Join the waitlist</a>
 </div></details>
 </header>
 
 <main>
-<section class="shot"><img src="assets/station.webp?v=6" width="2000" height="1333" alt="Two friends laughing together outside a New York station.">
-<div class="over pad"><h1 class="enter" style="margin-top:auto">About Kaza</h1>
-<p class="lead enter" style="--i:1">We’re an early-stage company building a social app for people who move to a new city, starting with New York.</p></div></section>
-
-<section class="pad sec"><div class="essay">
-<p class="say rise">The name comes from “casa”, the word for home. Our logo is a doorway, because that’s where knowing a city begins.</p>
-<p class="say rise">Kaza is a way to find the people behind the door, and a reason to go back out of it with them.</p></div></section>
-
-<section class="pad" style="padding-bottom:clamp(88px,12vw,184px)"><h2 class="rise" style="max-width:9em">New York City first</h2>
-<p class="lead rise" style="margin-top:26px">Matching only works when enough people are looking in the same place. We’re launching in New York City before going anywhere else.</p>
-<ol class="road">
-<li class="rise"><small>Now</small><h3>Design and test</h3><p>Shaping the app and talking with people who are planning a move.</p></li>
-<li class="rise" style="--i:1"><small>Next</small><h3>Open in New York</h3><p>Roommate matching and friend groups for our first community.</p></li>
-<li class="rise" style="--i:2"><small>Then</small><h3>Crews and plans</h3><p>Crews, short videos, events and the friend map.</p></li>
-<li class="rise" style="--i:3"><small>Later</small><h3>More cities</h3><p>Taking what worked to the next place, with local partners.</p></li>
-</ol></section>
-
-<section class="dark pad sec"><div class="two"><h2 class="rise stick">Work with us</h2><ul class="list">
-<li class="rise"><h3>Interns</h3><p>We’re small, so you’d work on things people will use, from design and research to the app itself and the community around it.</p><a class="go" href="join.html#intern">Tell us what you’d like to do</a></li>
-<li class="rise"><h3>Investors</h3><p>We’re happy to walk you through the product and our plans.</p><a class="go" href="join.html#investor">Start a conversation</a></li>
-<li class="rise"><h3>Brands and creators</h3><p>Host something with a crew, or show people what’s good in their new city.</p><a class="go" href="partners.html">See how we can work together</a></li>
-</ul></div></section>
+<section class="city-scene">
+<div class="horizon"><h1>St. Louis first.</h1>
+<p>Kaza opens in St. Louis in 2027. <br>Meet your future neighbors before you move in.</p>
+<div class="sky-tools"><a href="#roadmap" class="read-on">Our plans <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<button type="button" class="lights" aria-label="Show St. Louis at night" aria-pressed="false"><svg viewBox="0 0 48 26" aria-hidden="true"><rect width="48" height="26" rx="13"/><path d="M36 6a7 7 0 1 0 6 10 7 7 0 0 1-6-10" fill="#ffffff"/><circle cx="13" cy="13" r="9" fill="#9eb9df"/></svg></button></div></div>
+<div class="print"><img src="assets/city-print.svg?v=23" alt="An illustrated St. Louis skyline with the Gateway Arch, Old Courthouse and Eads Bridge">
+<img class="evening" src="assets/city-print.svg?v=23#evening" alt="">
+<img src="assets/boat.svg?v=23" class="boat" alt=""></div>
+</section>
+<section class="name-story spread">
+<div class="emblem"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><img src="assets/station.webp" alt="Two friends meeting up"></div>
+<div class="rise"><h2>Why Kaza?</h2><p>Our name comes from <i>casa</i>, the word for home. Look at the gap in our logo and you’ll see a doorway.</p><p>By the time you get your keys, we hope you’ll know a few people on the other side of it.</p></div>
+</section>
+<section class="plans spread" id="roadmap"><div><h2>Our plans</h2><p>If your lease starts in August, a perfect roommate who arrives in December won’t help. We’re starting in one city to give you a better shot at finding someone on your schedule.</p></div>
+<ol><li class="rise"><b>Now</b><p>Test the app with people planning a move and learn which questions they wish they’d asked before signing.</p></li>
+<li class="rise"><b>2027</b><p>Open roommate matching and friend groups in St. Louis.</p></li>
+<li class="rise"><b>After launch</b><p>Add local groups, short videos, events and an optional map for friends.</p></li>
+<li class="rise"><b>Beyond St. Louis</b><p>Work with local hosts to bring Kaza to other cities.</p></li></ol></section><a class="threshold" href="partners.html"><div><span>For local businesses and creators</span><strong>Host a meetup <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div><div class="peek"><img src="assets/roof.webp" alt=""></div></a>
 </main>
 
 <footer class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Footer">
 <a href="app.html">The app</a>
-<a href="mission.html">Mission</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html" aria-current=page>About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
+<a href="index.html#city-guide">City guide</a>
+<a href="join.html">Join the waitlist</a>
 </nav>
-<small>Photos from Pexels</small>
+<a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<small><span>St. Louis · 2027</span><span>Photography from Pexels</span></small>
 </footer>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=17"></script>
+<script src="assets/rooms.js?v=20"></script>
+<script src="assets/local.js?v=17"></script>
 </body></html>

@@ -1,96 +1,103 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" id="top"><head><meta charset="utf-8">
 <title>The app | Kaza</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="How Kaza works: roommate matching on real habits, groups of friends, communities for the things you love, and a private map of friends’ plans.">
-<meta name="theme-color" content="#121d2d">
-<link rel="icon" href="assets/icon.svg?v=6" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.svg?v=23" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=23">
+<link rel="preload" as="image" href="assets/door-mark.svg?v=23">
+<link rel="stylesheet" href="assets/rooms.css?v=23">
 <script>document.documentElement.classList.add('js')</script>
-</head><body>
+<link rel="stylesheet" href="assets/tour.css?v=23">
+</head><body class="inner app-page">
 
 <header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
 <a href="app.html" aria-current=page>The app</a>
-<a href="mission.html">Mission</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
 </nav>
+<a class="btn header-cta" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <details class="menu"><summary>Menu</summary><div>
 <a href="index.html">Home</a>
 <a href="app.html" aria-current=page>The app</a>
-<a href="mission.html">Mission</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
+<a href="join.html">Join the waitlist</a>
 </div></details>
 </header>
 
 <main>
-<section class="pad top"><h1 class="enter" style="max-width:8.5em">First a home, then a life in the city</h1></section>
-
-<section class="pad tour"><div>
-<article class="ch" id="roommates"><h2>Roommates</h2>
-<p class="lead">Anyone can agree on rent. Bedtimes, dishes and weekend guests decide whether you’ll get along, so Kaza puts them side by side.</p>
-<p class="lead">If you match but end up living apart, you can stay friends.</p></article>
-<article class="ch" id="friends"><h2>Friends</h2>
-<p class="lead">Invite the people you already know. Look for a place together as a group, or keep growing your circle while you each find your own.</p>
-<p class="lead">Nobody joins your household until everyone in it agrees.</p></article>
-<article class="ch" id="crews"><h2>Crews</h2>
-<p class="lead">Crews are communities you join to meet new people. Pick what you’re into, like Pilates, running or cooking, then read, post and reply with everyone else who loves it.</p>
-<p class="lead">Crews also meet in person, host events and team up with brands.</p></article>
-<article class="ch" id="city"><h2>The map</h2>
-<p class="lead">When you’ve made close friends, you can choose to share where you are. Playing tennis and need one more? Open up your game so they can come join.</p>
-<p class="lead">It works even if you already have a home.</p></article>
+<section class="walkthrough">
+<div class="explain">
+<div class="modes" role="group" aria-label="Choose a feature"><button id="roommates" aria-pressed="true" data-scene="0">Roommates</button><button id="friends" aria-pressed="false" data-scene="1">Friends</button><button id="crews" aria-pressed="false" data-scene="2">Crews</button><button id="city" aria-pressed="false" data-scene="3">Friends map</button></div>
+<div class="descriptions" aria-live="polite"><div class="feature" ><h1>Would you<br>live together?</h1><p>You and Zoe both do the dishes before bed. You host Saturday dinners. She rarely has guests. How would she feel about a full table?</p></div><div class="feature" hidden><h1>Who’s on<br>the lease?</h1><p>You and Maya are looking for two more roommates. Jordan wants to join. Everyone in the group gets a say before someone moves in.</p></div><div class="feature" hidden><h1>Sunday at<br>nine?</h1><p>Join a local group for something you already like doing. Ask the run club where to meet, find a running buddy and pick a route together.</p></div><div class="feature" hidden><h1>Anyone up<br>for tennis?</h1><p>Ben needs a fourth. If he chooses to share his location, friends can see where he’s playing. He decides when the pin disappears.</p></div></div>
+<div class="page-turn"><button aria-label="Previous feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><span>1 / 4</span><button aria-label="Next feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
 </div>
-<aside><div class="phone" role="img" aria-label="App design showing the feature described in the text">
-<div class="scr on"><img class="ph" src="assets/p6.webp?v=6" alt="" style="height:min(214px,25vh);width:172px;margin:auto">
-<div class="big" style="margin-top:20px">Zoe, 23</div><small>Architect, moving in August</small>
-<div class="cmp"><span></span><b>You</b><b>Zoe</b><span>Work</span><span>Office</span><span>Hybrid</span><span>Bedtime</span><span>12:30 am</span><span>1 am</span><span>Dishes</span><span>Same night</span><span>Same night</span><span>Guests</span><span>Weekends</span><b>Rarely</b><span>Budget</span><span>$1,100</span><span>$1,150</span></div></div>
-<div class="scr"><small>Your group</small><div class="big">You and Maya need two more</div>
-<div class="four"><img class="ph" src="assets/p5.webp?v=6" alt=""><img class="ph" src="assets/p2.webp?v=6" alt=""><div class="ar no">+</div><div class="ar no">+</div></div>
+<div class="studio">
+<div class="set"><img src="assets/movein.webp" alt="" class="now"><img src="assets/street.webp" alt="" class=""><img src="assets/arch-run.webp" alt="" class=""><img src="assets/tennis.webp" alt="" class=""></div>
+<div class="phone" role="group" aria-label="Interactive demo with fictional people and plans">
+<div class="status-bar" aria-hidden="true">5:40<svg width="47" height="12" viewBox="0 0 47 12" fill="currentColor"><path d="M0 11V8h2v3zm4 0V6h2v5zm4 0V4h2v7zm4 0V1h2v10zM17 4q6 -6 12 0l-6 7zM32 2h13v8H32zm14 2h1v4h-1z"/></svg></div>
+<div class="scr on"><img class="ph" src="assets/p6.webp?v=12" alt="" style="height:149px;width:132px;margin:auto">
+<div class="big" style="margin-top:12px">Zoe, 23</div><small>Architect, moving in August</small>
+<div class="cmp"><span></span><b>You</b><b>Zoe</b><span>Work</span><span>Office</span><span>Hybrid</span><span>Bedtime</span><span>12:30 am</span><span>1 am</span><span>Dishes</span><span>Same night</span><span>Same night</span><span>Guests</span><span>Weekends</span><b>Rarely</b><span>Budget</span><span>$1,100</span><span>$1,150</span></div>
+<div id="draft" hidden><small>Conversation starter</small><p>I love having friends over for dinner. How would you feel about a couple of Saturdays a month?</p></div>
+<button class="try-it" aria-controls="draft" aria-expanded="false" data-alt="Back to comparison">Ask about guests</button></div>
+<div class="scr"><small>You and Maya</small><div class="big">Two rooms to fill</div>
+<div class="four"><img class="ph" src="assets/p5.webp?v=12" alt=""><img class="ph" src="assets/p2.webp?v=12" alt=""><div class="ar no">+</div><div class="ar no">+</div></div>
 <div class="ln"><small>Budget each</small><span>$1,000 to $1,200</span></div><div class="ln"><small>Moving in</small><span>August</span></div>
 <div style="margin:22px 0 12px"><b>Asked to join</b></div>
-<div class="ln" style="border:0;padding:0"><img class="ph" src="assets/p3.webp?v=6" alt="" style="width:44px;height:56px"><div style="flex:1"><b>Jordan, 24</b><br><small>Engineer</small></div><span class="pill">Review</span></div>
-<p style="margin-top:20px"><small>You both have to say yes.</small></p></div>
-<div class="scr"><small>Your crews</small><div class="big">Run club</div><div class="vid"><img src="assets/arch-run.webp?v=6" alt=""></div><div class="ln" style="border:0"><div><b>Sunday morning 5K</b><br><small>Tomorrow, 9 am, all speeds</small></div><span class="pill">Going</span></div><div class="ln"><div><b>Best shoes for a first 10K?</b><br><small>Priya asked, 14 replies</small></div></div><div class="ln"><div><b>New here, looking for a running buddy</b><br><small>Sam posted, 9 replies</small></div></div><div class="ln" style="border-bottom:1px solid var(--rule)"><div><b>Favorite routes with a view</b><br><small>Leo posted, 22 replies</small></div></div></div>
-<div class="scr map"><img class="bg" src="assets/nyc-tall.webp?v=6" alt="">
+<div class="ln" style="border:0;padding:0"><img class="ph" src="assets/p3.webp?v=12" alt="" style="width:44px;height:56px"><div style="flex:1"><b>Jordan, 24</b><br><small>Engineer</small></div></div>
+<p class="vote"><small aria-live="polite" data-reply="You voted yes. Waiting for Maya.">You both have to say yes.</small></p>
+<button class="try-it" aria-pressed="false" data-alt="Undo my vote">Vote yes for Jordan</button></div>
+<div class="scr"><small>Your crews</small><div class="big">Run club</div><div class="vid"><img src="assets/arch-run.webp?v=12" alt=""></div><div class="ln" style="border:0"><div><b>Sunday morning 5K</b><br><small aria-live="polite" data-reply="You’re in! Meet at the Arch at 9 am.">Tomorrow, 9 am, all speeds</small></div></div><div class="ln"><div><b>Best shoes for a first 10K?</b><br><small>Priya asked, 14 replies</small></div></div><div class="ln"><div><b>New here, looking for a running buddy</b><br><small>Sam posted, 9 replies</small></div></div><button class="try-it" aria-pressed="false" data-alt="Cancel RSVP">Join Sunday’s run</button></div>
+<div class="scr map">
+<svg class="streets" viewBox="0 0 304 440" aria-hidden="true">
+<defs><pattern id="blocks" width="42" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M42 0H0V26" fill="none" stroke="#678ab6" stroke-width="2"/></pattern></defs>
+<path fill="url(#blocks)" d="M0 0h304v440H0z"/>
+<path fill="#334d70" d="M-30 202l138-45 31 92-139 46zM181 304l68-22 17 49-68 22z"/>
+<path d="M-10 299L329 189M-10 197L310 93M27 75l124 380M171 45l139 417M0 384L298 88" fill="none" stroke="#6a90bf" stroke-width="3"/>
+<path d="M287 102C240 209 373 184 281 374Q261 410 294 456" stroke="#9eb9df" stroke-width="24" fill="none"/>
+</svg>
 <div class="hd"><small>Saturday, 5:40 pm</small><div class="big">Three friends are out</div></div>
-<div class="pin" style="top:29%;left:52px"><img class="ph" src="assets/p1.webp?v=6" alt=""><span>Tennis, needs one</span></div>
-<div class="pin" style="top:42%;left:190px"><img class="ph" src="assets/p6.webp?v=6" alt=""><span>Coffee</span></div>
-<div class="pin" style="top:55%;left:80px"><img class="ph" src="assets/p2.webp?v=6" alt=""></div>
-<div class="sheet"><div class="ln"><div><b>Ben is playing tennis</b><br><small>Now, 0.6 miles away</small></div><span class="pill">Join</span></div><div class="ln"><div><b>Rooftop dinner at Maya’s</b><br><small>8 pm, two friends going</small></div><span class="pill">RSVP</span></div></div></div>
-</div></aside></section>
-<p class="note pad" style="padding-block:20px 60px">App designs in progress, shown with sample people.</p>
-
-<section class="dark pad sec" id="privacy"><div class="two"><h2 class="rise stick">Private by default</h2><ul class="list">
-<li class="rise"><h3>Friends only</h3><p>Only people you’ve accepted as friends can see you on the map.</p></li>
-<li class="rise"><h3>Live location is optional</h3><p>You turn it on, choose how long it lasts, and it switches itself off.</p></li>
-<li class="rise"><h3>Everyone agrees</h3><p>Joining a household takes a yes from each person in it.</p></li>
-<li class="rise"><h3>A quiet map</h3><p>You see friends, events or homes, one at a time.</p></li>
-</ul></div></section>
-
-<section class="shot"><img src="assets/roof.webp?v=6" width="2000" height="1333" alt="People dancing together on a city rooftop." loading=lazy>
-<div class="over pad"><h2 class="rise" style="max-width:7em;margin-top:auto">Be first through the door</h2>
-<p class="lead rise">Kaza is in development. Join the waitlist and be one of the first in New York.</p>
-<a class="btn rise" href="join.html">Join the waitlist</a></div></section>
-
+<div class="pin" style="top:29%;left:52px"><img class="ph" src="assets/p1.webp?v=12" alt=""><span data-reply="Tennis, game on">Tennis, needs one</span></div>
+<div class="pin" style="top:42%;right:20px"><img class="ph" src="assets/p6.webp?v=12" alt=""><span>Coffee</span></div>
+<div class="pin" style="top:51%;left:80px"><img class="ph" src="assets/p2.webp?v=12" alt=""></div>
+<div class="sheet"><div class="ln"><div><b>Ben is playing tennis</b><br><small aria-live="polite" data-reply="You’re the fourth. Court 2, 0.6 mi.">Now, 0.6 miles away</small></div></div><div class="ln"><div><b>Rooftop dinner at Maya’s</b><br><small>8 pm, two friends going</small></div></div>
+<button class="try-it" aria-pressed="false" data-alt="Leave the game">Join Ben’s game</button></div></div>
+</div>
+<small>Interactive preview · Fictional people and plans</small>
+</div>
+</section>
+<section class="privacy spread" id="privacy">
+<div><h2>Who can<br>see me?</h2><p>Here’s how we’re designing location sharing and household invitations.</p></div>
+<div class="questions">
+<details open><summary>Can a stranger see my location?</summary><p>No. You choose which friends can see your live location. People browsing roommate profiles and local partners won’t see it.</p></details>
+<details><summary>Do I have to share my location?</summary><p>No. If you do share, choose how long it lasts. Sharing ends automatically when the time runs out, and you can stop sooner.</p></details>
+<details><summary>Who can join my household?</summary><p>Everyone already in the household has to agree before a new roommate can join.</p></details>
+<details><summary>What if we decide to live apart?</summary><p>You can stay friends on Kaza and keep making plans while you each look for a different place.</p></details>
+</div></section><a class="threshold" href="mission.html"><div><span>After the roommate search</span><strong>Our mission <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div><div class="peek"><img src="assets/tennis.webp" alt=""></div></a>
 </main>
 
 <footer class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Footer">
 <a href="app.html" aria-current=page>The app</a>
-<a href="mission.html">Mission</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
+<a href="index.html#city-guide">City guide</a>
+<a href="join.html">Join the waitlist</a>
 </nav>
-<small>Photos from Pexels</small>
+<a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<small><span>St. Louis · 2027</span><span>Photography from Pexels</span></small>
 </footer>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=17"></script>
+<script src="assets/rooms.js?v=20"></script>
+<script src="assets/tour.js?v=17"></script>
 </body></html>

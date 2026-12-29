@@ -1,80 +1,132 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Kaza: your new city starts at home</title>
+<html lang="en" id="top"><head><meta charset="utf-8">
+<title>Kaza | Find roommates and friends in St. Louis</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Kaza helps people moving to a new city find roommates they fit with, then friends and plans nearby.">
-<meta name="theme-color" content="#121d2d">
-<link rel="icon" href="assets/icon.svg?v=6" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=6">
-<script>document.documentElement.classList.add('js')</script>
-</head><body>
+<meta name="description" content="Moving to St. Louis? Meet compatible roommates, make friends and find local communities with Kaza, launching in 2027.">
+<meta name="theme-color" content="#141f31">
+<link rel="icon" href="assets/icon.svg?v=23" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=23">
 
-<header class="pad w">
+<link rel="stylesheet" href="assets/arrival.css?v=23">
+<link rel="preload" as="image" href="assets/door-mark.svg?v=23">
+<link rel="stylesheet" href="assets/rooms.css?v=23">
+<link rel="stylesheet" href="assets/saturday.css?v=23">
+<script>document.documentElement.classList.add('js')</script>
+</head><body class="home">
+
+<div class="film">
+<div class="frame">
+<div class="arrival">
+<header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
 <a href="app.html">The app</a>
-<a href="mission.html">Mission</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
 </nav>
+<a class="btn header-cta" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <details class="menu"><summary>Menu</summary><div>
-<a href="index.html">Home</a>
+<a href="index.html" aria-current="page">Home</a>
 <a href="app.html">The app</a>
-<a href="mission.html">Mission</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
+<a href="join.html">Join the waitlist</a>
 </div></details>
 </header>
 
+
+<section class="house" aria-label="Meet Kaza">
+<div class="paper">
+<div class="first">
+<p class="edition"><svg viewBox="0 0 38 25" aria-hidden="true"><path fill="currentColor" d="M1 24C7-7 31-7 37 24h-5C28-5 10-5 6 24Z"/></svg>St. Louis, Missouri<span></span>2027</p>
+<h1><span><b>Room for</b></span> <span><b>one more?</b></span></h1>
+<p class="dek">Meet roommates and friends in St. Louis before you’ve even packed.</p>
+<div class="act"><button class="btn start">Take the roommate test <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><a href="#demo">How it works <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+</div>
+<div class="test" hidden>
+<div class="testbar"><button class="undo">← Back</button><button class="reset">Close ×</button></div>
+<div class="prompt" aria-live="polite"></div>
+</div>
+<img class="etching" src="assets/river.svg?v=23" alt="">
+</div>
+<div class="window">
+<a class="keys" href="#city-guide" aria-label="Explore the St. Louis city guide"><img src="assets/keyring.svg?v=23" alt="" draggable="false"></a>
+<div class="picture">
+<div class="carton"><img class="action-photo" src="assets/movein.webp" alt="Two roommates with a moving box" fetchpriority="high">
+<div aria-hidden="true" class="printed"><span class="logo"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></span></div></div>
+</div>
+</div>
+</section>
+</div>
+<section class="supper">
+<img src="assets/dinner.webp" alt="Friends passing dishes around the table at dinner">
+<div class="invite">
+<h2>Already have<br>a place?</h2>
+<p>You can join Kaza just to make friends. Start with coffee in the Grove or a Sunday run in Forest Park.</p>
+</div>
+</section>
+</div>
+</div>
 <main>
-<div class="walk"><section class="open light">
-<div class="door"><img src="assets/street.webp?v=6" width="2200" height="1467" alt="Three friends laughing and walking arm in arm across a New York street" fetchpriority="high"><div class="shade"></div>
-<p class="say pad nyc">Launching first in New York City</p></div>
-<div class="over pad"><h1 class="enter">Your new city starts at home</h1>
-<p class="lead enter" style="--i:1">Kaza helps people moving to New York find roommates they fit with, then friends and plans nearby.</p>
-<a class="btn enter" style="--i:2" href="join.html">Join the waitlist</a></div></section></div>
-
-<section class="journey" id="roadmap"><div class="pad"><h2 class="rise">Where Kaza takes you</h2>
-<p class="lead rise">Start by looking for a roommate, inviting your friends, or both. The paths meet along the way.</p>
-<p class="small hint">Swipe to follow the path</p></div>
-<div class="ride" tabindex="0" role="region" aria-label="Roadmap, scrolls sideways on small screens"><div class="line">
-<svg viewBox="0 0 1300 700" preserveAspectRatio="none" aria-hidden="true"><path d="M-30 330C20 330 0 160 60 160H320C390 160 350 330 420 330H1085C1150 330 1170 360 1170 440V702"/><path d="M-30 330C20 330 0 500 60 500H320C390 500 350 330 420 330"/></svg>
-<ol>
-<li class="stop up"><img src="assets/arch-roommates.webp?v=6" width="600" height="720" alt="Two roommates carrying a box into their new place"><div><h3>Find roommates</h3><p>Match with people who live the way you do. Even if you don’t move in together, you can be friends.</p></div></li>
-<li class="stop down"><img src="assets/arch-friends.webp?v=6" width="600" height="720" alt="A group of friends sitting on outdoor steps in the sun"><div><h3>Invite your friends</h3><p>Great friends aren’t always great roommates. Bring them along and grow your group while you look.</p></div></li>
-<li class="stop"><img src="assets/arch-run.webp?v=6" width="600" height="720" alt="Four people running together over a bridge"><div><h3>Join a crew</h3><p>Crews are communities for what you love, like Pilates or a run club. Meet new people, swap ideas and go to events together.</p></div></li>
-<li class="stop"><img src="assets/arch-video.webp?v=6" width="600" height="720" alt="Someone smiling while filming a video on the street"><div><h3>See what’s happening</h3><p>Watch short videos from crews, creators and brands to find things to do around you.</p></div></li>
-</ol></div></div></section>
-
-<section class="city" aria-label="The last stop: the map"><picture><source media="(max-width:900px)" srcset="assets/nyc-tall.webp?v=6"><img class="base" src="assets/nyc.webp?v=6" width="2600" height="1500" alt="Dark street map of downtown Manhattan beside the Hudson River" loading="lazy"></picture>
-<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M90 -1V14C90 27 70 14 70 32"/></svg>
-<div class="pad txt"><h2 class="rise">Open up your plans</h2>
-<p class="lead rise">Once you’ve made close friends, you can choose to share where you are. Playing tennis? Open up your game so people can come join.</p>
-<a class="go rise" href="app.html">See how it works</a></div>
-<ul class="who">
-<li class="at1"><img src="assets/p1.webp?v=6" width="260" height="325" alt="" loading="lazy"><span>Tennis, needs one more</span></li>
-<li class="at2"><img src="assets/p6.webp?v=6" width="260" height="325" alt="" loading="lazy"><span>Coffee until 4</span></li>
-<li class="at3"><img src="assets/p4.webp?v=6" width="260" height="325" alt="" loading="lazy"><span>Walking by the river</span></li>
-<li class="at4"><img src="assets/p2.webp?v=6" width="260" height="325" alt="" loading="lazy"><span>Dinner at 8</span></li>
-<li class="at5"><img src="assets/p3.webp?v=6" width="260" height="325" alt="" loading="lazy"><span>Run club, 9 am</span></li>
-<li class="at6"><img src="assets/p5.webp?v=6" width="260" height="325" alt="" loading="lazy"></li>
-</ul>
-<p class="pad fine">Kaza is in development. Sample people and plans.<span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps</span></p></section>
-
-<section class="pad first">
-<p class="say rise">Moving somewhere new is exciting for about a week.</p>
-<p class="say rise">Then it’s a Tuesday night, the boxes are unpacked, and there’s nobody to call.</p>
-<p class="say rise">We’re building Kaza for that Tuesday.</p>
-<a class="go rise" href="mission.html">Read our mission</a></section>
-
-<section class="shot"><img src="assets/tennis.webp?v=6" width="2000" height="1333" alt="Friends playing tennis under the trees as the sun goes down." loading=lazy>
-<div class="over pad"><h2 class="rise" style="max-width:9em">Strangers never see where you are</h2>
-<p class="lead rise">Your location is only ever for friends you’ve accepted, for as long as you choose.</p>
-<a class="go rise" href="app.html#privacy">How privacy works</a></div></section>
+<section class="demo" id="demo">
+<div><h2>Meet Maya.</h2><p class="already">Maya’s moving here in August. You could split the rent, meet her for coffee or tag along on her Sunday run.</p>
+<div class="choices">
+<button aria-pressed="false" aria-controls="room"><span>01</span><strong>Find a roommate</strong><b>Roommate</b><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="true" aria-controls="circle"><span>02</span><strong>Make friends</strong><b>Coffee</b><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-pressed="false" aria-controls="plans"><span>03</span><strong>Join a crew</strong><b>Run club</b><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+</div>
+<a class="go" href="app.html">See the full app tour <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<div class="stage"><div class="backdrop" aria-hidden="true"><img src="assets/arch-roommates.webp" alt=""><img src="assets/street.webp" class="selected" alt=""><img src="assets/tennis.webp" alt=""></div>
+<div class="device">
+<div class="status" aria-hidden="true">9:41 <i></i><svg width="47" height="12" viewBox="0 0 47 12" fill="currentColor"><path d="M0 11V8h2v3zm4 0V6h2v5zm4 0V4h2v7zm4 0V1h2v10zM17 4q6 -6 12 0l-6 7zM32 2h13v8H32zm14 2h1v4h-1z"/></svg></div>
+<section hidden id="room"><small>Looking for a roommate</small>
+<img src="assets/p2.webp" alt="Example profile">
+<h3>Maya, 23</h3><p>Moving in August · Central West End</p>
+<div class="compat"><b>An early riser</b><p>Maya gets up at six and grinds her coffee the night before.</p></div>
+<button data-after="Request sent ✓">Connect with Maya</button></section>
+<section id="circle"><small>Friends in St. Louis</small><img src="assets/coffee.svg?v=23" alt="Two cups of coffee on a checkered table"><h3>Saturday coffee</h3><p>10 am · The Grove</p>
+<div class="compat"><b>Maya invited you</b><p>Two other newcomers are going. There’s a seat for you, too.</p></div>
+<button data-after="You’re going ✓">Count me in</button></section>
+<section hidden id="plans"><small>Discover crews</small><img src="assets/arch-run.webp" alt="Runners on a trail"><h3>Forest Park Run Club</h3><p>Sunday · 9 am · All paces</p>
+<div class="compat"><b>This week’s loop</b><p>Meet at the Visitor Center for a 5K. Maya’s walking the first mile.</p></div>
+<button data-after="Crew joined ✓">Join the crew</button></section>
+</div>
+<small>Interactive demo · Fictional profiles and plans</small>
+</div>
+</section>
+<section class="saturday" id="city-guide" aria-labelledby="saturday-title">
+<div class="guide-title">
+<h2 id="saturday-title" tabindex="-1">Your first Saturday.</h2>
+<p>Turn “we should hang out” into a plan. Pick a spot and copy the invite.</p>
+</div>
+<div class="stops" role="group" aria-label="St. Louis meetup ideas">
+<button aria-pressed="true" aria-controls="picnic">Forest Park</button>
+<button aria-pressed="false" aria-controls="books">Central West End</button>
+<button aria-pressed="false" aria-controls="market">Soulard</button>
+</div>
+<div class="panorama" aria-hidden="true">
+<div class="sky-strip"></div>
+<div class="streetscape"></div>
+</div>
+<div class="plan">
+<div aria-live="polite">
+<article id="picnic"><h3>Picnic on Art Hill</h3><p>Want to meet by the statue at the top of Art Hill Saturday at noon? I’ll bring a blanket if you bring snacks.</p></article>
+<article hidden id="books"><h3>Book swap on Euclid</h3><p>Meet outside Left Bank Books at two on Saturday? We could each bring a favorite paperback to trade over coffee.</p></article>
+<article hidden id="market"><h3>Soulard Farmers Market</h3><p>Up for a market run Saturday morning? Let’s meet at Ninth and Lafayette at nine and find something for breakfast.</p></article>
+</div>
+<div class="copy">
+<button class="btn" type="button">Copy invite <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="14" rx="2"/><path d="M15 5V4q0-2-2-2H5Q3 2 3 4v10q0 2 2 2"/></svg></button>
+<span role="status"></span>
+</div>
+</div>
+</section>
+<section class="launch" id="launch"><h2>See you in <span>St. Louis.<svg aria-hidden="true" viewBox="0 0 400 36" fill="none"><path pathLength="1" d="M5 28Q138-4 345 10T311 13Q253 14 172 26"/></svg></span></h2>
+<p>Kaza opens in 2027.</p>
+<a class="btn" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</section>
 
 </main>
 
@@ -82,12 +134,17 @@
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Footer">
 <a href="app.html">The app</a>
-<a href="mission.html">Mission</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
+<a href="#city-guide">City guide</a>
+<a href="join.html">Join the waitlist</a>
 </nav>
-<small>Photos from Pexels</small>
+<a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<small><span>St. Louis · 2027</span><span>Photography from Pexels</span></small>
 </footer>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=17"></script>
+<script type="module" src="assets/arrival.js?v=20"></script>
+<script src="assets/rooms.js?v=20"></script>
+<script type="module" src="assets/saturday.js?v=20"></script>
 </body></html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 420">
+<style>
+@media(prefers-reduced-motion:no-preference){
+ .steam{animation:drift 3.5s ease-out both}
+ @keyframes drift{from{transform:translateY(16px);opacity:0}40%{opacity:1}to{transform:translateY(-12px);opacity:.45}}
+}
+</style>
+<defs>
+ <pattern id="cloth" width="58" height="58" patternUnits="userSpaceOnUse" patternTransform="skewX(-22) scale(1 .58)"><rect width="58" height="58" fill="#ffffff"/><path stroke="#94afd2" stroke-width="29" opacity=".4" d="M0 14.5h58M14.5 0v58"/></pattern>
+ <g id="cup" stroke="#141f31" stroke-width="3" stroke-linejoin="round">
+  <ellipse cx="-24" cy="96" rx="130" ry="30" stroke="none" fill="#5176a6" opacity=".27"/>
+  <path d="M-128 80a128 35 0 1 1 256 0Q119 123 0 123T-128 80" fill="#ffffff"/>
+  <ellipse cy="78" rx="127" ry="34" fill="#ffffff"/>
+  <ellipse cy="81" rx="88" ry="21" stroke-width="1.5" fill="#c2d4ed"/>
+  <path fill="currentColor" fill-rule="evenodd" d="M71 6C147-13 141 64 66 65L65 53C125 44 123 5 73 22Z"/>
+  <path fill="currentColor" d="M-85 0Q-83 95 0 95T85 0Z"/>
+  <ellipse rx="85" ry="25" fill="#ffffff"/>
+  <ellipse cy="2" rx="76" ry="19" fill="#141f31"/>
+  <path stroke="#6786aa" fill="none" d="M-69 4Q-42-16 32-11"/>
+  <path stroke="none" fill="#ffffff" d="M-12 2C-46-13 3-17 6-5C31-17 56-4-7 15Q9 9-12 2Z"/>
+  <g class="steam" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none">
+   <path d="M-11-34c19-20-27-26-3-51M14-33c14-15-11-18 2-33"/>
+  </g>
+ </g>
+</defs>
+<path fill="#b1c8e4" d="M0 0h540v420H0z"/>
+<circle cx="285" cy="121" r="91" fill="#f7faff"/>
+<path d="M0 0H93L455 300H0" fill="#c4d6ed" opacity=".4"/>
+<path d="M0 186h540v234H0z" fill="url(#cloth)"/>
+<use href="#cup" transform="translate(376 153) scale(.88)" color="#141f31"/>
+<use href="#cup" transform="translate(183 222) scale(-1.12 1.12)" color="#f6faff"/>
+<path fill="#141f31" transform="translate(163 266) scale(.064)" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/>
+</svg>
