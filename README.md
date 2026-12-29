@@ -11,7 +11,7 @@ Download the repository and open `index.html` in a browser. There is nothing to 
 ## What is where
 
 - `index.html`, `app.html`, `mission.html`, `about.html`, `join.html`: one file per page. The header and footer are repeated in each, so change them in all five.
-- `assets/site.css`: colours, type, layout and the page transitions.
+- `assets/site.css`: colours, type (Geist, the closest match to the logo lettering), layout and the page transitions.
 - `assets/site.js`: the doorway zoom on the home page, the phone on the app page and the form.
 - `assets/*.webp`: the pictures. They are 3D renders made for Kaza.
 - `assets/home.svg`, `assets/home-tall.svg`: the apartment building on the home page, for wide screens and phones.
