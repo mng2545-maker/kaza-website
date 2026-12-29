@@ -44,7 +44,7 @@ if(menu){addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});me
 const form=$('#f');
 if(form){
   const g=i=>document.getElementById(i),who=()=>form.querySelector('[name=who]:checked').value;
-  const show=()=>{const w=who();$$('[data-for]').forEach(e=>e.hidden=!e.dataset.for.includes(w));g('nl').textContent=w=='intern'?'What would you like to work on?':'Your message';g('send').textContent=w=='user'?'Join the waitlist':'Send';g('msg').textContent=''};
+  const show=()=>{const w=who();$$('[data-for]').forEach(e=>e.hidden=!e.dataset.for.includes(w));g('nl').textContent='Your message';g('send').textContent=w=='user'?'Join the waitlist':'Send';g('msg').textContent=''};
   const want=location.hash.slice(1),r=want&&form.querySelector(`[value="${CSS.escape(want)}"]`);if(r)r.checked=true;
   $$('[name=who]').forEach(e=>e.addEventListener('change',show));show();
   form.addEventListener('submit',e=>{e.preventDefault();const m=g('email');
@@ -52,5 +52,14 @@ if(form){
     m.removeAttribute('aria-invalid');
     // TODO: connect this to a real sign-up service.
     g('msg').textContent='Sign-ups aren’t open yet, so nothing was sent or saved. Please check back soon.'});
+}
+
+// Internship applications: paste the Tally form's embed address between the quotes,
+// for example https://tally.so/embed/abc123. Until then the page says "Applications open soon".
+const APPLY_FORM='';
+const apply=$('#apply-form');
+if(apply&&APPLY_FORM){
+  const f=document.createElement('iframe');f.src=APPLY_FORM;f.title='Internship application form';
+  apply.replaceChildren(f);
 }
 }
