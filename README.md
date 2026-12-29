@@ -21,7 +21,7 @@ Work on a branch and open a pull request so the other founder can look before it
 
 ## Still to do
 
-- [ ] Add the founders
+- [ ] Decide whether to add the founders (left out for now)
 - [ ] Connect the form to a sign-up service (it currently saves nothing)
 - [ ] Add a privacy notice and a contact email
 - [ ] Choose the final logo lettering (the bolder version is in use)
