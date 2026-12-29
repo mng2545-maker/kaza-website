@@ -4,24 +4,37 @@ The company website for Kaza, a social app for people moving to a new city.
 
 ## Current status
 
-**Read this before every change, and update it with every change.** Pull the latest version first, because someone else may be editing too.
+**Read this before every change and again before you finish, and update it each time.** Pull the latest version first, because someone else may be editing too.
 
 _Last updated: December 29, 2026_
 
-**Live:** https://mng2545-maker.github.io/kaza-website/ with six pages: Home, The app, Mission, About, Partners and Join.
+**Live site:** https://mng2545-maker.github.io/kaza-website/
 
-**In progress:** an Internships page, on the `internships` branch. It is waiting for an application form that saves what people send.
+**Done and live**
 
-**Not working yet:** the form on the Join page saves nothing.
+- [x] Six pages: Home, The app, Mission, About, Partners and Join
+- [x] Dec 29: roadmap on the home page, and a horizontal version of the goals on the Mission page
+- [x] Dec 29: Partners page for brands and creators
+- [x] Dec 29: crews described only as communities
+- [x] Dec 28: font matched to the logo, and tan changed to light blue
+- [x] Dec 28: building and people back on the home page
+- [x] Dec 28: separate pages with smooth transitions
+
+**In progress**
+
+- [ ] Internships page: built on the `internships` branch, not live. It needs an application form that saves what people send (`APPLY_FORM` in `assets/site.js` on that branch).
+
+**Waiting on Michelle**
+
+- [ ] Choose a sign-up service for the Join form (it currently saves nothing)
+- [ ] Send the link to the internship application form
+- [ ] Check the Partners page, the mission wording, the safety rules and the company roadmap on the About page
+- [ ] Buy the domain and connect it under Settings > Pages
+- [ ] Choose a contact email, so a privacy notice can be added
+- [ ] Choose the final logo lettering (the bolder version is in use)
+- [ ] Decide whether to add the founders (left out for now)
 
 **What words mean:** a crew is a community you join around an interest, like a run club. It has nothing to do with finding roommates.
-
-**Recent changes**
-
-- Dec 29: added the roadmap to the home page, a horizontal version of the goals on the Mission page, and a Partners page for brands and creators. Crews now only mean interest communities.
-- Dec 28: matched the font to the logo, and changed tan to light blue.
-- Dec 28: brought back the building and people on the home page.
-- Dec 28: redesigned the site as separate pages with smooth transitions.
 
 ## See it on your computer
 
@@ -41,14 +54,5 @@ Download the repository and open `index.html` in a browser. There is nothing to 
 When you change a file in `assets`, raise the `?v=` number after its name in all six pages. Otherwise returning visitors can see the old version for about ten minutes.
 
 Read the current status above first, then work on a branch and open a pull request so the other founder can look before it is merged.
-
-## Still to do
-
-- [ ] Decide whether to add the founders (left out for now)
-- [ ] Connect the form to a sign-up service (it currently saves nothing)
-- [ ] Add a privacy notice and a contact email
-- [ ] Choose the final logo lettering (the bolder version is in use)
-- [ ] Confirm the company roadmap on the About page, the safety rules and the mission wording
-- [ ] Buy the domain and connect it under Settings > Pages
 
 The site is hosted with GitHub Pages from the `main` branch, so anything merged there goes live.
