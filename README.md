@@ -14,6 +14,7 @@ Download the repository and open `index.html` in a browser. There is nothing to 
 - `assets/site.css`: colours, type, layout and the page transitions.
 - `assets/site.js`: the doorway zoom on the home page, the phone on the app page and the form.
 - `assets/*.webp`: the pictures. They are 3D renders made for Kaza.
+- `assets/home.svg`, `assets/home-tall.svg`: the apartment building on the home page, for wide screens and phones.
 
 ## Make a change
 

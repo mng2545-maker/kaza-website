@@ -10,8 +10,8 @@ $$('.rise').forEach(e=>seen.observe(e));
 const walk=$('.walk');
 if(walk&&!calm){
   const img=walk.querySelector('img'),glow=walk.querySelector('.glow'),text=walk.querySelector('.over');
-  // Centre of the doorway in each picture, as a share of its width and height
-  const doors={wide:[.722,.6],tall:[.45,.63]};
+  // Centre of the front door in each picture, as a share of its width and height
+  const doors={wide:[.74,.79],tall:[.5,.76]};
   let last=-1;
   const step=()=>{
     const p=Math.min(1,Math.max(0,scrollY/(walk.offsetHeight-innerHeight)));
