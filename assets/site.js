@@ -8,27 +8,35 @@ $$('.rise').forEach(e=>seen.observe(e));
 const line=$('.line');
 if(line)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){line.classList.add('in');o.disconnect()}}),{threshold:.2}).observe(line);
 
-// Home: walk through the doorway as you scroll
+// Home: the doorway opens onto the street as you scroll
 const walk=$('.walk');
-if(walk&&!calm){
-  const img=walk.querySelector('img'),glow=walk.querySelector('.glow'),text=walk.querySelector('.over');
-  // Centre of the front door in each picture, as a share of its width and height
-  const doors={wide:[.74,.79],tall:[.5,.76]};
+if(walk){
+  const door=walk.querySelector('.door'),img=door.querySelector('img'),shade=door.querySelector('.shade'),city=door.querySelector('.nyc'),text=walk.querySelector('.over'),head=$('header');
+  const FOCUS=.45; // where the people are across the photo
   let last=-1;
+  const mix=(a,b,t)=>a+(b-a)*t;
   const step=()=>{
-    const p=Math.min(1,Math.max(0,scrollY/(walk.offsetHeight-innerHeight)));
-    if(p!==last){last=p;
-      const W=img.naturalWidth||2000,H=img.naturalHeight||1125,DOOR=W>H?doors.wide:doors.tall;
-      const w=img.clientWidth,h=img.clientHeight,k=Math.max(w/W,h/H),pos=getComputedStyle(img).objectPosition.split(' ').map(parseFloat);
-      const x=(w-W*k)*pos[0]/100+W*k*DOOR[0],y=(h-H*k)*pos[1]/100+H*k*DOOR[1];
-      const s=1+6*p*p*p+1.1*p,m=Math.min(1,p*1.25);
-      img.style.transformOrigin=`${x}px ${y}px`;
-      img.style.transform=`translate(${(w/2-x)*m*m}px,${(h/2-y)*m*m}px) scale(${s})`;
-      glow.style.opacity=Math.max(0,(p-.62)/.3);
-      const o=Math.max(0,1-p*3.2);text.style.opacity=o;text.style.transform=`translateY(${-p*140}px)`;text.style.visibility=o?'visible':'hidden';
-    }};
-  let due=0;const ask=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;step()})};
-  addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{last=-1;ask()});img.addEventListener('load',()=>{last=-1;ask()});step();
+    const p=calm?0:Math.min(1,Math.max(0,scrollY/Math.max(1,walk.offsetHeight-innerHeight)));
+    if(p===last)return;last=p;
+    const w=door.clientWidth,h=door.clientHeight,small=w<=900,t=Math.min(1,p/.72),e=t*t*(3-2*t);
+    // The arch at rest: left, top, right and bottom edges
+    let L,T,R;const B=h;
+    if(small){const aw=Math.min(w*.8,440);L=(w-aw)/2;R=L+aw;T=Math.max(text.querySelector('.btn').offsetTop+84,h-aw*1.35)}
+    else{const aw=Math.min(w*.41,h*.86);R=w-Math.max(20,w*.05);L=R-aw;T=h*.13}
+    // Photo drawn to fill the arch, then the whole screen (3:2 photo)
+    const cover=(cw,ch)=>{const s=Math.max(cw/3,ch/2);return[s*3,s*2]};
+    const [aw,ah]=cover(R-L,(B-T)*1.04),[fw,fh]=cover(w,h);
+    const ax=Math.min(L,Math.max(R-aw,(L+R)/2-aw*FOCUS)),ay=T,fx=Math.min(0,Math.max(w-fw,w/2-fw*FOCUS)),fy=(h-fh)/2;
+    const l=mix(L,0,e),tp=mix(T,0,e),r=mix(R,w,e),rad=mix((R-L)/2,0,Math.max(0,e*1.25-.25));
+    door.style.clipPath=`inset(${tp}px ${w-r}px 0 ${l}px round ${rad}px ${rad}px 0 0)`;
+    Object.assign(img.style,{inset:'auto',left:0,top:0,maxWidth:'none',width:fw+'px',height:fh+'px',transform:`translate(${mix(ax,fx,e)}px,${mix(ay,fy,e)}px) scale(${mix(aw/fw,1,e)})`});
+    const o=Math.max(0,1-p*4),q=Math.min(1,Math.max(0,(p-.55)/.25));
+    text.style.opacity=o;text.style.visibility=o?'visible':'hidden';text.style.transform=`translateY(${-p*120}px)`;
+    shade.style.opacity=q;city.style.opacity=q;city.style.transform=`translateY(${(1-q)*30}px)`;
+    head.classList.toggle('w',e>.9);
+  };
+  let due=0;const ask=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;step()})},redo=()=>{last=-1;ask()};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',redo);document.fonts&&document.fonts.ready.then(redo);step();
 }
 
 // App page: the phone changes with each chapter
