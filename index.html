@@ -208,8 +208,8 @@ document.querySelectorAll('[name=who]').forEach(e=>e.addEventListener('change',s
 $('f').addEventListener('submit',e=>{e.preventDefault();const m=$('email');
  if(!m.value.trim()||!m.validity.valid){m.setAttribute('aria-invalid','true');$('msg').textContent='Please enter a valid email address.';m.focus();return}
  m.removeAttribute('aria-invalid');
- // Draft only: connect this to a real sign-up service before launch.
- $('msg').textContent='This is a preview, so nothing was sent or saved. The form will be connected before the site goes live.'});
+ // Draft only: connect this to a real sign-up service.
+ $('msg').textContent='Sign-ups aren’t open yet, so nothing was sent or saved. Please check back soon.'});
 }
 </script>
 </body></html>
