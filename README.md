@@ -13,19 +13,22 @@ _Last updated: December 29, 2026_
 **Done and live**
 
 - [x] Six pages: Home, The app, Mission, About, Partners and Join
+- [x] Dec 29: real photos of people on every page, replacing the drawings and 3D pictures
+- [x] Dec 29: the roadmap now ends on a dark New York map with people on it, like the LinkedIn banner
+- [x] Dec 29: New York City named as the launch city
 - [x] Dec 29: roadmap on the home page, and a horizontal version of the goals on the Mission page
 - [x] Dec 29: Partners page for brands and creators
 - [x] Dec 29: crews described only as communities
 - [x] Dec 28: font matched to the logo, and tan changed to light blue
-- [x] Dec 28: building and people back on the home page
 - [x] Dec 28: separate pages with smooth transitions
 
 **In progress**
 
-- [ ] Internships page: built on the `internships` branch, not live. It needs an application form that saves what people send (`APPLY_FORM` in `assets/site.js` on that branch).
+- [ ] Internships page: built on the `internships` branch, not live. It needs an application form that saves what people send (`APPLY_FORM` in `assets/site.js` on that branch). It still uses the drawings.
 
 **Waiting on Michelle**
 
+- [ ] Optional: send photos of real beta testers, with their permission, to replace the stock photos
 - [ ] Choose a sign-up service for the Join form (it currently saves nothing)
 - [ ] Send the link to the internship application form
 - [ ] Check the Partners page, the mission wording, the safety rules and the company roadmap on the About page
@@ -44,10 +47,15 @@ Download the repository and open `index.html` in a browser. There is nothing to 
 
 - `index.html`, `app.html`, `mission.html`, `about.html`, `partners.html`, `join.html`: one file per page. The header and footer are repeated in each, so change them in all six.
 - `assets/site.css`: colours, type (Geist, the closest match to the logo lettering), layout and the page transitions.
-- `assets/site.js`: the doorway zoom on the home page, the phone on the app page and the form.
-- `assets/*.webp`: the pictures. They are 3D renders made for Kaza.
-- `assets/home.svg`, `assets/home-tall.svg`: the apartment building on the home page, for wide screens and phones.
-- `assets/stop-*.svg`: the five pictures on the roadmap.
+- `assets/site.js`: the doorway that opens on the home page, the phone on the app page and the form.
+- `assets/nyc.webp`, `assets/nyc-tall.webp`: the map of downtown Manhattan, for wide screens and phones. It is drawn from OpenStreetMap and Overture Maps data, so keep the credit line on the page.
+- `assets/street.webp`, `dinner.webp`, `station.webp`, `tennis.webp`, `roof.webp`, `movein.webp`: the large photos.
+- `assets/arch-*.webp`, `assets/p1.webp` to `p6.webp`: the arch photos and the faces on the map.
+- Not used now, kept in case you want them back: `home.svg`, `home-tall.svg`, `stop-*.svg`, `about.webp`, `hall.webp`.
+
+## Photos
+
+The photos come from [Pexels](https://www.pexels.com/license/) and are free for commercial use. The people in them are models, not Kaza users, so don't call them users or give them quotes. Pexels photo numbers: 6140417 (street), 6955659 (dinner), 6140653 (station), 2568551 (tennis), 7502611 (roof), 7464498 (move-in), 26754538, 5319373, 7243114, 7928341, 7228215, 14464893, 40913161, 5370372, 35605779, 16400126. Each one is at `https://www.pexels.com/photo/` followed by its number.
 
 ## Make a change
 
