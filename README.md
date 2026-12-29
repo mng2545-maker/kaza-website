@@ -2,7 +2,23 @@
 
 The company website for Kaza, a social app for people moving to a new city.
 
-**Status: second draft.** The sign-up form is not connected yet.
+## Current status
+
+**Read this before every change, and update it with every change.** Pull the latest version first, because someone else may be editing too.
+
+_Last updated: December 28, 2026_
+
+**Live:** https://mng2545-maker.github.io/kaza-website/ with five pages: Home, The app, Mission, About and Join.
+
+**In progress:** an Internships page, on the `internships` branch. It is waiting for an application form that saves what people send.
+
+**Not working yet:** the form on the Join page saves nothing.
+
+**Recent changes**
+
+- Dec 28: matched the font to the logo, and changed tan to light blue.
+- Dec 28: brought back the building and people on the home page.
+- Dec 28: redesigned the site as separate pages with smooth transitions.
 
 ## See it on your computer
 
@@ -20,7 +36,7 @@ Download the repository and open `index.html` in a browser. There is nothing to 
 
 When you change a file in `assets`, raise the `?v=` number after its name in all five pages. Otherwise returning visitors can see the old version for about ten minutes.
 
-Work on a branch and open a pull request so the other founder can look before it is merged.
+Read the current status above first, then work on a branch and open a pull request so the other founder can look before it is merged.
 
 ## Still to do
 
