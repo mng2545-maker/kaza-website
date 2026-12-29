@@ -22,7 +22,7 @@ h3{font:500 clamp(21px,1.8vw,25px)/1.25 var(--font);letter-spacing:-.02em}
 header{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:40px;padding-block:26px}
 header.w{color:#fff}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;min-height:44px}
-.logo svg{height:32px;width:33px}.logo i{height:25px;aspect-ratio:468/162;background:currentColor;-webkit-mask:url(word.png?v=3) center/contain no-repeat;mask:url(word.png?v=3) center/contain no-repeat}
+.logo svg{height:32px;width:33px}.logo i{height:25px;aspect-ratio:468/162;background:currentColor;-webkit-mask:url(word.png?v=5) center/contain no-repeat;mask:url(word.png?v=5) center/contain no-repeat}
 header nav{display:flex;gap:36px}header nav a{font-size:17px;text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/0 1px no-repeat;transition:background-size .45s var(--ease)}
 header nav a:hover,header nav a[aria-current]{background-size:100% 1px}
 .menu{display:none}
@@ -48,6 +48,31 @@ header nav a:hover,header nav a[aria-current]{background-size:100% 1px}
 .rows svg{width:34px;transition:transform .6s var(--ease)}
 @media(hover:hover){.rows a:hover{padding-left:24px}.rows a:hover svg{transform:translateX(8px)}}
 
+/* Home: the roadmap */
+.journey{padding-block:clamp(56px,7vw,110px) clamp(80px,9vw,140px)}.journey .lead{margin-top:20px}
+.ride{margin-top:44px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#7f9ac4 transparent}
+.line{position:relative;height:700px;min-width:1240px}
+.line>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.line path{fill:none;stroke:var(--ink);stroke-width:5;vector-effect:non-scaling-stroke}
+.js .line>svg{clip-path:inset(-20px 100% -20px 0);transition:clip-path 2.4s cubic-bezier(.5,0,.3,1)}.js .line.in>svg{clip-path:inset(-20px 0 -20px 0)}
+.stop{position:absolute;width:19%;top:0;height:700px}
+.stop img{position:absolute;left:0;bottom:370px;height:228px;width:auto}
+.stop div{position:absolute;top:330px;padding-top:28px}
+.stop div::before,.way li::before{content:"";position:absolute;box-sizing:border-box;top:-12px;left:0;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+.stop p{margin-top:8px;font-size:17px;line-height:1.5}
+.stop:nth-child(3){left:34%}.stop:nth-child(4){left:56%}.stop:nth-child(5){left:78%}
+.up,.down{left:4.62%;width:20%}.up img,.down img{height:148px}
+.up img{bottom:540px}.up div{top:160px;padding-top:20px}
+.down img{bottom:200px}.down div{top:500px;padding-top:20px}
+.up p,.down p{font-size:16px;margin-top:4px}
+.js .stop{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}.js .line.in .stop{opacity:1;transform:none}
+.js .stop:nth-child(1),.js .stop:nth-child(2){transition-delay:.35s}.js .stop:nth-child(3){transition-delay:.8s}.js .stop:nth-child(4){transition-delay:1.2s}.js .stop:nth-child(5){transition-delay:1.6s}
+.small{margin-top:34px;font-size:16px}.small a{text-underline-offset:4px}.hint{display:none}
+
+/* Mission: a line of stops */
+.way{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:84px;border-top:5px solid var(--ink)}
+.way li{position:relative;padding:34px 28px 0 0}.way li::before{top:-14.5px}.way p{margin-top:8px}
+
 /* App page */
 .top{padding-top:clamp(150px,17vw,240px)}
 .tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw}
@@ -66,6 +91,7 @@ header nav a:hover,header nav a[aria-current]{background-size:100% 1px}
 .pin{position:absolute;display:flex;align-items:center;gap:8px}.pin .ar{width:42px;height:54px;border:3px solid #fff;padding-bottom:5px;font-size:19px}.pin span{background:#fff;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:500}
 .sheet{position:absolute;inset:auto 0 0;background:#fff;border-radius:26px 26px 0 0;padding:12px 24px 22px}.sheet .ln:first-child{border:0}
 .a{background:#9fbdeb}.b{background:var(--light)}.c{background:var(--ink);color:#fff}
+.vid{margin:18px 0 8px;height:150px;border-radius:16px;overflow:hidden}.vid svg{display:block;width:100%;height:100%}
 .note{font-size:15px;color:var(--soft)}
 
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,8vw,130px)}
@@ -76,12 +102,16 @@ header nav a:hover,header nav a[aria-current]{background-size:100% 1px}
 /* Mission */
 .over{text-shadow:0 0 40px #0b152955}.btn{text-shadow:none}
 .essay{max-width:1000px;margin:auto}.essay .say+.say{margin-top:.9em}
-.count{margin-top:64px}.count li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding-block:30px;border-top:1px solid #14203333;align-items:baseline}.count li:last-child{border-bottom:1px solid #14203333}
-.count h3{font-size:clamp(27px,3vw,42px);font-weight:400}
 
 /* About */
 .road{margin-top:72px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
 .road li{padding-top:22px;border-top:1px solid var(--ink)}.road small{font-size:16px;color:var(--soft)}.road h3{margin:52px 0 10px}
+
+/* Partners */
+.intern{padding-top:clamp(140px,14vw,210px)}.intern .lead{margin:24px 0 34px}.intern h1{max-width:8.5em}
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,8vw,130px);padding-block:clamp(72px,8vw,120px)}.role+.role{border-top:1px solid var(--rule)}
+.trio{display:flex;justify-content:center;gap:clamp(12px,5vw,72px);margin-top:clamp(48px,6vw,84px)}.trio img{width:min(26%,290px);height:auto}
+.offer ul{margin-top:30px}.offer li{padding:22px 0;border-top:1px solid var(--rule)}.offer li p{margin-top:6px}
 
 /* Join */
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh}
@@ -119,8 +149,8 @@ header{padding-block:18px}header nav{display:none}.menu{display:block}
 .shot>img{object-position:78% 60%}.tour{padding-top:72px}.walk .btn,.over .go{margin-top:auto}.walk .over{justify-content:flex-start;padding-top:96px}.walk h1{font-size:clamp(42px,11.5vw,72px)}.walk .over{padding-bottom:26px}.walk .lead{max-width:none;font-size:17px;margin:16px 0 22px}
 .rows a{grid-template-columns:minmax(0,1fr) 30px;gap:12px 20px}.rows span{grid-row:2}.rows svg{width:28px}
 .tour{display:block}.tour aside{display:none}.ch{min-height:0;max-width:none;padding-bottom:88px}.phone.m{display:block;margin:44px auto 0;height:690px}.phone.m .scr{opacity:1;transform:none}
-.two,.count li{grid-template-columns:minmax(0,1fr);gap:28px}.count li{gap:8px}.stick{position:static}
+.two,.role{grid-template-columns:minmax(0,1fr);gap:28px}.hint{display:block;margin-top:18px;color:var(--soft)}.hint+.small{margin-top:10px}.ride{scrollbar-width:none}.way{grid-template-columns:minmax(0,1fr);border-top:0;border-left:5px solid var(--ink);margin:52px 0 0 11px}.way li{padding:0 0 40px 34px}.way li:last-child{padding-bottom:0}.way li::before{top:3px;left:-14px}.stick{position:static}
 .road{grid-template-columns:repeat(2,minmax(0,1fr))}.road h3{margin-top:26px}
 .join{grid-template-columns:minmax(0,1fr)}.join .shot{min-height:52svh}.join .over{min-height:52svh;padding-block:100px 34px}form{padding-top:52px}}
 @media(max-width:480px){.road{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.walk{height:auto}.js .rise,.enter,.scr{opacity:1;transform:none;transition:none;animation:none}.scr:not(.on){visibility:hidden}.phone.m .scr{visibility:visible}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(prefers-reduced-motion:reduce){.js .line>svg{clip-path:none;transition:none}.js .stop{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.walk{height:auto}.js .rise,.enter,.scr{opacity:1;transform:none;transition:none;animation:none}.scr:not(.on){visibility:hidden}.phone.m .scr{visibility:visible}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

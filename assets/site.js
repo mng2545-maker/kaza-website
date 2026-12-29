@@ -5,6 +5,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Gentle reveal on scroll
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 $$('.rise').forEach(e=>seen.observe(e));
+const line=$('.line');
+if(line)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){line.classList.add('in');o.disconnect()}}),{threshold:.2}).observe(line);
 
 // Home: walk through the doorway as you scroll
 const walk=$('.walk');
