@@ -18,6 +18,8 @@ Download the repository and open `index.html` in a browser. There is nothing to 
 
 ## Make a change
 
+When you change a file in `assets`, raise the `?v=` number after its name in all five pages. Otherwise returning visitors can see the old version for about ten minutes.
+
 Work on a branch and open a pull request so the other founder can look before it is merged.
 
 ## Still to do
