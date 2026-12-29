@@ -21,6 +21,6 @@ Work on a branch and open a pull request so the other founder can look before it
 - [ ] Add a privacy notice and a contact email
 - [ ] Choose the final logo lettering (the bolder version is in use)
 - [ ] Confirm the roadmap and the safety rules
-- [ ] Choose the hosting, buy the domain and connect it
+- [ ] Buy the domain and connect it under Settings > Pages
 
-The site is not live yet, and where to host it is still being decided. Please keep this repository private until then.
+The site is hosted with GitHub Pages from the `main` branch, so anything merged there goes live.
