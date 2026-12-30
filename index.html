@@ -8,11 +8,12 @@
 <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=25">
 
-<link rel="preload" href="assets/rooftop.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/sunset.webp" as="image" fetchpriority="high">
 <link rel="preload" as="image" href="assets/door-mark.svg?v=23">
+<link rel="prefetch" href="app.html" as="document">
 <link rel="stylesheet" href="assets/rooms.css?v=25">
 <link rel="stylesheet" href="assets/saturday.css?v=25">
-<link rel="stylesheet" href="assets/arrival.css?v=25">
+<link rel="stylesheet" href="assets/arrival.css?v=26">
 <script>document.documentElement.classList.add('js')</script>
 </head><body class="home">
 
@@ -36,25 +37,36 @@
 </header>
 <main>
 <section class="hangout" aria-labelledby="hello">
-<div class="reel">
-  <img src="assets/rooftop.webp" alt="Friends laughing together above the St. Louis skyline at sunset" width="1795" height="876" fetchpriority="high" class="current">
-  <img src="assets/tennis.webp" alt="Playing tennis in the late afternoon sun" fetchpriority="low" aria-hidden="true">
-  <img src="assets/dinner.webp" alt="Friends passing plates at a crowded dinner table" fetchpriority="low" aria-hidden="true">
+<div class="architecture">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true">
+    <div class="spill"></div>
+  </div>
+  <a class="portal" href="app.html" aria-label="Step through the doorway to open the Kaza app preview">
+    <div class="vault">
+      <div class="reel">
+        <img src="assets/sunset.webp" alt="A rooftop hangout at sunset by the Gateway Arch" width="1024" height="1536" fetchpriority="high" class="current">
+        <img src="assets/arch-tennis.webp" alt="Taking a break together by the tennis court" fetchpriority="low" aria-hidden="true">
+        <img src="assets/dinner.webp" alt="Friends passing dishes around the dinner table" fetchpriority="low" aria-hidden="true">
+      </div>
+    </div>
+    <div class="sill" aria-hidden="true"></div>
+  </a>
 </div>
 <div class="welcome">
   <p class="launch-city"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5.8-8 12-8 12s-8-6.2-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>St. Louis, MO <i></i> Launching 2027</p>
   <h1 id="hello"><span>Meet your</span><br><span>people.<svg class="swash" viewBox="0 0 430 40" aria-hidden="true"><path pathLength="1" d="M5 32C62 15 248-2 419 13Q452 18 248 30"/></svg></span></h1>
   <p class="intro">Make friends in St. Louis over a game of tennis, a slice of pizza or a night on the roof.</p>
   <div class="hero-actions">
-    <a class="btn" href="#demo">Explore hangouts <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    <a class="explain-app" href="app.html"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17"/><path d="m15 11.5 9.5 6.5-9.5 6.5z"/></svg>See how it works</a>
+    <a class="btn enter" href="app.html">Open Kaza <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <a class="explore" href="#demo">Explore hangouts <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
   </div>
 </div>
 <button type="button" class="scribble" aria-label="You’re invited! Open the rooftop invitation" aria-haspopup="dialog">
-<svg viewBox="0 0 125 85"><path pathLength="1" d="M119 76Q53 90 33 51C14 14 63 20 50 43S-4 45 11 6M4 22 11 4 21 18"/></svg>
+<svg viewBox="0 0 121 73" aria-hidden="true"><path pathLength="1" d="M3 66C51 68 75 33 54 29S47 79 112 6M94 10 114 4 111 24"/></svg>
 <span>you’re invited!</span></button>
 <div class="edges">
-  <a href="#demo" class="scroll-hint"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Scroll to explore</a>
+  <a href="#demo" class="scroll-hint"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Scroll for more</a>
   <div class="gallery-nav" role="group" aria-label="Hangout photos">
     <span class="counter" aria-live="polite" aria-atomic="true"><b>01</b><i></i>03</span>
     <button type="button" aria-label="Previous photo"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
@@ -148,7 +160,7 @@
 <small><span>St. Louis · 2027</span><a href="partners.html#idea">Host a hangout ↗</a></small>
 </footer>
 <script src="assets/site.js?v=25"></script>
-<script type="module" src="assets/arrival.js?v=25"></script>
+<script type="module" src="assets/arrival.js?v=26"></script>
 <script src="assets/rooms.js?v=25"></script>
 <script type="module" src="assets/saturday.js?v=25"></script>
 </body></html>

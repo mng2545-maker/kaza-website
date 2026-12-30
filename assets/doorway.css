@@ -1,0 +1,48 @@
+/* Only exists when the homepage scene and its aperture travel together. */
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-group(foyer),::view-transition-group(roof-view),
+ ::view-transition-group(court-view),::view-transition-group(table-view){
+   z-index:2;animation-duration:1.24s
+ }
+ ::view-transition-group(invitation),::view-transition-group(masthead),::view-transition-group(edge),::view-transition-group(note){
+   z-index:3;animation-duration:.26s
+ }
+ ::view-transition-old(invitation),::view-transition-old(masthead),::view-transition-old(edge),::view-transition-old(note){
+   animation:clear-stage .26s ease-in both
+ }
+ ::view-transition-old(foyer),::view-transition-old(roof-view),
+ ::view-transition-old(court-view),::view-transition-old(table-view){animation:none}
+ ::view-transition-image-pair(roof-view),::view-transition-image-pair(court-view),::view-transition-image-pair(table-view){
+   overflow:clip;border-radius:50% 50% 0 0 / 31.7% 31.7% 0 0;background:center / cover no-repeat
+ }
+ ::view-transition-image-pair(roof-view){background-image:url(sunset.webp)}
+ ::view-transition-image-pair(court-view){background-image:url(arch-tennis.webp)}
+ ::view-transition-image-pair(table-view){background-image:url(dinner.webp)}
+ .through::view-transition-image-pair(foyer){transform-origin:var(--sight)}
+ .through::view-transition-image-pair(foyer),.through::view-transition-image-pair(roof-view),
+ .through::view-transition-image-pair(court-view),.through::view-transition-image-pair(table-view){
+   animation:step-inside 1.22s both
+ }
+ .through::view-transition-old(roof-view),.through::view-transition-old(court-view),.through::view-transition-old(table-view){
+   animation:clear-stage .38s ease .05s both
+ }
+ .through::view-transition-group(root){animation-duration:1.22s;z-index:4}
+ .through::view-transition-new(root){animation:arrive-inside 1.22s both}
+ .through::view-transition-group(roof-view),.through::view-transition-group(court-view),.through::view-transition-group(table-view){
+   animation-name:light-through;animation-timing-function:linear;animation-fill-mode:both
+ }
+ @keyframes light-through{
+   0%,55%{filter:none}
+   74%,100%{filter:brightness(1.58) saturate(.7) blur(7px)}
+ }
+ .through::view-transition-image-pair(root){background:transparent}
+ @keyframes clear-stage{to{opacity:0}}
+ @keyframes step-inside{
+   from{transform:translate(0,0) scale(1);animation-timing-function:cubic-bezier(.63,.02,.22,1)}
+   82%,100%{transform:var(--through)}
+ }
+ @keyframes arrive-inside{
+   0%,63%{opacity:0;transform:scale(1.045);animation-timing-function:cubic-bezier(.32,.04,.18,1)}
+   100%{opacity:1;transform:none}
+ }
+}

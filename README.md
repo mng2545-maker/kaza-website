@@ -14,7 +14,7 @@ _Last updated: December 30, 2026_
 
 [Public St. Louis preview](https://kaza-stl-2027.codergautam.chatgpt.site/)
 
-The six pages on `stl-2027-preview` introduce Kaza through the experience of coming to a hangout alone. The homepage opens on a rooftop gathering. Scroll to three sample invitations and try asking the host about coming solo. Friends and plans come first throughout the site. Roommate tools are opt-in.
+The six pages on `stl-2027-preview` introduce Kaza through the experience of coming to a hangout alone. The homepage frames a rooftop gathering in the Kaza doorway. Click the photo or Open Kaza to enter the interactive app preview, or use the arrows to try a different scene. Scroll to three sample invitations and try asking the host about coming solo. Friends and plans come first throughout the site. Roommate tools are opt-in.
 
 The app tour starts with a walk or jog in Forest Park. Meet the crew, arrange to meet someone early and vote on coffee afterward. Mission has a stack of photos with first-timer stories. About switches between day and dusk. Partners offers sample host invitations. The Join postcard reflects the selected plan. Host ideas link to `join.html#partner-1`, `#partner-2` and `#partner-3`. All replies, RSVPs and waitlist entries are temporary previews in this browser tab. The public demo runs separately from GitHub Pages.
 
@@ -66,7 +66,8 @@ From the website directory run `python3 -m http.server 3000 --bind 127.0.0.1` an
 
 - `index.html`, `app.html`, `mission.html`, `about.html`, `partners.html`, `join.html`: one file per page. The header and footer are repeated in each, so change them in all six.
 - `assets/site.css`: colours, layout and transitions. Local fonts and licenses are in `assets/fonts/`.
-- `assets/arrival.css` and `assets/arrival.js` control the homepage photo reel and sample invitation conversations.
+- `assets/arrival.css` and `assets/arrival.js` control the homepage doorway, photo reel and sample invitation conversations. The plaster texture is an SVG tile.
+- `assets/doorway.js` and `assets/doorway.css` move the homepage scene into the app preview. Load the script in the head before the first `pagereveal` event so that the transition also works on a cold page load. The transition uses the actual size and position of the opening. Reduced motion keeps ordinary links. Test all three photos, keyboard activation, Back and mobile taps whenever the doorway changes.
 - `assets/saturday.css` and `assets/saturday.js` handle the new guide. Its drawings are `morning.svg` and `block.svg`.
 - `assets/site.js`: mobile navigation, scroll effects and the preview form.
 - `assets/rooms.css` and `assets/rooms.js` provide the cross-page doorway transition, product tour and partner links. The transition uses `assets/door-mark.svg` in browsers with cross-document View Transitions enabled. Reduced motion uses ordinary page navigation.
@@ -80,7 +81,7 @@ From the website directory run `python3 -m http.server 3000 --bind 127.0.0.1` an
 
 ## Photos
 
-The rooftop hero (`assets/rooftop.webp`) is an original AI-generated scene of fictional friends, not a photo of a Kaza event. The other photos come from [Pexels](https://www.pexels.com/license/) and are free for commercial use. The people in them are models, not Kaza users, so don't call them users or give them quotes. Pexels photo numbers: 6140417 (street), 6955659 (dinner), 6140653 (station), 2568551 (tennis), 7502611 (roof), 7464498 (move-in), 26754538, 5319373, 7243114, 7928341, 7228215, 14464893, 40913161, 5370372, 35605779, 16400126. Each one is at `https://www.pexels.com/photo/` followed by its number.
+The doorway photo (`assets/sunset.webp`) and the retired wide rooftop scene (`assets/rooftop.webp`) are AI-generated images of fictional friends. The other photos come from [Pexels](https://www.pexels.com/license/) and are free for commercial use. The people in them are models, not Kaza users, so don't call them users or give them quotes. Pexels photo numbers: 6140417 (street), 6955659 (dinner), 6140653 (station), 2568551 (tennis), 7502611 (roof), 7464498 (move-in), 26754538, 5319373, 7243114, 7928341, 7228215, 14464893, 40913161, 5370372, 35605779, 16400126. Each one is at `https://www.pexels.com/photo/` followed by its number.
 
 ## Make a change
 

@@ -117,3 +117,57 @@ dialog.addEventListener('click', e => {
   const box = dialog.getBoundingClientRect();
   if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
 });
+
+// Give the next page the actual screen geometry of the opening. The rest of
+// the site keeps its regular transition, including Back and Forward.
+const entrance = hero.querySelector('.portal');
+const reel = hero.querySelector('.reel');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const wall = hero.querySelector('.architecture');
+// A small change of perspective inside the fixed frame on fine pointers.
+entrance.addEventListener('pointermove', e => {
+  if (reduced.matches || e.pointerType !== 'mouse') return;
+  const r = entrance.getBoundingClientRect();
+  reel.style.setProperty('--px', ((.5 - (e.clientX-r.left)/r.width) * 3)+'%');
+  reel.style.setProperty('--py', ((.5 - (e.clientY-r.top)/r.height) * 3)+'%');
+});
+entrance.addEventListener('pointerleave', () => {
+  reel.style.removeProperty('--px');
+  reel.style.removeProperty('--py');
+});
+let crossing = false;
+const resetEntrance = () => {
+  crossing = false;
+  document.documentElement.classList.remove('enter-kaza','fallback');
+  reel.style.removeProperty('view-transition-name');
+  wall.getAnimations().forEach(a => a.cancel());
+};
+addEventListener('pageshow', resetEntrance);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href="app.html"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.altKey || event.shiftKey || reduced.matches || document.querySelector('.menu[open]')) return;
+  const r = reel.getBoundingClientRect();
+  if (r.bottom <= 0 || r.top >= innerHeight) return;
+  if ('onpageswap' in window && CSS.supports('view-transition-name', 'foyer')) {
+    reel.style.viewTransitionName = ['roof-view','court-view','table-view'][now];
+    document.documentElement.classList.add('enter-kaza');
+    // A cancelled navigation should not affect the next link.
+    setTimeout(resetEntrance, 4500);
+    return;
+  }
+  if (!wall.animate) return;
+  event.preventDefault();
+  if (crossing) return;
+  crossing = true;
+  document.documentElement.classList.add('fallback');
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
+  const scale = Math.max(innerWidth / r.width, 1.65 * innerHeight / r.height) * 1.05;
+  const animation = wall.animate([
+    {transform:'none'}, {transform:`translate(${innerWidth/2-x}px,${innerHeight/2-y}px) scale(${scale})`}
+  ], {duration:760, easing:'cubic-bezier(.63,0,.19,1)', fill:'forwards'});
+  wall.style.transformOrigin = x+'px '+(y - wall.getBoundingClientRect().top)+'px';
+  document.documentElement.classList.add('enter-kaza');
+  animation.onfinish = () => location.assign(link.href);
+});
