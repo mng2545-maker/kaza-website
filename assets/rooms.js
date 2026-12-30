@@ -19,7 +19,7 @@
     const area = one(surface);
     let origin;
     area.addEventListener('touchstart', event => {
-      origin = event.touches.length === 1 ? event.touches[0] : null;
+      origin = event.touches.length === 1 && !event.target.closest('.matching,.plan-map') ? event.touches[0] : null;
     }, {passive:true});
     area.addEventListener('touchend', event => {
       if (!origin) return;
@@ -49,7 +49,8 @@
       one('.page-turn span').textContent = (current+1)+' / '+modes.length;
     }
     function fromHash(){
-      const index = modes.findIndex(mode => '#'+mode.id === location.hash);
+      const hash = location.hash === '#invites' ? '#city' : location.hash;
+      const index = modes.findIndex(mode => '#'+mode.id === hash);
       if(index >= 0 || !location.hash) present(Math.max(0,index));
     }
     function choose(index) {
@@ -57,6 +58,13 @@
       history.replaceState(null,'','#'+modes[current].id);
     }
     modes.forEach((mode,i) => mode.onclick = () => choose(i));
+    one('#profile')?.addEventListener('click', event => {
+      if (!event.target.closest('a[href="#roommates"]') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      choose(0);
+      modes[0].focus({preventScroll:true});
+      one('.studio .phone').scrollIntoView({block:'center'});
+    });
     arrows('.walkthrough .page-turn',delta => choose(current + delta));
     browse('.studio',modes, delta => choose(current + delta));
     present(0);

@@ -90,3 +90,16 @@
  .studio .map.on .pin:nth-of-type(3){animation-delay:.09s}
  .studio .map.on .pin:nth-of-type(4){animation-delay:.18s}
 }
+
+/* Link the sample profiles to the guided setup without moving the phone. */
+.app-page .setup-link{display:inline-flex;margin:0 0 clamp(24px,3vw,56px);padding-bottom:12px;font-size:16px}
+.setup-link .arrow{width:17px;height:17px}
+.setup-link:hover .arrow{translate:0 3px}
+.app-page .feature{margin-bottom:14px}
+.app-page #profile{scroll-margin-top:0}
+@media(max-width:800px){
+ .app-page .setup-link{margin:0 auto 0 0;padding-top:0}
+ .app-page .feature{margin-bottom:0}
+ .app-page .walkthrough{row-gap:15px}
+ .app-page .walkthrough .modes{box-shadow:0 1px 0 #141f3115}
+}

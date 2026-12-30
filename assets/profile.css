@@ -1,0 +1,94 @@
+.profile-workshop {
+  padding:clamp(54px,7vw,140px) var(--gutter);
+  background:var(--navy); color:white;
+  display:grid; gap:5vw; grid-template-columns:44fr 56fr;
+  align-items:start;
+}
+.pw-intro { position:sticky; top:10vh; padding-top:1vw }
+.profile-workshop h2 { font-size:clamp(72px,8vw,145px); text-wrap:initial }
+.pw-intro p { margin-top:30px; max-width:22em; text-wrap:pretty }
+.pw-intro img { width:95%; height:auto; margin-top:4vw }
+.pw-sheet {
+  padding:clamp(26px,3.6vw,68px);
+  color:var(--navy); background:white;
+  font:400 16px/1.42 var(--font); letter-spacing:-.013em;
+  overflow-wrap:anywhere;
+}
+.pw-index, .pw-toggle, .pw-route, .pw-sheet dl>div {
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+.pw-index { color:var(--steel); font-weight:600; font-size:14px; margin-bottom:24px }
+.pw-sheet form { display:grid; gap:18px; padding:0; scroll-margin-top:36px; max-width:none }
+.pw-sheet h3 { font:400 clamp(42px,4vw,76px)/1 var(--display); letter-spacing:-.034em; outline:none; text-wrap:balance }
+.pw-sheet h4 { margin:6px 0 0 }
+.pw-sheet p,.pw-sheet small,.pw-sheet dt { font-size:15px; color:var(--soft); text-wrap:pretty }
+.pw-sheet button,.pw-sheet select,.pw-sheet input { font:inherit; color:inherit; margin:0 }
+.pw-sheet button { padding:0; border:none; background:none; cursor:pointer; min-height:44px }
+.pw-sheet button:focus-visible,.pw-sheet input:focus-visible,.pw-sheet select:focus-visible,
+.pw-options input:focus-visible+span { outline:2px solid var(--steel); outline-offset:3px }
+.pw-sheet .pw-route {
+  font:500 clamp(22px,2vw,32px)/1.25 var(--font); letter-spacing:-.035em;
+  padding-top:18px; border-top:1px solid var(--rule); text-align:left;
+}
+.pw-route small { display:block; margin-top:4px; font-weight:400; letter-spacing:-.015em }
+.pw-route::after {
+  content:'→'; border-radius:50%; font-size:24px; flex:none; background:var(--mist);
+  width:48px; line-height:48px; text-align:center;
+}
+.pw-route:hover::after,.pw-sheet .pw-main,.pw-options input:checked+span,
+.pw-options button[aria-pressed=true],.pw-sheet .pw-last { background:var(--navy); color:white }
+.pw-toggle { font-size:17px; cursor:pointer; margin-top:6px; min-height:40px }
+.pw-toggle input {
+  flex:none; appearance:none; background:var(--soft); padding:4px; border-radius:40px; width:50px; height:29px; cursor:pointer;
+}
+.pw-toggle input::after { content:""; background:white; display:block; width:21px; height:21px; border-radius:50% }
+.pw-toggle input:checked { background:var(--navy) }
+.pw-toggle input:checked::after { transform:translateX(21px) }
+.pw-sheet .pw-mode { margin-top:-14px; font-size:14px }
+.pw-person { display:flex; gap:22px; align-items:center; margin-top:6px }
+.pw-person img { width:70px; height:86px; border-radius:36px 36px 4px 4px; object-fit:cover; background:var(--mist) }
+.pw-person img[src$="svg"] { object-fit:contain; padding:16px }
+.pw-person strong { font-size:26px; font-weight:500; line-height:1.15 }
+.pw-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+.pw-input,.pw-sheet legend { flex:1; font-weight:500 }
+.pw-input input,.pw-input select {
+  display:block; width:100%; border:0; border-bottom:1px solid var(--steel); border-radius:0;
+  min-height:44px; background:white; font-weight:400; padding:6px 0; text-overflow:ellipsis;
+}
+.pw-controls,.pw-options { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+.pw-controls { align-items:center; gap:18px }
+.pw-sheet .pw-text { justify-self:start; text-decoration:underline; text-underline-offset:4px; font-size:15px }
+.pw-options label { cursor:pointer; position:relative }
+.pw-options input { position:absolute; opacity:0; top:50%; left:8px }
+.pw-options span,.pw-options button,.pw-sheet .pw-main {
+  display:flex; align-items:center; min-height:44px; border:1px solid var(--rule); border-radius:36px;
+  padding:8px 16px; font-size:15px; font-weight:500;
+}
+.pw-options label:hover span,.pw-options button:hover { border-color:var(--navy) }
+.pw-sheet .pw-main { border:none; font-size:16px; min-height:50px; padding:10px 24px }
+.pw-sheet .pw-main:hover { background:var(--steel) }
+.pw-prompt,.pw-last { width:fit-content; max-width:90%; padding:14px 20px; background:var(--mist); border-radius:22px 22px 22px 2px }
+.pw-last { justify-self:end; border-radius:22px 22px 2px }
+.pw-sheet dl>div { padding:9px 0; border-bottom:1px solid var(--rule) }
+.pw-sheet dd { text-align:right; max-width:62% }
+@media (max-width:900px) {
+  .profile-workshop { grid-template-columns:1fr; gap:32px; padding-block:44px }
+  .pw-intro { position:static; padding:0 }
+  .pw-intro img { display:none }
+  .pw-intro p { margin-top:18px; max-width:27em }
+  .profile-workshop h2 { font-size:clamp(50px,13vw,90px) }
+}
+@media (max-width:540px) {
+  .pw-sheet { padding:24px 5vw }
+  .pw-sheet form { gap:16px }
+  .pw-sheet h3 { font-size:38px }
+  .pw-index { margin-bottom:18px }
+  .pw-pair { grid-template-columns:1fr }
+  .pw-options span,.pw-options button { padding-inline:12px; font-size:14px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pw-toggle input::after,.pw-route::after,.pw-options span,.pw-main { transition:transform .36s var(--ease),background .24s,color .24s }
+  .pw-route:hover::after { transform:translateX(4px) }
+  .pw-sheet form > :is(h3,.pw-prompt,.pw-person,fieldset,.pw-input,dl) { animation:pw-note .38s var(--ease) both }
+  @keyframes pw-note { from { opacity:0; transform:translateY(8px) } }
+}

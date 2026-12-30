@@ -87,8 +87,17 @@ document.fonts.ready.then(measure);
 arrival.addEventListener('focusin', e=>{
   if (motion.matches && last>.05 && e.target.matches(':focus-visible')) window.scrollTo({top:0,behavior:'instant'});
 });
+const jump = document.querySelector('.tour-jump');
+const destinations = [
+  ['roommates','Try roommate matching'],
+  ['invites','Open the friends map'],
+  ['crews','Explore the running crew']
+];
 document.querySelectorAll('.choices button').forEach((button,i) => {
   button.addEventListener('click',()=>{
+    const [id,label] = destinations[i];
+    jump.href = 'app.html#'+id;
+    jump.querySelector('span').textContent = label;
     document.querySelectorAll('.backdrop img').forEach((image,j)=>image.classList.toggle('selected',i===j));
   });
 });
