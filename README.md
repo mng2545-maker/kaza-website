@@ -1,6 +1,6 @@
 # Kaza website
 
-The company website for Kaza, an app for making friends through small group plans in St. Louis.
+The company website for Kaza, an app for finding roommates and meeting people through hosted plans in Chicago.
 
 ## Current status
 
@@ -10,21 +10,23 @@ _Last updated: December 30, 2026_
 
 **Live site:** https://mng2545-maker.github.io/kaza-website/
 
-**St. Louis 2027 demo**
+**Chicago 2027 website preview**
 
-[Public St. Louis preview](https://kaza-stl-2027.codergautam.chatgpt.site/)
+[Public preview](https://kaza-stl-2027.codergautam.chatgpt.site/)
 
-The six pages on `stl-2027-preview` introduce Kaza through the experience of coming to a hangout alone. The homepage frames a rooftop gathering in the Kaza doorway. Scroll through the logo to try the interactive app preview, or use the arrows to try a different photo first. The Open Kaza link jumps to the same tour. Continue down to three sample invitations and try asking the host about coming solo. Friends and plans come first throughout the site. Roommate tools are opt-in.
+The preview still uses the existing URL and branch name `stl-2027-preview` to preserve shared links. Chicago is the first city. Anyone can join the waitlist. Keep changes to this website separate from the native app and GitHub Pages on `main`.
 
-The app tour starts with a walk or jog in Forest Park. Meet the crew, arrange to meet someone early and vote on coffee afterward. Mission has a stack of photos with first-timer stories. About switches between day and dusk. Partners offers sample host invitations. The Join postcard reflects the selected plan. Host ideas link to `join.html#partner-1`, `#partner-2` and `#partner-3`. All replies, RSVPs and waitlist entries are temporary previews in this browser tab. The public demo runs separately from GitHub Pages.
+Scroll through the Kaza mark on the homepage or use Open Kaza. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
 
-**Try the app on the website**
+- Try `app.html#roommates`. Compare schedules and rent, swipe or use Yes and Pass. Zoe is a mutual match with the default sample. Use `app.html#profile` to try different answers. The example ranks three profiles by agreements on household habits, rent range, move month and scenarios. It never uses names, schools or job titles.
+- Try `app.html#city`. Each pin opens a Kaza or partner plan. Tap a guest to see their sample introduction. RSVP and cancel within the demo. The homepage's invitations reflect its own map selections. No live locations or user event posting.
+- Partner proposals open `join.html#partner` and the three event examples use `#partner-1` through `#partner-3`. Proposals require manual review. Submitting does not publish events.
 
-- Open `app.html#crews` for the Sunday loop or `app.html#friends` for the group conversation.
-- Open `app.html#profile` and choose guided chat or quick taps. The script offers an optional sample LinkedIn name and portrait. It never connects to LinkedIn. Switch on roommates to answer three scenarios and compare an approved draft in `app.html#roommates`.
-- Accept Zoe to try a mutual match. Try a custom question and play both sides before opening the sample chat. The topic filter is a demo aid only. A real service would need separate moderation and housing review.
-- Visit `app.html#city` to join, request or post a plan. Visit `app.html#invites` to RSVP. Simulated sharing is off by default and never reads device location.
-- The website uses scripted replies and fictional people. Refresh to clear the demo. There is no account service, live messaging or native app code here.
+**Waitlist and hosting**
+
+The Join page sends only the form fields to the same-origin `POST /api/signup`. The Sites Worker writes signups and partner proposals to a private D1 database bound as `DB`. There is no public read route. The Sites owner can review the signups table. A repeat signup with the same email is idempotent. Form success confirms storage, not email delivery. No automated email sender is configured. Do not put contact data in this repo.
+
+Run `node server/test.mjs` with Node 24 for local in-memory storage tests. Run `node server/build.mjs /tmp/kaza-output` for a standalone Worker and ordered SQL migrations. Deploy with Sites using a Worker manifest with the same project ID and `"d1":"DB"`. Keep applied migrations intact. A static HTML server can display the six pages but cannot collect signups. The Join form reports an error if storage is unavailable.
 
 **Logo palette and city guide**
 
@@ -49,18 +51,18 @@ The City guide footer links open `index.html#city-guide`. Three illustrated Satu
 **Waiting on Michelle**
 
 - [ ] Optional: send photos of real beta testers, with their permission, to replace the stock photos
-- [ ] Choose a sign-up service for the Join form (it currently saves nothing)
+- [ ] Choose a verified sender and set up launch emails, consent handling and unsubscribe links before sending campaigns.
 - [ ] Check the Partners page, the mission wording, the safety rules and the company roadmap on the About page
-- [ ] Buy the domain and connect it under Settings > Pages
+- [ ] Buy the domain and point it to the server-backed website so signups work.
 - [ ] Choose a contact email, so a privacy notice can be added
 - [ ] Choose the final logo lettering (the bolder version is in use)
 - [ ] Decide whether to add the founders (left out for now)
 
-**What words mean:** a crew is a community you join around an interest, like a run club. It has nothing to do with finding roommates.
+**Launch scope** Roommates and Plans. Only Kaza and approved partners publish events. Circles are deferred.
 
 ## See it on your computer
 
-From the website directory run `python3 -m http.server 3000 --bind 127.0.0.1` and open `http://127.0.0.1:3000/`. This lets the browser load the motion module. No build is needed.
+From the website directory run `python3 -m http.server 3000 --bind 127.0.0.1` and open `http://127.0.0.1:3000/`. This lets the browser load the motion module. This is a static preview only.
 
 ## What is where
 
@@ -70,11 +72,11 @@ From the website directory run `python3 -m http.server 3000 --bind 127.0.0.1` an
 - `assets/threshold.js` and `assets/threshold.css` zoom through the opening in `assets/door-mark.svg` using native scroll progress or a passive animation-frame fallback. Reduced motion keeps the intro and tour in ordinary document flow. Test forward and reverse scrolling, keyboard activation, photo controls and mobile orientation changes when editing the doorway.
 - `assets/studio.js` supplies the same interactive phone to the homepage and standalone tour.
 - `assets/saturday.css` and `assets/saturday.js` handle the new guide. Its drawings are `morning.svg` and `block.svg`.
-- `assets/site.js`: mobile navigation, scroll effects and the preview form.
+- `assets/site.js`: mobile navigation and scroll effects. The Join form is in `assets/postcard.js`.
 - `assets/rooms.css` and `assets/rooms.js` provide the cross-page doorway transition, product tour and partner links. The transition uses `assets/door-mark.svg` in browsers with cross-document View Transitions enabled. Reduced motion uses ordinary page navigation.
 - The `profile`, `matching` and `map-demo` scripts and stylesheets under `assets/` power the app previews. A local `kaza:profile` event updates the comparison after approval or clears it when roommate mode is off.
-- The `tour`, `local`, `story`, `host` and `postcard` files cover the Sunday crew, day and dusk, storytelling on Mission and About, host ideas and the Join preview respectively.
-- `assets/st-louis.svg`, `assets/river.svg`, `assets/city-print.svg` and `assets/boat.svg` contain the new city illustrations.
+- The `local`, `story`, `host` and `postcard` files cover day and dusk, the Mission story, partner ideas and the Join form respectively.
+- `assets/city-print.svg` and `assets/boat.svg` illustrate Chicago on Lake Michigan. The old St. Louis skyline and river are archived.
 - Archived and unused in this preview are `assets/nyc.webp`, `assets/nyc-tall.webp`: the map of downtown Manhattan, for wide screens and phones. It is drawn from OpenStreetMap and Overture Maps data, so keep the credit line on the page.
 - `assets/street.webp`, `dinner.webp`, `station.webp`, `tennis.webp`, `roof.webp`, `movein.webp`: the large photos.
 - `assets/arch-*.webp`, `assets/p1.webp` to `p6.webp`: the arch photos and the faces on the map.
@@ -82,7 +84,7 @@ From the website directory run `python3 -m http.server 3000 --bind 127.0.0.1` an
 
 ## Photos
 
-The doorway photo (`assets/sunset.webp`) and the retired wide rooftop scene (`assets/rooftop.webp`) are AI-generated images of fictional friends. The other photos come from [Pexels](https://www.pexels.com/license/) and are free for commercial use. The people in them are models, not Kaza users, so don't call them users or give them quotes. Pexels photo numbers: 6140417 (street), 6955659 (dinner), 6140653 (station), 2568551 (tennis), 7502611 (roof), 7464498 (move-in), 26754538, 5319373, 7243114, 7928341, 7228215, 14464893, 40913161, 5370372, 35605779, 16400126. Each one is at `https://www.pexels.com/photo/` followed by its number.
+The doorway uses `assets/roof.webp`. The retired sunset (`assets/sunset.webp`) and wide rooftop scene (`assets/rooftop.webp`) are AI-generated images of fictional friends. The other photos come from [Pexels](https://www.pexels.com/license/) and are free for commercial use. The people in them are models, not Kaza users, so don't call them users or give them quotes. Pexels photo numbers: 6140417 (street), 6955659 (dinner), 6140653 (station), 2568551 (tennis), 7502611 (roof), 7464498 (move-in), 26754538, 5319373, 7243114, 7928341, 7228215, 14464893, 40913161, 5370372, 35605779, 16400126. Each one is at `https://www.pexels.com/photo/` followed by its number.
 
 ## Make a change
 

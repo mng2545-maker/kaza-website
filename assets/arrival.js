@@ -1,3 +1,4 @@
+import {attending,respondToPlan} from './plans.js?v=28';
 // The photos move on request, never on a timer.
 const hero = document.querySelector('.hangout');
 const frames = [...hero.querySelectorAll('.reel img')];
@@ -65,6 +66,11 @@ const replies = dialog.querySelector('.reply-space');
 const printButtons = [...document.querySelectorAll('[data-hang]')];
 note.addEventListener('click', () => printButtons[now].click());
 const responses = new Map();
+document.addEventListener('kaza:rsvp',e=>{
+  const key=e.detail;
+  responses.set(key,attending(key)?'yes':null);
+  document.querySelector('[data-hang="'+key+'"] strong').dataset.joined=String(attending(key));
+});
 
 function option(text, fn, primary = false) {
   const button = document.createElement('button');
@@ -88,8 +94,7 @@ function preview(key, focus = false) {
   }
   function respond(value) {
     responses.set(key,value);
-    const label = document.querySelector('[data-hang="'+key+'"] strong');
-    label.dataset.joined = String(value === 'yes');
+    if(value !== 'solo') respondToPlan(key,value==='yes');
     preview(key,true);
   }
   if (state !== 'yes') option(plan.line, () => respond('yes'), true);
@@ -105,7 +110,7 @@ printButtons.forEach(button => button.addEventListener('click', () => {
   dialog.querySelector('#invite-title').textContent = button.querySelector('strong').textContent;
   dialog.querySelector('.where').textContent = 'Friday · ' + button.querySelector('span').textContent;
   dialog.querySelector('.host img').src = 'assets/' + plan.photo + '.webp';
-  dialog.querySelector('.host strong').textContent = plan.name + ' · Host';
+  dialog.querySelector('.host strong').textContent = plan.name + (key === 'dinner' ? ' · Partner host' : ' · Kaza host');
   dialog.querySelector('.host p').textContent = plan.invite;
   preview(key);
   dialog.showModal();

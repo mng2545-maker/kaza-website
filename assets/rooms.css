@@ -5,7 +5,7 @@
  @view-transition{navigation:auto}
  /* The negative space in the 644 × 628 mark, displayed at 50vmin. */
  ::view-transition-group(root){--door:inset(calc(50% - 10.6vmin) calc(50% - 7.75vmin) calc(50% - 24.38vmin) round 8vmin 8vmin 0 0);animation-duration:.66s}
- ::view-transition-image-pair(root){background:var(--navy) url(door-mark.svg?v=23) center / 50vmin auto no-repeat;isolation:isolate}
+ ::view-transition-image-pair(root){background:var(--navy) url(door-mark.svg?v=28) center / 50vmin auto no-repeat;isolation:isolate}
  ::view-transition-old(root),::view-transition-new(root){animation:.66s linear both;mix-blend-mode:normal}
  ::view-transition-old(root){animation-name:step-away}
  ::view-transition-new(root){animation-name:walk-in}
@@ -322,10 +322,10 @@
 @media(max-width:900px){
  .menu summary:after{content:"";width:16px;height:7px;border-block:1px solid;margin-left:8px}
  .menu[open] summary:after{height:1px;border-bottom:0}
- body .menu[open] div{z-index:1;background:var(--navy) url(river.svg?v=23) center bottom / min(100%,680px) auto no-repeat;color:var(--white);padding:74px 8vw min(21vw,17svh);gap:0;justify-content:safe center;overscroll-behavior:contain;height:100dvh}
+ body .menu[open] div{z-index:1;background:var(--navy) url(city-print.svg?v=28#evening) center bottom / min(100%,680px) auto no-repeat;color:var(--white);padding:74px 8vw min(21vw,17svh);gap:0;justify-content:safe center;overscroll-behavior:contain;height:100dvh}
  body .menu[open] div a{font:650 clamp(28px,min(12vw,7svh),68px)/1.1 var(--display);letter-spacing:-.034em;padding:.14em 0;border-bottom:1px solid #ffffff38;display:flex;align-items:center;justify-content:space-between}
  .menu div a[aria-current]{color:var(--ice)}
- .menu div a[aria-current]:after{content:"";width:.5em;height:.5em;background:url(door-mark.svg?v=23) center / contain no-repeat}
+ .menu div a[aria-current]:after{content:"";width:.5em;height:.5em;background:url(door-mark.svg?v=28) center / contain no-repeat}
  .menu div a:last-child{border:none}
 
  @media(max-height:500px){body .menu[open] div{background-image:none;padding-block:68px 22px}}

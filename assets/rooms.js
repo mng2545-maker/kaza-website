@@ -46,6 +46,7 @@
       display(all('.feature'),current);
       photographs(all('.set img'),current);
       photographs(all('.scr'),current,'on');
+      all('.scr').forEach((panel,i) => panel.inert = current !== i);
       one('.page-turn span').textContent = (current+1)+' / '+modes.length;
     }
     function fromHash(){
@@ -56,11 +57,10 @@
     function choose(index) {
       present(index);
       history.replaceState(null,'','#'+modes[current].id);
-      if (modes[current].id === 'city') document.dispatchEvent(new Event('kaza:open-map'));
     }
     modes.forEach((mode,i) => mode.onclick = () => choose(i));
     one('#profile')?.addEventListener('click', event => {
-      const link = event.target.closest('a[href="#roommates"],a[href="#crews"],a[href="#friends"],a[href="#city"]');
+      const link = event.target.closest('a[href="#roommates"],a[href="#city"]');
       if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       choose(modes.indexOf(one(link.hash)));
@@ -79,7 +79,7 @@
     const note = one('#note');
     const prompts = [
       'I’d like to host a beginner Pilates class for eight and serve tea after.',
-      'I’d like to lead an easy mile in Forest Park followed by coffee.',
+      'I’d like to lead an easy mile in Lincoln Park followed by coffee.',
       'I’d like to host a rooftop pizza dinner for six at sunset.'
     ];
     function routeForm(){
@@ -98,7 +98,7 @@
     addEventListener('hashchange',routeForm);
     routeForm();
     function update(){
-      one('#send').textContent = host.checked ? 'Preview message' : 'Preview sign-up';
+      one('#send').textContent = host.checked ? 'Send proposal' : 'Join the waitlist';
     }
     update();
     form.addEventListener('change',update);

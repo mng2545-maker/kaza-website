@@ -10,9 +10,9 @@
 .stops button:is(:hover,[aria-pressed=true]):after{transform:scaleX(1)}
 .panorama{overflow:hidden;position:relative;height:max(330px,30.5vw);touch-action:pan-y pinch-zoom;cursor:grab}
 .panorama:active{cursor:grabbing}
-.streetscape,.sky-strip{position:absolute;height:100%;width:auto;left:50%;bottom:0;transform:translateX(calc(-22.2222222% - var(--stop) * 27.7777778% + var(--offset,0px)));transition:transform var(--travel) var(--slide);background:url(block.svg?v=23) center bottom / 100% 100% no-repeat;pointer-events:none}
+.streetscape,.sky-strip{position:absolute;height:100%;width:auto;left:50%;bottom:0;transform:translateX(calc(-22.2222222% - var(--stop) * 27.7777778% + var(--offset,0px)));transition:transform var(--travel) var(--slide);background:url(block.svg?v=28) center bottom / 100% 100% no-repeat;pointer-events:none}
 .streetscape{aspect-ratio:9}
-.sky-strip{aspect-ratio:3.125;transform:translateX(calc(-43% - var(--stop) * 7% + var(--offset,0px) * .15));background-image:url(morning.svg?v=23)}
+.sky-strip{aspect-ratio:3.125;transform:translateX(calc(-43% - var(--stop) * 7% + var(--offset,0px) * .15));background-image:url(morning.svg?v=28)}
 .panorama.dragging{--travel:0s}
 .plan{background:var(--navy);color:var(--white);min-height:clamp(194px,14.2vw,318px);display:flex;align-items:center;justify-content:space-between;gap:5vw;padding-block:2.6vw}
 .plan article{display:grid;grid-template-columns:32vw 1fr;align-items:center;gap:4vw}

@@ -34,7 +34,7 @@ h3{font:500 clamp(21px,1.8vw,25px)/1.25 var(--font);letter-spacing:-.02em}
 /* Header */
 header{position:relative;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:40px;padding-block:26px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;min-height:44px}
-.logo svg{height:32px;width:33px}.logo i{height:25px;aspect-ratio:468/162;background:currentColor;-webkit-mask:url(word.png?v=5) center/contain no-repeat;mask:url(word.png?v=5) center/contain no-repeat}
+.logo svg{height:32px;width:33px}.logo i{height:25px;aspect-ratio:468/162;background:currentColor;-webkit-mask:url(word.png?v=28) center/contain no-repeat;mask:url(word.png?v=28) center/contain no-repeat}
 header nav{display:flex;gap:36px}header nav a{font-size:17px;text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/0 1px no-repeat;transition:background-size .45s var(--ease)}
 header nav a:hover,header nav a[aria-current]{background-size:100% 1px}
 .menu{display:none}
@@ -131,7 +131,7 @@ header{padding-block:18px}header nav{display:none}.menu{display:block}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise,.enter,.scr{opacity:1;transform:none;transition:none;animation:none}.scr:not(.on){visibility:hidden}.phone.m .scr{visibility:visible}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media(min-width:901px) and (max-width:1239px){.hint{display:block;margin-top:18px;color:var(--soft)}}
 
-/* St. Louis launch */
+/* Chicago launch */
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:"DM Serif";src:url(fonts/dm-serif-display-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:"DM Serif";src:url(fonts/dm-serif-display-latin-400-italic.woff2);font-style:italic;font-display:swap}

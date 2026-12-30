@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-360 0 4320 480" fill="#141f31">
-<!-- One unbroken streetscape from the Grand Basin to Soulard. -->
+<!-- One unbroken streetscape from Lincoln Park to Fulton Market. -->
 <defs>
  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#b2c9e5"/><stop offset="1" stop-color="#6a90bf"/></linearGradient>
  <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#9eb9df"/><stop offset="1" stop-color="#5176a6"/></linearGradient>
@@ -68,38 +68,37 @@
 <use href="#building" x="3580" y="63" color="#6a90bf"/>
 <use href="#building" x="3810" y="76" color="#94afd2"/>
 <use href="#pair" transform="translate(3750 423) scale(.86)"/>
-<!-- Forest Park -->
+<!-- Lincoln Park, looking south -->
 <path fill="#94afd2" d="M0 221Q307 138 560 213T1200 209T2250 202T3600 227V480H0Z"/>
 <path fill="#5176a6" d="M0 183Q300 155 526 242T1200 198T2100 218T3600 193V480H0Z"/>
-<g transform="translate(600 216)">
- <path fill="#b1c8e4" d="M-250 0v-97h500V0"/>
- <path fill="#6a90bf" d="M-258-100h516v11h-516zm46 25h424V0h-424z"/>
- <g transform="translate(-186)"><use href="#arch"/><use href="#arch" x="60"/><use href="#arch" x="264"/><use href="#arch" x="324"/></g>
- <path fill="#94afd2" d="M-116-109L0-151l116 42v10h-232Z"/>
- <path fill="#c4d6ed" d="M-126-102L0-147l126 45v8h-252z"/>
- <path fill="#b1c8e4" d="M-91-109L0-141l91 32z"/>
- <path fill="#334d70" d="M-106-94h212V0h-212Z"/>
- <use href="#pillar" x="-111" y="-94"/><use href="#pillar" x="-76" y="-94"/><use href="#pillar" x="-41" y="-94"/><use href="#pillar" x="22" y="-94"/><use href="#pillar" x="57" y="-94"/><use href="#pillar" x="92" y="-94"/>
- <path fill="#ffffff" d="M-254-6h508V0h-508zm129 6h250v8h-250z"/>
+<g transform="translate(600 227)">
+ <path fill="#9cb9db" d="M-338 0v-70h24v-17h54v24h91v-45h44v-29h34v78h60v-56h30v50h54v-82h51v83h59v-51h57v60h32v-32h48V0Z"/>
+ <path fill="#54739f" d="M-306 0v-58h48v-79h47v87h28v-64h38v87h69v-60h35v-54h30v69h33v-34h16v15h72v-26h48v63h99v-68h21V0Z"/>
+ <path stroke="#253a55" stroke-width="3" d="M-129-161v-42m29 42v-44M90-172v-32m14 32v-32"/>
+ <path d="M-150 0l14-167h42L-76 0Z"/>
+ <path stroke="#9bb9da" stroke-width="2" fill="none" d="M-132-160l39 31h-40l36-31m-36 31 43 31h-46l43-31m-43 31 49 31h-52l49-31m-49 31 55 31h-58l55-31m-55 31 62 31h-64l60-31"/>
+ <path fill="#263d61" d="M55 0v-75h15v-58h12v-45h29v66h12v37h15V0Z"/>
+ <path stroke="#9cb9db" stroke-width="7" stroke-dasharray="4 5" d="M92-172V-7m10-165V-7m-26-118V-7m40-98V-7"/>
+ <path fill="#dbe6f5" d="M-3 0v-126h34V0zM174 0v-104h30V0z"/>
+ <path fill="#688ab6" d="M31 0v-126l10 9V0zM204 0v-104l10 8V0z"/>
+ <path fill="#36537c" d="M-365 0q31-49 102-26 54-30 90-7 58-43 151-8 90-26 169 6 61-47 166 1l62 34Z"/>
 </g>
 <use href="#pair" transform="translate(253 233) scale(.49)"/><use href="#pair" transform="translate(875 230) scale(.52)"/>
 <path fill="url(#hill)" d="M0 295Q585 143 1200 295V480H0"/>
 <path fill="#b1c8e4" d="M320 355Q395 246 550 223Q442 247 379 355m501 0Q805 246 650 223Q758 247 821 355"/>
-<g transform="translate(600 218)">
- <path d="M-21 0v-5h6l3-19h-4v-5h32v5h-4l3 19h6v5"/>
- <path d="M-24-47Q-30-43-28-35L-31-38Q-30-55-18-53L4-52 11-60 16-64 24-56 20-54 16-55 14-44 8-41 13-30H9L2-40H-12L-19-29H-23L-20-43Z"/>
- <circle cx="-5" cy="-69" r="4"/><path d="M-17-53L-8-65H-2L4-51H-10m8-12 12-8v3l-12 10M9-65v-20h2v20"/>
-</g>
 <g fill="#e3eefb"><path d="M470 345h50l42-8h-50zm118-54h51l22-5h-54zM740 319h46l-36-6h-34z"/></g>
 <path fill="url(#lake)" d="M0 372Q600 320 1200 372V480H0Z"/>
 <path stroke="#e3eefb" stroke-width="3" d="M310 415h113m15 0h37m137-44h94m-173 76h93m72-34h31m53 41h87m-494 5h42m83-71h30m8 39h36m-336 14h138m462-60h150"/>
-<use href="#fountain" transform="translate(600 394) scale(1.28)"/><use href="#fountain" transform="translate(415 382) scale(.68)"/><use href="#fountain" transform="translate(785 382) scale(.68)"/>
+<g transform="translate(645 411)">
+ <path fill="white" d="M-4-95Q-40-61-55-8h51ZM3-72L35-8H3Z"/>
+ <path d="M-58 0h99L25 13h-65ZM-1-96h3V0h-3zM2-95l31 7-31 7Z"/>
+</g>
 <path fill="#334d70" d="M0 307Q338 320 380 480H0zm1200-3Q882 311 820 480h380z"/>
 <use href="#pair" transform="translate(86 407) scale(1.23)"/><use href="#pair" transform="translate(1050 388) scale(1.15)"/>
 <use href="#oak" x="206" y="419" color="#223552"/><use href="#oak" x="948" y="409" color="#334d70"/>
 <use href="#poplar" transform="translate(305 445) scale(1.26)" color="#5176a6"/>
 <use href="#lamp" x="870" y="447"/>
-<!-- A bookstore on Euclid -->
+<!-- A bookstore in Wicker Park -->
 <path fill="#b1c8e4" d="M960 480l216-92h2424v92Z"/>
 <path fill="#dbe6f5" d="M1056 455l120-51h2424v51z"/>
 <path fill="#6a90bf" d="M1075 455h2525v8H1055z"/>
@@ -131,25 +130,19 @@
 <path d="M1884 424l11-51h35l-9 51Z"/><path fill="#9eb9df" d="M1894 390h29v3h-29zm1 9h23v2h-23zm6 9h10v2h-10z"/>
 <use href="#pair" transform="translate(1160 437) scale(1.35)"/>
 <use href="#pair" transform="translate(2390 428) scale(1.3)"/>
-<!-- The market clock and fruit stands -->
+<!-- The Fulton Market district gateway and warehouse windows -->
 <g transform="translate(3000 412)">
- <path fill="#3c5d89" d="M-461 0v-184h922V0Z"/>
- <path fill="url(#brick)" d="M-461 0v-184h922V0Z"/>
- <path fill="#334d70" d="M-490-181l57-55h866l57 55Z"/>
- <path fill="#e3eefb" d="M-478-183h956v10h-956Z"/>
- <path fill="#94afd2" d="M-139 0v-258h278V0Z"/>
- <path fill="url(#brick)" d="M-139 0v-258h278V0Z"/>
- <path fill="#334d70" d="M-158-259l158-57 158 57v6h-316Z"/>
- <path fill="#c4d6ed" d="M-156-250h312v10h-312zM-39-263v-63h78v63Z"/>
- <path d="M-48-325q46-13 48-61 2 48 48 61Z"/><circle cy="-384" r="4"/>
- <circle cy="-296" r="25" fill="#223552"/><circle cy="-296" r="21" fill="#ffffff"/>
- <path stroke="#223552" d="M0-313v17l-10 6" stroke-width="3" fill="none"/>
- <path fill="#c4d6ed" d="M-96 0v-87a96 96 0 0 1 192 0V0Z"/>
- <path d="M-80 0v-87a80 80 0 0 1 160 0V0Z"/>
- <path stroke="#9eb9df" stroke-width="4" fill="none" d="M-80-87H80M0-87v-80m0 80 56-56M0-87l-56-56"/>
- <text x="0" y="-202" text-anchor="middle" font-family="Georgia,serif" fill="#ffffff" font-size="28" letter-spacing="3">SOULARD</text>
- <g transform="translate(-404 -57)"><use href="#arch"/><use href="#arch" x="78"/><use href="#arch" x="156"/><use href="#arch" x="610"/><use href="#arch" x="688"/><use href="#arch" x="766"/></g>
- <use href="#stand" transform="translate(-201 19) scale(.92)" color="#3c5d89"/>
+ <path fill="#7799c1" d="M-474 0v-268h325V0zm611 0v-220h328V0Z"/>
+ <path fill="url(#brick)" d="M-474 0v-268h325V0zm611 0v-220h328V0Z"/>
+ <path fill="#334d70" d="M-488-272h351v11h-351zm610 48h355v11H122z"/>
+ <g transform="translate(-427 -151)"><use href="#arch"/><use href="#arch" x="84"/><use href="#arch" x="168"/></g>
+ <g transform="translate(182 -120)"><use href="#arch"/><use href="#arch" x="84"/><use href="#arch" x="168"/></g>
+ <path fill="#223552" d="M-461 0v-102h302V0zm616 0v-94h301V0zM-284 0v-291h15V0zM269 0v-291h15V0Z"/>
+ <path d="M-294-273Q0-420 294-273v57Q0-352-294-216Z"/>
+ <path stroke="#c4d6ed" stroke-width="3" fill="none" d="M-284-270Q0-410 284-270M-284-227Q0-361 284-227"/>
+ <path id="gateway" d="M-275-241Q0-373 275-241" fill="none"/>
+ <text fill="#fff" font-family="sans-serif" font-size="36" font-weight="bold" letter-spacing="6" text-anchor="middle"><textPath href="#gateway" startOffset="50%">FULTON MARKET</textPath></text>
+<use href="#stand" transform="translate(-201 19) scale(.92)" color="#3c5d89"/>
  <use href="#stand" transform="translate(212 24) scale(.99)" color="#6a90bf"/>
  <use href="#lamp" x="-39" y="30"/><use href="#bike" x="42" y="1"/>
 </g>

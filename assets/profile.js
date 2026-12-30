@@ -2,8 +2,8 @@
 const section = document.querySelector('#profile');
 section.innerHTML = `
   <div class="pw-intro">
-    <h2>What do <br>you do <br>for fun?</h2>
-    <p>Tell people what you’d like to do together and when you’re free. A first hello gets easier when there’s already a plan.</p>
+    <h2>What’s your<br>routine?</h2>
+    <p>Early shifts? Friends over on weekends? Try a few answers, then see which roommate comes up first.</p>
     <div class="pw-postscript" aria-hidden="true">
       <img src="assets/arch-friends.webp" alt=""><span>See you Sunday!</span>
     </div>
@@ -14,9 +14,9 @@ section.innerHTML = `
   </div>`;
 const form = section.querySelector('form');
 const topics = [
-  ['hobby','What would you invite a friend to do?', ['Walk in Forest Park','Get coffee','Play tennis']],
+  ['hobby','What would you invite a friend to do?', ['Walk in Lincoln Park','Get coffee','Play tennis']],
   ['week','When are you usually free?', ['After work','Weekends','It varies']],
-  ['work','What hours do you work?', ['9 to 5','Day shifts','Nights']],
+  ['work','Where do you work most days?', ['Office','Hybrid','Remote']],
   ['bedtime','When do you turn in?', ['10 pm','Midnight','1 am']],
   ['dishes','When do you wash up?', ['Right away','Same night','Next day']],
   ['guests','How often do you have people over?', ['Rarely','Weekends','Most days']],
@@ -33,7 +33,7 @@ const questions = {
   chores:'What’s the one chore you’d happily trade?'
 };
 const labels = ['Plans','Free time','Work','Bedtime','Dishes','Guests','Rent limit','Move date'];
-const initial = () => ({name:'Alex', job:'', school:'', question:'', roommates:false, sample:false});
+const initial = () => ({name:'Alex', job:'', school:'', question:'', roommates:true, sample:false});
 let answers = initial();
 let chat = false;
 let step = 0;
@@ -91,7 +91,7 @@ function buildPages() {
     topics.slice(0,answers.roommates ? 8 : 2).forEach((_,i) =>
       pages.push(['Chat with Kaza', () => promptChat(i)]));
   } else {
-    pages.push(['A week in St. Louis', () => topics.slice(0,2).map(choose).join('')]);
+    pages.push(['A week in Chicago', () => topics.slice(0,2).map(choose).join('')]);
     if (answers.roommates) {
       pages.push(['Around the house', () => topics.slice(2,5).map(choose).join('')],
         ['Sharing a place', () => topics.slice(5).map(choose).join('')]);
@@ -106,23 +106,18 @@ function rows(items) {
     `<div><dt>${label}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>`;
 }
 function invitation() {
-  const [target, text] = answers.hobby === 'Play tennis'
-    ? ['city','Join Ben for doubles']
-    : answers.hobby === 'Get coffee'
-      ? ['friends','Choose a coffee spot with the crew']
-      : ['crews','Meet the Sunday crew'];
-  return `<a href="#${target}">${text} →</a>`;
+  return '<a href="#city">Explore hosted plans</a>';
 }
 function summary() {
   const home = answers.roommates && (!approved || view === 'roommate');
   const views = approved && answers.roommates ? `<div class="pw-options" role="group" aria-label="Profile view">
-    ${['friend','roommate'].map(id => `<button type="button" data-action="${id}" aria-pressed="${id === view}">${id === 'friend' ? 'Friend view' : 'Roommate view'}</button>`).join('')}</div>` : '';
-  const context = !approved ? 'Review both sections before approving.' : home ? 'Only people looking for a roommate see the household details.' : 'Friends see your plans and free time.';
+    ${['friend','roommate'].map(id => `<button type="button" data-action="${id}" aria-pressed="${id === view}">${id === 'friend' ? 'Guest view' : 'Roommate view'}</button>`).join('')}</div>` : '';
+  const context = !approved ? 'Review both sections before approving.' : home ? 'Only people looking for a roommate see the household details.' : 'Guests see your interests and free time.';
   const fields = topics.map(([key],i) => [labels[i],answers[key]]);
   const personal = [['Job',answers.job],['School',answers.school]].filter(([,value]) => value);
   return `${views}
     <div class="pw-person">${photo()}<strong>${escape(answers.name)}</strong></div>
-    <p>${!approved && !home ? 'Check what friends would see.' : context}</p>
+    <p>${!approved && !home ? 'Check what other guests would see.' : context}</p>
     ${rows(fields.slice(0,2))}
     ${home ? `<h4>Roommate view only</h4>
       ${rows([...fields.slice(2),['Five nights over',answers.visitor],['Dishes left out',answers.sink],['Midnight noise',answers.noise]])}
@@ -136,7 +131,7 @@ function summary() {
 function render(first = false) {
   const review = step === pages.length - 1;
   const [title, contents] = pages[step];
-  section.querySelector('#pw-page').textContent = approved ? 'Preview ready' : step ? `${step} / ${pages.length - 1}` : 'St. Louis';
+  section.querySelector('#pw-page').textContent = approved ? 'Preview ready' : step ? `${step} / ${pages.length - 1}` : 'Chicago';
   const submit = review ? 'See my preview' : step === pages.length - 2 ? 'Review profile' : 'Continue';
   const controls = approved ? action('edit','Edit profile','pw-main') + action('reset','Start over','pw-text') :
     `<button class="pw-main">${submit}</button>${action('back','Back','pw-text')}${review ? action('edit','Edit details','pw-text') : ''}`;

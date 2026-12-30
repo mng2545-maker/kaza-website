@@ -1,4 +1,4 @@
-/* St. Louis correspondence */
+/* Chicago correspondence */
 .envelope {
   --edge: clamp(32px,3.5vw,64px);
   box-shadow: 0 2px 0 var(--rule), 0 24px 54px #0a122052;
@@ -144,3 +144,7 @@
   .envelope form { row-gap:20px }
   .envelope .seg { margin-top:8px }
 }
+.envelope #proof p{margin-block:52px 12px;max-width:28em;font-size:17px}
+.envelope #proof h2{max-width:72%;line-height:1.02}
+.envelope #send:disabled{opacity:.6;cursor:wait}
+.envelope select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-position:calc(100% - 15px) 51%,calc(100% - 9px) 51%!important;background-size:6px 6px!important;background-repeat:no-repeat!important;padding-right:25px!important}

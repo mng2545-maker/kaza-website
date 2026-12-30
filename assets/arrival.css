@@ -1,4 +1,4 @@
-/* A weekend in St. Louis */
+/* A weekend in Chicago */
 .home{--chalk:#a9cffc;letter-spacing:-.018em}
 .home header.pad{position:absolute;margin:auto;color:white;width:calc(100% - 2 * var(--gutter));padding-block:clamp(20px,2.1vw,38px);max-width:none}
 .home header nav{gap:clamp(24px,3vw,60px)}
@@ -20,7 +20,7 @@
   radial-gradient(ellipse 42% 100% at var(--axis) 78%,#475973 0%,#293c56 42%,transparent 83%),
   linear-gradient(119deg,#0b1627,#141f31 37%,#1c2d46 67%,#0d192c)}
 .wall:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#01091754,transparent 6%),linear-gradient(124deg,transparent 48%,#111f33a1 64%,transparent 64.5%);filter:blur(8px)}
-.wall:after,.floor:after{content:"";background:url(plaster.svg?v=26);mix-blend-mode:overlay;opacity:.215;pointer-events:none}
+.wall:after,.floor:after{content:"";background:url(plaster.svg?v=28);mix-blend-mode:overlay;opacity:.215;pointer-events:none}
 .floor{top:var(--line);overflow:hidden;background:radial-gradient(ellipse 64% 110% at var(--axis) 0%,#445166 0%,#1a2a3f 54%,#101c2d 100%)}
 .floor:before{content:"";background:linear-gradient(to bottom,#070f1c82,transparent 4%),radial-gradient(ellipse at center top,#ffc79742,transparent 55%);filter:blur(2px)}
 .floor:after{opacity:.24;transform:scale(1.85,1);mask-image:linear-gradient(#0007,black)}

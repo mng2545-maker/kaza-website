@@ -2,14 +2,14 @@
 <html lang="en" id="top"><head><meta charset="utf-8">
 <title>Join | Kaza</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Preview the Kaza waitlist. Pick a first plan with friends in St. Louis or suggest a get-together to host.">
+<meta name="description" content="Join the Kaza waitlist for roommates and plans. Chicago launches first in 2027. Brands can propose an event.">
 <meta name="theme-color" content="#141f31">
-<link rel="icon" href="assets/icon.svg?v=23" type="image/svg+xml">
+<link rel="icon" href="assets/icon.svg?v=28" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=25">
-<link rel="preload" as="image" href="assets/door-mark.svg?v=23">
-<link rel="stylesheet" href="assets/rooms.css?v=25">
-<link rel="stylesheet" href="assets/postcard.css?v=25">
+<link rel="stylesheet" href="assets/site.css?v=28">
+<link rel="preload" as="image" href="assets/door-mark.svg?v=28">
+<link rel="stylesheet" href="assets/rooms.css?v=28">
+<link rel="stylesheet" href="assets/postcard.css?v=28">
 <script>document.documentElement.classList.add('js')</script>
 </head><body class="inner join-page">
 
@@ -35,7 +35,7 @@
 <main>
 <section class="letterbox"><div class="post-title">
 <h1>Count<br> me in.</h1>
-<p>Kaza opens in St. Louis in 2027. What would you like to do with a few new friends?</p>
+<p>Get an email when Kaza opens. Chicago goes first in 2027, and you can join from anywhere.</p>
 <figure class="snapshots" aria-hidden="true">
   <div><img src="assets/station.webp" alt=""></div>
   <figcaption>Coffee at ten?</figcaption>
@@ -50,11 +50,11 @@
   <path d="M8 8h104v128H8z"/>
   <g fill="#779bcb">
     <path d="M12 12h96v90H12z"/>
-    <text x="60" y="126" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="18">ST. LOUIS</text>
+    <text x="60" y="126" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="18">CHICAGO</text>
   </g>
   <circle cx="76" cy="61" r="18" fill="#ffffff"/>
   <path d="M12 91V64h10v7h6V54h3v-4h5v4h3v23h6v-6h8v11h7V70h8v10h6V66h9v12h8V59h5v-6h4v6h8v32z"/>
-  <path d="M19 88C43 -6 77 -6 101 88h-9C77 -1 43 -1 28 88z" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/>
+  <path d="M39 85V50h7V32h3V19h1v13h9V19h1v13h4v15h5v18h7v20Z" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/>
   <path fill="none" stroke="#ffffff" stroke-width="2" d="M13 87h94m-86 6h52m8 0h21m-72 5h60M15 67h1m2 0h1m12-9h1m3 0h1m-5 5h1m3 0h1m59-1h1m4 0h1m-6 5h1m4 0h1"/>
   <path d="M20 27q5 0 8 4 2-6 8-7-7-2-9 4-3-3-7-1m12 9q3 0 5 3 1-4 6-6-5 0-7 3-2-2-4 0"/>
 </svg>
@@ -62,26 +62,27 @@
   <circle cx="43" cy="43" r="40"/><circle cx="43" cy="43" r="36" stroke-width="1"/>
   <path d="M12 31h62M12 55h62M91 21q16-8 40 0t42 0M91 35q16-8 40 0t42 0M91 49q16-8 40 0t42 0M91 63q16-8 40 0t42 0"/>
   <g fill="currentColor" stroke="none" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="700" letter-spacing="1">
-    <text x="43" y="26" font-size="13">KAZA</text><text x="43" y="50" font-size="19">2027</text><text x="43" y="68" font-size="11">STL</text>
+    <text x="43" y="26" font-size="13">KAZA</text><text x="43" y="50" font-size="19">2027</text><text x="43" y="68" font-size="11">CHI</text>
   </g>
 </svg>
 </div>
-<form id="f" novalidate>
+<form id="f" method="post" action="api/signup" novalidate>
+<input type="text" id="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="salute">Dear Kaza,</p>
 <fieldset><legend>What brings you here?</legend><div class="seg">
-<label><input type="radio" name="who" id="who-user" value="user" checked><span>Meet friends</span></label>
-<label><input type="radio" name="who" id="who-partner" value="partner"><span>Host a meetup</span></label>
+<label><input type="radio" name="who" id="who-user" value="user" checked><span>Join Kaza</span></label>
+<label><input type="radio" name="who" id="who-partner" value="partner"><span>Partner with us</span></label>
 </div></fieldset>
-<div class="f"><label for="name">First name</label><input id="name" placeholder="Alex" autocomplete="given-name"></div>
-<div class="f"><label for="email">Email</label><input id="email" placeholder="alex@example.com" required type="email" autocomplete="email" aria-describedby="msg"></div>
-<div class="f" data-for="user"><label for="city">My city</label><input id="city" value="St. Louis, MO" ></div>
-<div class="f" data-for="user"><label for="want">My first plan</label><select id="want"><option>Coffee with new friends</option><option>Tennis in the park</option><option>Dinner around one table</option><option>A rooftop hang</option></select></div>
-<div class="f" data-for="partner" hidden><label for="note" id="nl">What would you like to host?</label><textarea id="note" rows="4" placeholder="A Sunday book swap at our shop…"></textarea></div>
+<div class="f"><label for="name">First name</label><input id="name" maxlength="60" placeholder="Alex" autocomplete="given-name"></div>
+<div class="f"><label for="email">Email</label><input id="email" maxlength="254" placeholder="alex@example.com" required type="email" autocomplete="email" aria-describedby="msg"></div>
+<div class="f" data-for="user"><label for="city">City</label><input id="city" maxlength="80" placeholder="Where are you headed?" ></div>
+<div class="f" data-for="user"><label for="want">Interested in</label><select id="want"><option value="both">Roommates and plans</option><option value="roommates">Finding a roommate</option><option value="plans">Going to events</option></select></div>
+<div class="f" data-for="partner" hidden><label for="note" id="nl">What would you like to host?</label><textarea id="note" maxlength="1000" rows="4" placeholder="A Sunday book swap at our shop…"></textarea></div>
 <div class="dispatch">
-<button class="btn" id="send">Preview sign-up</button>
-<p class="preview-note">Demo only. Nothing gets sent or saved.</p>
+<button class="btn" id="send">Join the waitlist</button>
+<p class="preview-note">Join to receive Kaza launch emails. Only your email is required.</p>
 </div>
-<p id="msg" role="status"></p></form><div id="proof" hidden tabindex="-1"><h2 class="salute">My draft</h2><dl></dl><p>Nothing was sent or saved.</p><button id="edit" class="btn">Edit details</button></div></div></section>
+<p id="msg" role="status"></p></form><div id="proof" hidden tabindex="-1"><h2 class="salute"></h2><p></p><a class="btn" href="app.html">Explore Kaza</a></div></div></section>
 </main>
 
 <footer class="pad">
@@ -95,9 +96,9 @@
 <a href="join.html" aria-current="page">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<small><span>St. Louis · 2027</span><a href="partners.html#idea">Host a hangout ↗</a></small>
+<small><span>Chicago · 2027</span><a href="partners.html#idea">Partner with us</a></small>
 </footer>
-<script src="assets/site.js?v=25"></script>
-<script src="assets/rooms.js?v=25"></script>
-<script type="module" src="assets/postcard.js?v=25"></script>
+<script src="assets/site.js?v=28"></script>
+<script src="assets/rooms.js?v=28"></script>
+<script type="module" src="assets/postcard.js?v=28"></script>
 </body></html>

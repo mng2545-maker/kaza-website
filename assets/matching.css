@@ -61,3 +61,11 @@
 .rm-extra textarea{display:block;width:100%;font:400 16px/1.35 var(--font);color:inherit;padding:10px;border:1px solid var(--rule);border-radius:10px;margin:8px 0 2px;resize:vertical;min-height:80px}
 .rm-extra button{text-align:center}
 .rm-question,.rm-response{overflow-wrap:anywhere}
+.rm-fit{padding:9px 14px;font-size:13px;background:var(--mist)}
+.rm-fit b{display:block;font-size:14px}
+.rm-browsing .rm-portrait{height:42%}
+.rm-browsing table{font-size:13px}
+.rm-browsing tr:nth-child(4){background:none}
+.app-page .walkthrough .modes{justify-content:flex-start;gap:34px}
+.app-page .walkthrough .modes button{font-size:clamp(16px,1.3vw,20px)}
+@media(max-width:800px){.app-page .walkthrough .modes{justify-content:center;gap:48px}}

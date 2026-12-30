@@ -1,8 +1,8 @@
 // Fictional, local-only profiles. No addresses, social accounts or messages leave the demo.
 const screen = document.querySelector('.phone .matching');
 const sample = {
-  work: 'Office', bedtime: '12:30 am', dishes: 'Same night', guests: 'Weekends',
-  budget: '$1,100', scenarios: ['Talk privately', 'Ask directly', 'Ask for quiet']
+  work: 'Office', bedtime: '1 am', dishes: 'Same night', guests: 'Weekends',
+  move:'August', budget: '$1,100', scenarios: ['Talk privately', 'Ask directly', 'Ask for quiet']
 };
 const people = [
   {
@@ -19,17 +19,17 @@ const people = [
   },
   {
     name:'Jordan', age:24, move:'July 15', image:'p3', mutual:false,
-    habits:['Office', '10 pm', 'After meals', 'Weekends', '$1,000'],
+    habits:['Office', '10 pm', 'Right away', 'Weekends', '$1,000'],
     photos:['arch-run', 'dinner'],
-    about:'I’m training for the St. Louis half marathon. Looking for a place within jogging distance of Forest Park.',
+    about:'I’m training for the Chicago half marathon. Looking for a place within jogging distance of the lakefront.',
     home:'I leave early and keep my running shoes by the door. I’ll make extra coffee if you’re up.',
     scenarios:['Talk privately', 'Wash them', 'Earplugs']
   },
   {
     name:'Kai', age:25, move:'August 15', image:'p4', mutual:true,
-    habits:['Remote', '11 pm', 'Morning', 'Weekly', '$1,200'],
+    habits:['Remote', 'Midnight', 'Next day', 'Most days', '$1,200'],
     photos:['arch-roof', 'arch-run'],
-    about:'New to St. Louis. My moving truck is half records, half kitchen stuff. I have a spare desk if you need one.',
+    about:'New to Chicago. I collect vinyl and cook for way too many people. I have a spare desk if you need one.',
     home:'I work from my bedroom with the door closed. Friday nights are for board games.',
     scenarios:['Fine with me', 'Ask directly', 'Join in'],
     ask:'Last time you shared a kitchen, how did groceries work?',
@@ -48,11 +48,25 @@ const button = (action, text, style = '') => `<button type="button" data-do="${a
 const photo = file => `<img alt="" src="assets/${file}.webp" draggable="false">`;
 const undo = () => `<button type="button" class="rm-undo" data-do="undo" aria-label="Undo last swipe" ${past.length ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h9a6 6 0 1 1 0 12H8M10 4l-6 6 6 6"/></svg>Undo</button>`;
 
+// Local demo ranking uses only agreed household answers, never names, jobs or schools.
+function reasons(p) {
+  const matches = [];
+  const cost = value => Number(value.replace(/[$,]/g,''));
+  if (you.move && p.move.startsWith(you.move)) matches.push('move month');
+  if (Math.abs(cost(p.habits[4])-cost(you.budget))<=100) matches.push('rent range');
+  ['work routine','bedtime','kitchen habits','guests'].forEach((text,i)=>{
+    if (p.habits[i]===you[habits[i][1]]) matches.push(text);
+  });
+  if (p.scenarios.filter((v,i)=>v===you.scenarios[i]).length>=2) matches.push('house rules');
+  return matches;
+}
 function profile(p) {
+  const overlap = reasons(p).slice(0,3);
   return `
     <div class="rm-portrait">${photo(p.image)}
       <div><h3>${p.name}, ${p.age}</h3>Looking from ${p.move}</div>
     </div>
+    <p class="rm-fit">${overlap.length ? '<b>What lines up</b> '+overlap.join(' · ') : 'Talk through rent and routines first.'}</p>
     <table aria-label="Living habits"><thead><tr><th></th><th>You</th><th>${p.name}</th></tr></thead>
     <tbody>${habits.map(([label,key], i) => `<tr><th scope="row">${label}</th><td data-self="${key}"></td><td>${p.habits[i]}</td></tr>`).join('')}</tbody></table>
     ${button('more', 'More about '+p.name+' ↓', 'rm-more')}
@@ -186,6 +200,7 @@ function decide(accept) {
   }
 }
 function reset() {
+  if(you) people.sort((a,b)=>reasons(b).length-reasons(a).length || a.name.localeCompare(b.name));
   index = 0;
   past.length = 0;
   exchange = null;
@@ -250,4 +265,4 @@ function release(event) {
   }
 }
 for (const type of ['pointercancel','pointerup','lostpointercapture']) screen.addEventListener(type,release);
-draw(false);
+reset();
