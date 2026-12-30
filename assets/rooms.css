@@ -1,6 +1,6 @@
 /* The same arch opens from the outgoing page into the next one. */
 @font-face{font-family:Instrument;src:url(fonts/instrument-serif-latin-400-normal.woff2);font-weight:400;font-display:swap}
-:root{--gutter:max(6vw,(100vw - 1560px)/2);--display:Instrument,Georgia,serif;}
+:root{--gutter:max(6vw,(100vw - 1560px)/2);--display:var(--font);}
 @media(prefers-reduced-motion:no-preference){
  @view-transition{navigation:auto}
  /* The negative space in the 644 × 628 mark, displayed at 50vmin. */
@@ -43,7 +43,7 @@
 .threshold{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;isolation:isolate;overflow:hidden;background:var(--navy);padding:0 var(--gutter);color:var(--white);text-decoration:none}
 .threshold>div:first-child{padding-block:5vw}
 .threshold span{display:block;margin-bottom:18px;font-size:clamp(14px,1.2vw,22px);color:var(--ice)}
-.threshold strong{display:flex;align-items:center;gap:.35em}
+.threshold strong{font-weight:700;letter-spacing:-.065em;display:flex;align-items:center;gap:.35em}
 .threshold .arrow{width:.68em;height:.68em;stroke-width:1.15;transition:transform .6s var(--ease)}
 .peek{align-self:end;width:min(27vw,430px);aspect-ratio:1.25;margin:4vw 4vw 0 0;border-radius:50% 50% 0 0/62.5% 62.5% 0 0;position:relative;overflow:hidden}
 .peek img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
@@ -323,11 +323,11 @@
  .menu summary:after{content:"";width:16px;height:7px;border-block:1px solid;margin-left:8px}
  .menu[open] summary:after{height:1px;border-bottom:0}
  body .menu[open] div{z-index:1;background:var(--navy) url(river.svg?v=23) center bottom / min(100%,680px) auto no-repeat;color:var(--white);padding:74px 8vw min(21vw,17svh);gap:0;justify-content:safe center;overscroll-behavior:contain;height:100dvh}
- body .menu[open] div a{font:400 clamp(28px,min(12vw,7svh),68px)/1.1 var(--display);letter-spacing:-.034em;padding:.14em 0;border-bottom:1px solid #ffffff38;display:flex;align-items:center;justify-content:space-between}
+ body .menu[open] div a{font:650 clamp(28px,min(12vw,7svh),68px)/1.1 var(--display);letter-spacing:-.034em;padding:.14em 0;border-bottom:1px solid #ffffff38;display:flex;align-items:center;justify-content:space-between}
  .menu div a[aria-current]{color:var(--ice)}
  .menu div a[aria-current]:after{content:"";width:.5em;height:.5em;background:url(door-mark.svg?v=23) center / contain no-repeat}
  .menu div a:last-child{border:none}
- .motion .arrival:has(.menu[open]){will-change:auto}
+
  @media(max-height:500px){body .menu[open] div{background-image:none;padding-block:68px 22px}}
  @media(prefers-reduced-motion:no-preference){
   body .menu[open] div{animation:unfold .46s var(--ease) both}
@@ -335,6 +335,7 @@
  }
 }
 footer.pad{color:var(--white);background:var(--navy);display:grid;grid-template-columns:1fr auto auto;gap:36px 5vw;padding:clamp(40px,5vw,86px) var(--gutter) 30px}
+footer.pad small a{color:inherit;text-underline-offset:4px}
 footer .logo i{height:clamp(32px,4vw,76px)}
 footer .logo svg{width:clamp(38px,4.9vw,92px);height:auto}
 footer.pad nav{gap:0 2.5vw}
@@ -357,7 +358,7 @@ footer.pad small{grid-column:1/-1;padding-top:20px;border-top:1px solid #ffffff4
  ::view-transition-group(passage){z-index:2;animation:expand-peek .75s cubic-bezier(.5,0,.16,1) both}
  /* Repaint the source image at native resolution as the small photograph grows.
     The destination controls the focal point of the full-screen crop. */
- html:has(.mission-page){--scene:url(tennis.webp)}
+ html:has(.mission-page){--scene:url(dinner.webp)}
  html:has(.about-page){--scene:url(station.webp)}
  html:has(.partners-page){--scene:url(roof.webp)}
  html:has(.join-page){--scene:url(arch-video.webp)}

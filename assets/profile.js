@@ -2,9 +2,11 @@
 const section = document.querySelector('#profile');
 section.innerHTML = `
   <div class="pw-intro">
-    <h2>What’s your<br>week like?</h2>
-    <p>Sunday runs in Forest Park belong on both profiles. What you’d pay for a room only matters to someone looking for a roommate.</p>
-    <img src="assets/river.svg" width="950" height="204" alt="">
+    <h2>What do <br>you do <br>for fun?</h2>
+    <p>Tell people what you’d like to do together and when you’re free. A first hello gets easier when there’s already a plan.</p>
+    <div class="pw-postscript" aria-hidden="true">
+      <img src="assets/arch-friends.webp" alt=""><span>See you Sunday!</span>
+    </div>
   </div>
   <div class="pw-sheet">
     <div class="pw-index"><span>Profile demo</span><span id="pw-page"></span></div>
@@ -12,7 +14,7 @@ section.innerHTML = `
   </div>`;
 const form = section.querySelector('form');
 const topics = [
-  ['hobby','What would you invite a friend to do?', ['Run in Forest Park','See a show','Play tennis']],
+  ['hobby','What would you invite a friend to do?', ['Walk in Forest Park','Get coffee','Play tennis']],
   ['week','When are you usually free?', ['After work','Weekends','It varies']],
   ['work','What hours do you work?', ['9 to 5','Day shifts','Nights']],
   ['bedtime','When do you turn in?', ['10 pm','Midnight','1 am']],
@@ -52,19 +54,19 @@ function choose([key, prompt, options]) {
     <span>${escape(option)}</span></label>`).join('')}</div></fieldset>`;
 }
 function start() {
-  return `<p>Try it with made-up answers. Nothing is saved or published.</p>
+  return `<p>Use a made-up name and answers. This preview clears when you refresh.</p>
     <label class="pw-toggle">I’m looking for a roommate<input type="checkbox" role="switch" name="roommates" ${answers.roommates ? 'checked' : ''}></label>
     <p class="pw-mode">${modeNote()}</p>
-    ${action('chat','<span>Guided chat<small>Answer one prompt at a time.</small></span>', 'pw-route')}
-    ${action('tap','<span>Quick taps<small>Pick from a few answers.</small></span>', 'pw-route')}`;
+    ${action('chat','<span>Talk it through<small>Write a reply or try a sample answer.</small></span>', 'pw-route')}
+    ${action('tap','<span>Quick taps<small>Choose from a few suggestions.</small></span>', 'pw-route')}`;
 }
-const modeNote = () => answers.roommates ? 'Includes rent, routines and three shared questions.' : 'Friends only. We’ll skip the household questions.';
+const modeNote = () => answers.roommates ? 'We’ll ask about rent and routines after your interests.' : 'Leave this off to meet people for plans only.';
 function identity() {
   return `<div class="pw-person">${photo()}${input('name','First name','Alex',24,true)}</div>
     ${action('sample',answers.sample ? 'Remove LinkedIn sample' : 'Try a LinkedIn sample','pw-text')}
     <p>Sample name and photo only. This demo won’t connect to LinkedIn.</p>
     <div class="pw-pair">${input('job','Job (optional)','Illustrator')}${input('school','School (optional)','WashU')}</div>
-    <p>Job and school stay in your draft and don’t affect matching.</p>`;
+    <p>Only you can see these two answers.</p>`;
 }
 function photo() {
   return answers.sample ? '<img src="assets/p2.webp" alt="Sample portrait">' :
@@ -84,7 +86,7 @@ function privateQuestion() {
       `<option value="${key}" ${answers.question === key ? 'selected' : ''}>${question}</option>`).join('')}</select></label>`;
 }
 function buildPages() {
-  pages = [['How do you want to start?', start],['Who’s moving?', identity]];
+  pages = [['Let’s introduce you.', start],['What should we call you?', identity]];
   if (chat) {
     topics.slice(0,answers.roommates ? 8 : 2).forEach((_,i) =>
       pages.push(['Chat with Kaza', () => promptChat(i)]));
@@ -96,12 +98,20 @@ function buildPages() {
     }
   }
   if (answers.roommates) pages.push(['What would you do?', () => scenarios.map(choose).join('') + privateQuestion()]);
-  pages.push(['Check your draft', summary]);
+  pages.push(['How does this look?', summary]);
 }
 
 function rows(items) {
   return `<dl>${items.map(([label,value]) =>
     `<div><dt>${label}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>`;
+}
+function invitation() {
+  const [target, text] = answers.hobby === 'Play tennis'
+    ? ['city','Join Ben for doubles']
+    : answers.hobby === 'Get coffee'
+      ? ['friends','Choose a coffee spot with the crew']
+      : ['crews','Meet the Sunday crew'];
+  return `<a href="#${target}">${text} →</a>`;
 }
 function summary() {
   const home = answers.roommates && (!approved || view === 'roommate');
@@ -118,16 +128,16 @@ function summary() {
       ${rows([...fields.slice(2),['Five nights over',answers.visitor],['Dishes left out',answers.sink],['Midnight noise',answers.noise]])}
       ${answers.question ? `<p>After matching · ${questions[answers.question]}</p>` : ''}` : ''}
     ${!approved && personal.length ? '<h4>Private draft only</h4>' + rows(personal) : ''}
-    ${approved ? `<p>This preview stays on this page.</p>
-      ${home ? '<a href="#roommates">Compare with a sample roommate →</a>' : ''}
+    ${approved ? `<p>${home ? 'Compare your routine with someone else’s.' : 'Try a plan with the group.'}</p>
+      ${home ? '<a href="#roommates">Compare with a sample roommate →</a>' : invitation()}
       ${action('mode',answers.roommates ? 'Turn off roommate view' : 'Set up roommate view','pw-text')}` : ''}`;
 }
 
 function render(first = false) {
   const review = step === pages.length - 1;
   const [title, contents] = pages[step];
-  section.querySelector('#pw-page').textContent = approved ? 'Approved locally' : step ? `${step} / ${pages.length - 1}` : 'St. Louis';
-  const submit = review ? 'Approve preview' : step === pages.length - 2 ? 'Review profile' : 'Continue';
+  section.querySelector('#pw-page').textContent = approved ? 'Preview ready' : step ? `${step} / ${pages.length - 1}` : 'St. Louis';
+  const submit = review ? 'See my preview' : step === pages.length - 2 ? 'Review profile' : 'Continue';
   const controls = approved ? action('edit','Edit profile','pw-main') + action('reset','Start over','pw-text') :
     `<button class="pw-main">${submit}</button>${action('back','Back','pw-text')}${review ? action('edit','Edit details','pw-text') : ''}`;
   form.innerHTML = `<h3 tabindex="-1">${approved ? 'Your profile' : title}</h3>${contents()}

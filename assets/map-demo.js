@@ -174,10 +174,12 @@ map.addEventListener('click',event => {
 document.addEventListener('visibilitychange',locationState);
 locationState();
 render();
-window.addEventListener('hashchange', () => {
+function syncLayer() {
   if (location.hash === '#invites' || location.hash === '#city') {
     layer = location.hash === '#invites' ? 2 : 0;
     if (!panel.hidden) closePanel();
     else render();
   }
-});
+}
+window.addEventListener('hashchange',syncLayer);
+document.addEventListener('kaza:open-map',syncLayer);

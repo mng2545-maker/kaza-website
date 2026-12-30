@@ -2,24 +2,24 @@
 <html lang="en" id="top"><head><meta charset="utf-8">
 <title>The app | Kaza</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Try Kaza’s St. Louis preview. Set up a sample profile, compare roommate habits and find a friend’s plans on the map.">
+<meta name="description" content="Try a Sunday walk in Forest Park, meet the group and pick a spot for coffee in Kaza’s interactive St. Louis preview.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/icon.svg?v=23" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=23">
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=25">
 <link rel="preload" as="image" href="assets/door-mark.svg?v=23">
-<link rel="stylesheet" href="assets/rooms.css?v=23">
+<link rel="stylesheet" href="assets/rooms.css?v=25">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/tour.css?v=24">
-<link rel="stylesheet" href="assets/matching.css?v=24">
-<link rel="stylesheet" href="assets/map-demo.css?v=24">
-<link rel="stylesheet" href="assets/profile.css?v=24">
+<link rel="stylesheet" href="assets/tour.css?v=25">
+<link rel="stylesheet" href="assets/matching.css?v=25">
+<link rel="stylesheet" href="assets/map-demo.css?v=25">
+<link rel="stylesheet" href="assets/profile.css?v=25">
 </head><body class="inner app-page">
 
 <header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
-<a href="app.html" aria-current=page>The app</a>
+<a href="app.html" aria-current="page">The app</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
@@ -27,7 +27,7 @@
 <a class="btn header-cta" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <details class="menu"><summary>Menu</summary><div>
 <a href="index.html">Home</a>
-<a href="app.html" aria-current=page>The app</a>
+<a href="app.html" aria-current="page">The app</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
@@ -38,16 +38,38 @@
 <main>
 <section class="walkthrough" id="invites">
 <div class="explain">
-<div class="modes" role="group" aria-label="Choose a feature"><button id="roommates" aria-pressed="true" data-scene="0">Roommates</button><button id="friends" aria-pressed="false" data-scene="1">Household</button><button id="crews" aria-pressed="false" data-scene="2">Crews</button><button id="city" aria-pressed="false" data-scene="3">Map</button></div>
-<div class="descriptions" aria-live="polite"><div class="feature" ><h1>Would you<br>live together?</h1><p>Compare bedtimes, rent and the little things. Scroll for the full profile, then swipe right to say yes or left to pass.</p></div><div class="feature" hidden><h1>Who’s on<br>the lease?</h1><p>You and Maya are looking for two more roommates. Jordan wants to join. Everyone in the group gets a say before someone moves in.</p></div><div class="feature" hidden><h1>Sunday at<br>nine?</h1><p>Join a local group for something you already like doing. Ask the run club where to meet, find a running buddy and pick a route together.</p></div><div class="feature" hidden><h1>Anyone up<br>for tennis?</h1><p>Ben needs a fourth. Tap his pin to join, or put your own plan on the map. Your live location stays off unless you share it.</p></div></div>
-<a class="setup-link go" href="#profile">Try profile setup <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-<div class="page-turn"><button aria-label="Previous feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><span>1 / 4</span><button aria-label="Next feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+<div class="modes" role="group" aria-label="Choose a feature">
+<button id="crews" aria-pressed="true" data-scene="0">Crews</button>
+<button id="friends" aria-pressed="false" data-scene="1">Friends</button>
+<button id="city" aria-pressed="false" data-scene="2">Map</button>
+<button id="household" aria-pressed="false" data-scene="3">Household</button>
+<button id="roommates" aria-pressed="false" data-scene="4">Roommates</button>
+</div>
+<div class="descriptions" aria-live="polite">
+<div class="feature"><h1>Coming on<br>your <span>own?<svg aria-hidden="true" viewBox="0 0 260 28"><path d="M5 19Q91 -1 253 9Q106 7 31 25" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></h1>
+<p>So are three other people. Join the Sunday crew for a lap of Forest Park. Pick a pace and meet someone before you get there.</p></div>
+<div class="feature" hidden><h1>Coffee<br>after?</h1><p>Maya knows a spot with a patio. Ben’s got a thing for cinnamon rolls. Cast a vote in the group chat and see who’s coming along.</p></div>
+<div class="feature" hidden><h1>Who’s<br>around?</h1><p>Ben’s a player short for doubles. Tap his pin to join in or put your own plan on the map. You can keep your location off.</p></div>
+<div class="feature" hidden><h1>Room for<br>Jordan?</h1><p>You and Maya are looking for two more roommates. Jordan wants to join. You both get a say before anyone moves in.</p></div>
+<div class="feature" hidden><h1>Sharing<br>a place?</h1><p>If you’re looking for a roommate, compare routines, rent and how you’d tackle a sink full of dishes. Interested? Tap yes.</p></div>
+</div>
+<a class="setup-link go" href="#profile">Try your own profile <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+<div class="page-turn"><button aria-label="Previous feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><span>1 / 5</span><button aria-label="Next feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
 </div>
 <div class="studio">
-<div class="set"><img src="assets/movein.webp" alt="" class="now"><img src="assets/street.webp" alt="" class=""><img src="assets/arch-run.webp" alt="" class=""><img src="assets/tennis.webp" alt="" class=""></div>
+<div class="set">
+<img src="assets/street.webp" alt="" class="now" fetchpriority="high">
+<img src="assets/dinner.webp" alt="">
+<img src="assets/tennis.webp" alt="">
+<img src="assets/arch-roommates.webp" alt="">
+<img src="assets/station.webp" alt="">
+</div>
+<svg class="cheers" aria-hidden="true" viewBox="0 0 110 94"><path d="M9 49Q16 20 19 8M29 59Q55 23 72 13M42 81Q77 68 101 68" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" pathLength="1"/></svg>
 <div class="phone" role="group" aria-label="Interactive demo with fictional people and plans">
 <div class="status-bar" aria-hidden="true">5:40<svg width="47" height="12" viewBox="0 0 47 12" fill="currentColor"><path d="M0 11V8h2v3zm4 0V6h2v5zm4 0V4h2v7zm4 0V1h2v10zM17 4q6 -6 12 0l-6 7zM32 2h13v8H32zm14 2h1v4h-1z"/></svg></div>
-<div class="scr on matching"></div>
+<div class="scr on social crew"></div>
+<div class="scr social chat"></div>
+<div class="scr map plan-map"></div>
 <div class="scr"><small>You and Maya</small><div class="big">Two rooms to fill</div>
 <div class="four"><img class="ph" src="assets/p5.webp?v=12" alt=""><img class="ph" src="assets/p2.webp?v=12" alt=""><div class="ar no">+</div><div class="ar no">+</div></div>
 <div class="ln"><small>Budget each</small><span>$1,000 to $1,200</span></div><div class="ln"><small>Moving in</small><span>August</span></div>
@@ -55,30 +77,30 @@
 <div class="ln" style="border:0;padding:0"><img class="ph" src="assets/p3.webp?v=12" alt="" style="width:44px;height:56px"><div style="flex:1"><b>Jordan, 24</b><br><small>Engineer</small></div></div>
 <p class="vote"><small aria-live="polite" data-reply="You voted yes. Waiting for Maya.">You both have to say yes.</small></p>
 <button class="try-it" aria-pressed="false" data-alt="Undo my vote">Vote yes for Jordan</button></div>
-<div class="scr"><small>Your crews</small><div class="big">Run club</div><div class="vid"><img src="assets/arch-run.webp?v=12" alt=""></div><div class="ln" style="border:0"><div><b>Sunday morning 5K</b><br><small aria-live="polite" data-reply="You’re in! Meet at the Arch at 9 am.">Tomorrow, 9 am, all speeds</small></div></div><div class="ln"><div><b>Best shoes for a first 10K?</b><br><small>Priya asked, 14 replies</small></div></div><div class="ln"><div><b>New here, looking for a running buddy</b><br><small>Sam posted, 9 replies</small></div></div><button class="try-it" aria-pressed="false" data-alt="Cancel RSVP">Join Sunday’s run</button></div>
-<div class="scr map plan-map"></div>
+<div class="scr matching"></div>
 </div>
-<small>Interactive preview · Sample profiles and plans</small>
+<small>Try the phone · Everyone here is fictional</small>
 </div>
 </section>
 <section id="profile" class="profile-workshop" aria-label="Profile setup demo"></section>
 <section class="privacy spread" id="privacy">
-<div><h2>Who can<br>see me?</h2><p>A roommate match and a friend request are separate choices. Here’s what each one shares in this preview.</p></div>
+<div><h2>Before<br>you go</h2><p>You can say yes to a game of tennis without sharing your location. Here’s what stays private.</p></div>
 <div class="questions">
-<details open><summary>Can friends see my budget?</summary><p>No. Friends see your photo, name and interests. Switch on roommate mode to share your budget, move date and home habits with other people looking for a roommate. Switch it off when you find a place.</p></details>
-<details><summary>Do I need LinkedIn?</summary><p>No. Try a sample name and photo or start from scratch. This demo never connects to LinkedIn. Jobs and schools are optional and don’t decide who you can meet.</p></details>
-<details><summary>What happens after a swipe?</summary><p>A yes only becomes a match if both of you say yes. Passes stay private. A match can exchange questions about living together before chatting. Only matches see social links you choose to add.</p></details>
+<details open><summary>Can I come by myself?</summary><p>Yes. In the Sunday crew, you can see who else is new, choose a walking or running group and arrange to meet someone a few minutes early.</p></details>
 <details><summary>Can a stranger see my location?</summary><p>No. You choose which friends can see your live location. People browsing roommate profiles and local partners won’t see it. For an open plan, new people see the activity, day and neighborhood. The host approves requests before sharing the meeting place.</p></details>
 <details><summary>Do I have to share my location?</summary><p>No. If you do share, choose how long it lasts. Sharing ends automatically when the time runs out, and you can stop sooner.</p></details>
+<details><summary>Do I need LinkedIn?</summary><p>No. Try a sample name and photo or start from scratch. This demo never connects to LinkedIn. Jobs and schools are optional and don’t decide who you can meet.</p></details>
+<details><summary>Can friends see my budget?</summary><p>No. Friends see your photo, name and interests. Switch on roommate mode to share your budget, move date and home habits with other people looking for a roommate. Switch it off when you find a place.</p></details>
+<details><summary>What happens after a swipe?</summary><p>A yes only becomes a match if both of you say yes. Passes stay private. A match can exchange questions about living together before chatting. Only matches see social links you choose to add.</p></details>
 <details><summary>Who can join my household?</summary><p>Everyone already in the household has to agree before a new roommate can join.</p></details>
 <details><summary>What if we decide to live apart?</summary><p>If you both want to be friends, you can still meet for coffee and make plans while you each look for a different place.</p></details>
-</div></section><a class="threshold" href="mission.html"><div><span>After the roommate search</span><strong>Our mission <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div><div class="peek"><img src="assets/tennis.webp" alt=""></div></a>
+</div></section><a class="threshold" href="mission.html"><div><span>Why we started Kaza</span><strong>Our mission <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div><div class="peek"><img src="assets/dinner.webp" alt=""></div></a>
 </main>
 
 <footer class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Footer">
-<a href="app.html" aria-current=page>The app</a>
+<a href="app.html" aria-current="page">The app</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
@@ -86,12 +108,12 @@
 <a href="join.html">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<small><span>St. Louis · 2027</span><span>Photography from Pexels</span></small>
+<small><span>St. Louis · 2027</span><a href="partners.html#idea">Host a hangout ↗</a></small>
 </footer>
-<script src="assets/site.js?v=17"></script>
-<script src="assets/rooms.js?v=24"></script>
-<script src="assets/tour.js?v=24"></script>
-<script type="module" src="assets/matching.js?v=24"></script>
-<script type="module" src="assets/map-demo.js?v=24"></script>
-<script type="module" src="assets/profile.js?v=24"></script>
+<script src="assets/site.js?v=25"></script>
+<script src="assets/rooms.js?v=25"></script>
+<script src="assets/tour.js?v=25"></script>
+<script type="module" src="assets/matching.js?v=25"></script>
+<script type="module" src="assets/map-demo.js?v=25"></script>
+<script type="module" src="assets/profile.js?v=25"></script>
 </body></html>

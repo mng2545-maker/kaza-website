@@ -56,13 +56,15 @@
     function choose(index) {
       present(index);
       history.replaceState(null,'','#'+modes[current].id);
+      if (modes[current].id === 'city') document.dispatchEvent(new Event('kaza:open-map'));
     }
     modes.forEach((mode,i) => mode.onclick = () => choose(i));
     one('#profile')?.addEventListener('click', event => {
-      if (!event.target.closest('a[href="#roommates"]') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href="#roommates"],a[href="#crews"],a[href="#friends"],a[href="#city"]');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      choose(0);
-      modes[0].focus({preventScroll:true});
+      choose(modes.indexOf(one(link.hash)));
+      modes[current].focus({preventScroll:true});
       one('.studio .phone').scrollIntoView({block:'center'});
     });
     arrows('.walkthrough .page-turn',delta => choose(current + delta));
@@ -71,55 +73,14 @@
     fromHash();
     addEventListener('hashchange',fromHash);
   }
-  const days = all('.week-nav button');
-  if (days.length) {
-    let today = 0;
-    const next = one('.week-next');
-    function showDay(index) {
-      today = index % days.length;
-      select(days,today);
-      display(all('.story-text p'),today);
-      photographs(all('.week-photo img'),today);
-      next.firstChild.textContent = today === days.length-1 ? 'Start again ' : 'Next day ';
-    }
-    days.forEach((button,i) => button.onclick = () => showDay(i));
-    next.onclick = () => showDay(today+1);
-    browse('.week-photo',days, delta => showDay(today + delta + days.length));
-    showDay(0);
-  }
-  const posters = all('.posters button');
-  if (posters.length) {
-    let current = 0;
-    const ideas = all('.idea-copy article');
-    function showEvent(index) {
-      current = (index+posters.length)%posters.length;
-      select(posters,current);
-      posters.forEach((button,i) => button.dataset.place = (i-current+posters.length)%posters.length);
-      display(ideas,current);
-      one('.gallery a').textContent = ideas[current].dataset.label;
-    }
-    posters.forEach((button,i) => button.onclick = () => {
-      if (current === i) one('#idea').scrollIntoView();
-      else showEvent(i);
-    });
-    arrows('.gallery',delta => showEvent(current+delta));
-    browse('.posters',posters, delta => showEvent(current + delta));
-    showEvent(0);
-    function openDetails() {
-      const section = document.getElementById(location.hash.slice(1));
-      if (section?.tagName === 'DETAILS') section.open = true;
-    }
-    openDetails();
-    addEventListener('hashchange',openDetails);
-  }
   const form = one('#f');
   if(form) {
     const host = one('#who-partner');
     const note = one('#note');
     const prompts = [
-      'I’d like to host a beginner Pilates class in St. Louis.',
-      'I’d like to organize a run in Forest Park followed by coffee.',
-      'I’d like to bring newcomers together for a rooftop dinner.'
+      'I’d like to host a beginner Pilates class for eight and serve tea after.',
+      'I’d like to lead an easy mile in Forest Park followed by coffee.',
+      'I’d like to host a rooftop pizza dinner for six at sunset.'
     ];
     function routeForm(){
       const match = location.hash.match(/^#partner(?:-([123]))?$/);

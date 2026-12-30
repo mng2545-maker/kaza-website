@@ -1,104 +1,119 @@
-// A doorway starts at the printed mark. The native scrollbar controls both directions.
-const film = document.querySelector('.film');
-const frame = film.querySelector('.frame');
-const arrival = film.querySelector('.arrival');
-const testPanel = film.querySelector('.test');
-const mark = film.querySelector('.printed svg');
-const supper = film.querySelector('.supper');
-const dinner = supper.querySelector('img');
-const invite = supper.querySelector('.invite');
-const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-const clamp = value => Math.max(0,Math.min(1,value));
-function ease(value) {
-  const t = clamp(value);
-  return t*t*(3-2*t);
-}
-let anchorX, anchorY, travel, pin, pending, last, width, height;
-function measure() {
-  const enabled = motion.matches && testPanel.hidden;
-  film.classList.toggle('motion',enabled);
-  last = null;
-  travel = 0;
-  [arrival, supper, dinner, invite].forEach(el => el.removeAttribute('style'));
-  if (!enabled) return;
-  const bounds = frame.getBoundingClientRect();
-  const logo = mark.getBoundingClientRect();
-  anchorX = logo.left - bounds.left + logo.width * .50;
-  anchorY = logo.top - bounds.top + logo.height * .64;
-  arrival.style.setProperty('--anchor',anchorX+'px '+anchorY+'px');
-  pin = Math.max(0,frame.offsetHeight - supper.offsetHeight);
-  frame.style.setProperty('--pin',-pin+'px');
-  width = supper.offsetWidth;
-  height = supper.offsetHeight;
-  travel = film.offsetHeight - frame.offsetHeight;
-  last = null;
-  render();
-}
-function render() {
-  pending = false;
-  if (!motion.matches || !travel) return;
-  const p = clamp((scrollY - pin) / travel);
-  if (p === last) return;
-  last = p;
-  const scale = ease(p/.8);
-  const open = ease((p-.035)/.77);
-  const read = ease((p-.53)/.38);
-  const fade = ease((p-.12)/.20);
-  arrival.style.setProperty('--navigation',1-ease(p/.17));
-  arrival.style.setProperty('--copy',1-fade);
-  arrival.style.setProperty('--drift',-24*fade+'px');
-  const x = anchorX*(1-open);
-  const y = (anchorY-pin)*(1-open);
-  // Round off the turn as the arch reaches the edges of the screen.
-  const crown = .5*open;
-  const edge = 1-open;
-  const blend = Math.max(0,.24-Math.abs(crown-edge));
-  const radius = width*(Math.min(crown,edge)-blend*blend/.96);
-  arrival.style.transform = p ? 'scale('+(1+scale*.22)+')' : 'none';
-  // Leave one clear silhouette as the doorway crosses the picture frame.
-  arrival.style.opacity = 1-ease((p-.19)/.25);
-  const rim = ease((p-.08)/.14) * (1-ease((p-.56)/.18));
-  frame.style.setProperty('--line',rim);
-  frame.style.setProperty('--gate', 'inset('+(y-9)+'px '+(width*(1-open)-x-9)+'px '+(height*(1-open)-y-9)+'px '+(x-9)+'px round '+(radius+9)+'px '+(radius+9)+'px 0 0)');
-  supper.style.clipPath = 'inset('+y+'px '+(width*(1-open)-x)+'px '+(height*(1-open)-y)+'px '+x+'px round '+radius+'px '+radius+'px 0 0)';
-  // Keep the host in the opening while the frame is still small.
-  const dx = x - width * (width < height ? .24 : .52) * (1-open);
-  const dy = y - height * .095 * (1-open);
-  dinner.style.transform = 'translate('+dx+'px,'+dy+'px) scale('+(1.10-.10*ease(p))+')';
-  invite.style.opacity = read;
-  invite.style.transform = 'translateY('+(1-read)*60+'px)';
-  arrival.style.pointerEvents = p>.33 ? 'none' : '';
-}
-addEventListener('scroll',()=>{
-  if (!pending && motion.matches) { pending=true; requestAnimationFrame(render); }
-},{passive:true});
-// A question can alter the height of the page. Keep the test in normal flow.
-new MutationObserver(() => {
-  window.scrollTo({top:0,behavior:'instant'});
-  measure();
-}).observe(testPanel,{attributes:true,attributeFilter:['hidden']});
-const resize = new ResizeObserver(measure);
-resize.observe(arrival);
-resize.observe(supper);
-mark.closest('.carton').addEventListener('animationend',measure,{once:true});
-motion.addEventListener('change',measure);
-addEventListener('pageshow',measure);
-document.fonts.ready.then(measure);
-arrival.addEventListener('focusin', e=>{
-  if (motion.matches && last>.05 && e.target.matches(':focus-visible')) window.scrollTo({top:0,behavior:'instant'});
-});
-const jump = document.querySelector('.tour-jump');
-const destinations = [
-  ['roommates','Try roommate matching'],
-  ['invites','Open the friends map'],
-  ['crews','Explore the running crew']
-];
-document.querySelectorAll('.choices button').forEach((button,i) => {
-  button.addEventListener('click',()=>{
-    const [id,label] = destinations[i];
-    jump.href = 'app.html#'+id;
-    jump.querySelector('span').textContent = label;
-    document.querySelectorAll('.backdrop img').forEach((image,j)=>image.classList.toggle('selected',i===j));
+// The photos move on request, never on a timer.
+const hero = document.querySelector('.hangout');
+const frames = [...hero.querySelectorAll('.reel img')];
+const note = hero.querySelector('.scribble');
+const counter = hero.querySelector('.counter');
+const controls = hero.querySelector('.gallery-nav');
+let now = 0;
+function changePhoto(step) {
+  now = (now + step + frames.length) % frames.length;
+  frames.forEach((image, i) => {
+    image.classList.toggle('current', i === now);
+    image.setAttribute('aria-hidden', String(i !== now));
   });
+  note.setAttribute('aria-label', 'You’re invited! Open the ' + ['rooftop','tennis','dinner'][now] + ' invitation');
+  counter.style.setProperty('--slide', now);
+  counter.querySelector('b').textContent = String(now + 1).padStart(2, '0');
+  counter.setAttribute('aria-label', frames[now].alt + ', photo ' + (now+1) + ' of ' + frames.length);
+}
+controls.querySelectorAll('button').forEach((button,i) => {
+  button.addEventListener('click',()=>changePhoto(i ? 1 : -1));
 });
-measure();
+controls.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault();
+  changePhoto(e.key === 'ArrowRight' ? 1 : -1);
+});
+let origin;
+hero.addEventListener('touchstart', e => {
+  origin = e.touches.length === 1 && !e.target.closest('a,button') ? e.touches[0] : null;
+}, {passive:true});
+hero.addEventListener('touchend', e => {
+  if (!origin) return;
+  const dx = e.changedTouches[0].clientX - origin.clientX;
+  const dy = e.changedTouches[0].clientY - origin.clientY;
+  origin = null;
+  if (Math.abs(dx) > Math.max(50,Math.abs(dy)*1.4)) changePhoto(-Math.sign(dx));
+}, {passive:true});
+
+// A short conversation, including the part that makes showing up alone easier.
+const invites = {
+  roof: {
+    name:'Maya', photo:'p2',
+    invite:'Zoe, Ben and I are bringing pizza up to the roof. Got a song for the playlist?',
+    line:'I’ll bring my favorite track.',
+    response:'You get the first song. I’ll wait by the stairs with the speaker.',
+    solo:'Of course! Zoe’s new too. Meet me downstairs at 5:55 and we’ll head up together.'
+  },
+  tennis: {
+    name:'Ben', photo:'p1',
+    invite:'Maya and Kai are in. We need a fourth for doubles. My serve still hits the net half the time.',
+    line:'I’m rusty. Can I borrow a racket?',
+    response:'I’ve got a spare. You and me against Maya and Kai?',
+    solo:'Yes, let’s be partners. I’ll be by the gate five minutes early, carrying two rackets.'
+  },
+  dinner: {
+    name:'Zoe', photo:'p6',
+    invite:'We have a table for six and one seat left. Ben’s already picked out three appetizers.',
+    line:'Save me a seat. I’m in!',
+    response:'Done. Ask for Zoe’s table when you get here. We’ll be by the window.',
+    solo:'Please do! I’ll meet you out front. Ben and Kai are coming on their own too.'
+  }
+};
+const dialog = document.querySelector('.invite-preview');
+const replies = dialog.querySelector('.reply-space');
+const printButtons = [...document.querySelectorAll('[data-hang]')];
+note.addEventListener('click', () => printButtons[now].click());
+const responses = new Map();
+
+function option(text, fn, primary = false) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = primary ? 'btn' : 'quiet';
+  button.textContent = text;
+  button.addEventListener('click', fn);
+  replies.append(button);
+}
+function preview(key, focus = false) {
+  const plan = invites[key];
+  const state = responses.get(key);
+  replies.replaceChildren();
+  if (state) {
+    const text = document.createElement('p');
+    text.className = 'bubble';
+    text.textContent = state === 'solo' ? 'Can I come solo?' : plan.line;
+    const host = document.createElement('p');
+    host.textContent = state === 'solo' ? plan.solo : plan.response;
+    replies.append(text, host);
+  }
+  function respond(value) {
+    responses.set(key,value);
+    const label = document.querySelector('[data-hang="'+key+'"] strong');
+    label.dataset.joined = String(value === 'yes');
+    preview(key,true);
+  }
+  if (state !== 'yes') option(plan.line, () => respond('yes'), true);
+  if (!state) option('Can I come solo?', () => respond('solo'));
+  if (state === 'yes') option('Leave this hangout', () => respond(null));
+  if (focus) replies.querySelector('button').focus({preventScroll:true});
+  dialog.scrollTop = focus ? dialog.scrollHeight : 0;
+}
+printButtons.forEach(button => button.addEventListener('click', () => {
+  const key = button.dataset.hang;
+  const plan = invites[key];
+  dialog.querySelector('.invite-photo').src = button.querySelector('img').src;
+  dialog.querySelector('#invite-title').textContent = button.querySelector('strong').textContent;
+  dialog.querySelector('.where').textContent = 'Friday · ' + button.querySelector('span').textContent;
+  dialog.querySelector('.host img').src = 'assets/' + plan.photo + '.webp';
+  dialog.querySelector('.host strong').textContent = plan.name + ' · Host';
+  dialog.querySelector('.host p').textContent = plan.invite;
+  preview(key);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}));
+dialog.querySelector('.dismiss').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', e => {
+  if (e.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
+});

@@ -3,24 +3,9 @@ const stops = [...guide.querySelectorAll('.stops button')];
 const panorama = guide.querySelector('.panorama');
 const copy = guide.querySelector('.copy button');
 const message = guide.querySelector('[role=status]');
-const keys = document.querySelector('.keys');
-const keyArt = keys.querySelector('img');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 let selected = 0;
 let feedback;
-
-function swing() {
-  if (!motion.matches) return;
-  keyArt.getAnimations().forEach(animation => animation.cancel());
-  keyArt.animate([0,-13,10,-6,3,-1,0].map(angle => ({
-    rotate: angle+'deg', easing: 'ease-in-out'
-  })), {duration:1100});
-}
-keys.addEventListener('pointerenter', swing);
-keys.addEventListener('focus', swing);
-keys.addEventListener('click', () => {
-  guide.querySelector('h2').focus({preventScroll:true});
-});
 
 function select(index) {
   if (index === selected || index < 0 || index >= stops.length) return;

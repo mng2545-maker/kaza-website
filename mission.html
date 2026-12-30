@@ -2,22 +2,23 @@
 <html lang="en" id="top"><head><meta charset="utf-8">
 <title>Our mission | Kaza</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Why we want people who meet during a roommate search to stay friends, even if they live apart.">
+<meta name="description" content="Why we’re making it easier to show up solo and meet someone new in St. Louis.">
 <meta name="theme-color" content="#141f31">
 <link rel="icon" href="assets/icon.svg?v=23" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=23">
+<link rel="preload" href="assets/fonts/caveat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=25">
 <link rel="preload" as="image" href="assets/door-mark.svg?v=23">
-<link rel="stylesheet" href="assets/rooms.css?v=23">
+<link rel="stylesheet" href="assets/rooms.css?v=25">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/tour.css?v=24">
+<script defer src="assets/story.js?v=25"></script>
+<link rel="stylesheet" href="assets/story.css?v=25">
 </head><body class="inner mission-page">
 
 <header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
 <a href="app.html">The app</a>
-<a href="mission.html" aria-current=page>Our mission</a>
+<a href="mission.html" aria-current="page">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
 </nav>
@@ -25,7 +26,7 @@
 <details class="menu"><summary>Menu</summary><div>
 <a href="index.html">Home</a>
 <a href="app.html">The app</a>
-<a href="mission.html" aria-current=page>Our mission</a>
+<a href="mission.html" aria-current="page">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
 <a href="join.html">Join the waitlist</a>
@@ -34,35 +35,50 @@
 
 <main>
 <section class="court">
-<img src="assets/tennis.webp" fetchpriority="high" alt="An evening tennis game in the last light of day">
-<svg class="rally" viewBox="0 0 600 200" fill="none" aria-hidden="true">
-<path class="flight" d="M5 193 Q232 -90 463 104" pathLength="1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-<g class="ball"><circle r="21" fill="#bdd5fa"/><path d="M-18 -11 Q4 -12 0 -21 M-3 21 Q-6 -5 20 -5" stroke="currentColor" stroke-width="2.5"/></g>
-</svg>
-<div><h1>Who do you call<br>on a Tuesday?</h1><a href="#letter" class="read-on">Our mission <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<img src="assets/dinner.webp" fetchpriority="high" alt="Friends laughing across a candlelit dinner table">
+<div><h1>Pull up <span>a chair.<svg class="pencil" viewBox="0 0 520 47" aria-hidden="true"><path pathLength="1" d="M4 40Q201-3 514 10 293 7 76 37"/></svg></span></h1>
+<a href="#letter" class="read-on">Our mission <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
 </section>
-<section class="letter" id="letter"><div class="rise"><p>It’s six o’clock. You’ve got a kitchen full of boxes and one fork. You’d love to go out for a bite. Everyone you’d usually text lives a thousand miles away.</p>
-<p>Except maybe the person you almost lived with.</p>
-<p>We started Kaza so you could keep talking after you found a place. You might still need a fourth for tennis. Or a second for dinner.</p></div></section>
-<section class="week"><div class="week-photo"><img class="now" alt="Two friends talking outside a station" loading="lazy" src="assets/station.webp"><img class="" alt="Two roommates unpacking" loading="lazy" src="assets/movein.webp"><img class="" alt="Friends walking arm in arm" loading="lazy" src="assets/street.webp"><img class="" alt="Friends around a dinner table" loading="lazy" src="assets/dinner.webp"></div>
-<div class="days"><h2>Your first week <br>in St. Louis</h2>
-<div class="week-nav" role="group" aria-label="A sample week"><button aria-pressed="true">Before you move</button><button aria-pressed="false">Monday</button><button aria-pressed="false">Tuesday</button><button aria-pressed="false">Saturday</button></div>
-<div class="story-text" aria-live="polite"><p >You call Jo about a room near Forest Park. Five minutes on rent, forty on where to find good tacos.</p><p hidden>Jo needs the room in September. You’re already carrying boxes up three flights of stairs. You stay friends on Kaza.</p><p hidden>At six, a message from Jo. “Found that taco place on Cherokee. Meet you there in twenty?”</p><p hidden>You invite Jo over for dinner with your roommates. Jo brings a folding chair and a drawer’s worth of silverware.</p></div><button class="week-next">Next day <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div></section><a class="threshold" href="about.html"><div><span>Where we’re starting</span><strong>About Kaza <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div><div class="peek"><img src="assets/station.webp" alt=""></div></a>
+<section class="invitation" id="letter">
+<div class="rise">
+<h2>It takes guts to show up alone.</h2>
+<p>Especially when everyone else seems to know each other. You stand in the doorway, check your phone and wonder if you should head home.</p>
+<p>We’re building Kaza so you know who to look for when you get there. And so the next time someone walks in alone, you’re the one waving them over.</p>
+</div>
+<svg class="pencil" aria-hidden="true" viewBox="0 0 200 204"><path pathLength="1" d="M10 7Q-3 120 86 138C181 154 186 44 128 60 80 75 80 164 187 184M148 150Q163 158 191 185L143 199"/></svg>
+</section>
+<section class="first-five" aria-label="Sample meetups">
+<div class="first-photos">
+<figure><img src="assets/arch-tennis.webp" alt="Two tennis players chatting between sets" draggable="false"><figcaption>Forest Park</figcaption></figure>
+<figure><img src="assets/arch-run.webp" alt="A group running along the water"><figcaption>Riverfront Trail</figcaption></figure>
+<figure><img src="assets/arch-roof.webp" alt="Friends dancing on a rooftop at sunset"><figcaption>Central West End</figcaption></figure>
+</div>
+<div class="first-copy">
+<h2>The first five minutes</h2>
+<div role="group" aria-label="Choose a sample meetup" class="first-choices"><button aria-pressed="true">Tennis</button><button aria-pressed="false">Run club</button><button aria-pressed="false">Dinner</button></div>
+<div class="first-lines" aria-live="polite">
+<p>You spot the spare racket Ben mentioned on Kaza. He tosses you a ball and points to the open side of the court. You’re the fourth.</p>
+<p>You look for the blue cap from the group photo. The person wearing it is doing the short loop too. You fall into step together.</p>
+<p>The host said to look for string lights on the roof. You find the table and pull up a chair. Someone passes you the menu and asks if you’ll split a pizza.</p>
+</div>
+<a class="go" href="app.html#city">Try the map <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div>
+</section><a class="threshold" href="about.html"><div><span>Where we’re starting</span><strong>About Kaza <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div><div class="peek"><img src="assets/station.webp" alt=""></div></a>
 </main>
 
 <footer class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Footer">
 <a href="app.html">The app</a>
-<a href="mission.html" aria-current=page>Our mission</a>
+<a href="mission.html" aria-current="page">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
 <a href="index.html#city-guide">City guide</a>
 <a href="join.html">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<small><span>St. Louis · 2027</span><span>Photography from Pexels</span></small>
+<small><span>St. Louis · 2027</span><a href="partners.html#idea">Host a hangout ↗</a></small>
 </footer>
-<script src="assets/site.js?v=17"></script>
-<script src="assets/rooms.js?v=24"></script>
+<script src="assets/site.js?v=25"></script>
+<script src="assets/rooms.js?v=25"></script>
 </body></html>

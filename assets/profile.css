@@ -92,3 +92,21 @@
   .pw-sheet form > :is(h3,.pw-prompt,.pw-person,fieldset,.pw-input,dl) { animation:pw-note .38s var(--ease) both }
   @keyframes pw-note { from { opacity:0; transform:translateY(8px) } }
 }
+
+.app-page .profile-workshop h2,.pw-sheet h3{font-weight:700;letter-spacing:-.065em}
+.app-page .profile-workshop h2{font-size:clamp(58px,7.1vw,142px);line-height:.97}
+.pw-sheet h3{font-size:clamp(32px,3.2vw,62px)}
+.pw-postscript{display:flex;align-items:center;gap:3%;margin-top:30px}
+.pw-intro .pw-postscript img{width:29%;aspect-ratio:1.16;object-fit:cover;transform:rotate(-5deg);border:5px solid white;margin:0}
+.pw-postscript span{color:var(--ice);font:600 clamp(26px,2.7vw,48px) Caveat,cursive;transform:rotate(-5deg)}
+.pw-sheet{border-radius:32px}
+.pw-sheet a{color:var(--steel);text-underline-offset:4px;font-weight:600}
+@media(max-width:900px){
+ .app-page .profile-workshop h2{font-size:clamp(44px,10.5vw,70px)}
+ .pw-intro h2 br{display:none}
+ .pw-postscript{display:none}
+}
+@media(max-width:540px){
+ .pw-sheet{border-radius:20px}
+ .pw-sheet h3{font-size:clamp(29px,8vw,40px)}
+}

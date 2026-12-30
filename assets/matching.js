@@ -51,7 +51,7 @@ const undo = () => `<button type="button" class="rm-undo" data-do="undo" aria-la
 function profile(p) {
   return `
     <div class="rm-portrait">${photo(p.image)}
-      <div><h3>${p.name}, ${p.age}</h3>Moving ${p.move}</div>
+      <div><h3>${p.name}, ${p.age}</h3>Looking from ${p.move}</div>
     </div>
     <table aria-label="Living habits"><thead><tr><th></th><th>You</th><th>${p.name}</th></tr></thead>
     <tbody>${habits.map(([label,key], i) => `<tr><th scope="row">${label}</th><td data-self="${key}"></td><td>${p.habits[i]}</td></tr>`).join('')}</tbody></table>
@@ -110,8 +110,8 @@ function connection(p) {
   const personal = Object.hasOwn(questions, you.question) ? `<p><b>You asked</b><br>${questions[you.question]}</p><p class="rm-bubble">${p[you.question]}</p>` : '';
   return `<div class="rm-note">
     <div class="rm-avatar">${photo(p.image)}</div>
-    <h3>${answer ? 'Chat with '+p.name : 'You matched!'}</h3>
-    <small>${answer ? 'Sample chat · Nothing is sent.' : 'You and '+p.name+' both swiped right.'}</small>
+    <h3>${answer ? 'Chat with '+p.name : 'Both said yes!'}</h3>
+    <small>${answer ? 'Sample chat · Nothing is sent.' : 'You and '+p.name+' both want to talk about living together.'}</small>
     ${answer ? `
       <div class="rm-message"><p>${p.ask}</p><p class="rm-mine">${answer}</p><p>${p.chat}</p>
       ${message ? `<p class="rm-mine">${message}</p><small>End of sample chat</small>` : p.replies.map((text,i) => button('reply'+i,text)).join('')}</div>
@@ -141,7 +141,7 @@ function draw(focus = true) {
     actions = undo()+button('next','Keep browsing','rm-primary');
   } else {
     body = profile(p);
-    actions = button('pass','Reject')+undo()+button('accept','Accept','rm-primary');
+    actions = button('pass','Pass')+undo()+button('accept','Yes','rm-primary');
   }
   screen.classList.toggle('rm-browsing',Boolean(browsing));
   screen.innerHTML = `<div class="rm-scroll" tabindex="0" role="region" aria-label="${browsing ? p.name+'’s roommate profile' : 'Roommate demo'}">${body}</div>

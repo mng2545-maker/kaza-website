@@ -2,14 +2,14 @@
 <html lang="en" id="top"><head><meta charset="utf-8">
 <title>Join | Kaza</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Join the Kaza waitlist, or get in touch as a brand or creator.">
+<meta name="description" content="Preview the Kaza waitlist. Pick a first plan with friends in St. Louis or suggest a get-together to host.">
 <meta name="theme-color" content="#141f31">
 <link rel="icon" href="assets/icon.svg?v=23" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=23">
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=25">
 <link rel="preload" as="image" href="assets/door-mark.svg?v=23">
-<link rel="stylesheet" href="assets/rooms.css?v=23">
-<link rel="stylesheet" href="assets/postcard.css?v=23">
+<link rel="stylesheet" href="assets/rooms.css?v=25">
+<link rel="stylesheet" href="assets/postcard.css?v=25">
 <script>document.documentElement.classList.add('js')</script>
 </head><body class="inner join-page">
 
@@ -28,19 +28,29 @@
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html" aria-current=page>Join the waitlist</a>
+<a href="join.html" aria-current="page">Join the waitlist</a>
 </div></details>
 </header>
 
 <main>
-<section class="letterbox"><div class="post-title"><h1>Come <br>on in.</h1><p>Kaza opens in St. Louis in 2027. Here’s a first look at the waitlist.</p><img src="assets/river.svg?v=23" alt=""></div>
+<section class="letterbox"><div class="post-title">
+<h1>Count<br> me in.</h1>
+<p>Kaza opens in St. Louis in 2027. What would you like to do with a few new friends?</p>
+<figure class="snapshots" aria-hidden="true">
+  <div><img src="assets/station.webp" alt=""></div>
+  <figcaption>Coffee at ten?</figcaption>
+  <svg viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <path d="M115 4C106 43 41 78 48 34 52 9 95 49 6 48M21 35L5 48 22 61"/>
+  </svg>
+</figure>
+</div>
 <div class="envelope"><div class="postage" aria-hidden="true">
 <svg class="stamp" viewBox="0 0 120 144" fill="currentColor">
   <path d="M0 0h120v144H0z" fill="#e9eff7"/>
   <path d="M8 8h104v128H8z"/>
   <g fill="#779bcb">
     <path d="M12 12h96v90H12z"/>
-    <text x="60" y="126" text-anchor="middle" font-family="Instrument,serif" font-size="22" letter-spacing="1">ST. LOUIS</text>
+    <text x="60" y="126" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="18">ST. LOUIS</text>
   </g>
   <circle cx="76" cy="61" r="18" fill="#ffffff"/>
   <path d="M12 91V64h10v7h6V54h3v-4h5v4h3v23h6v-6h8v11h7V70h8v10h6V66h9v12h8V59h5v-6h4v6h8v32z"/>
@@ -59,19 +69,19 @@
 <form id="f" novalidate>
 <p class="salute">Dear Kaza,</p>
 <fieldset><legend>What brings you here?</legend><div class="seg">
-<label><input type="radio" name="who" id="who-user" value="user" checked><span>I’m moving</span></label>
-<label><input type="radio" name="who" id="who-partner" value="partner"><span>I’d like to host</span></label>
+<label><input type="radio" name="who" id="who-user" value="user" checked><span>Meet friends</span></label>
+<label><input type="radio" name="who" id="who-partner" value="partner"><span>Host a meetup</span></label>
 </div></fieldset>
-<div class="f"><label for="name">Name</label><input id="name" placeholder="Alex" autocomplete="name"></div>
+<div class="f"><label for="name">First name</label><input id="name" placeholder="Alex" autocomplete="given-name"></div>
 <div class="f"><label for="email">Email</label><input id="email" placeholder="alex@example.com" required type="email" autocomplete="email" aria-describedby="msg"></div>
-<div class="f" data-for="user"><label for="city">Moving to</label><input id="city" value="St. Louis, MO" ></div>
-<div class="f" data-for="user"><label for="want">I’m looking for</label><select id="want"><option>A roommate</option><option>Someone to join my group</option><option>Friends and plans</option></select></div>
+<div class="f" data-for="user"><label for="city">My city</label><input id="city" value="St. Louis, MO" ></div>
+<div class="f" data-for="user"><label for="want">My first plan</label><select id="want"><option>Coffee with new friends</option><option>Tennis in the park</option><option>Dinner around one table</option><option>A rooftop hang</option></select></div>
 <div class="f" data-for="partner" hidden><label for="note" id="nl">What would you like to host?</label><textarea id="note" rows="4" placeholder="A Sunday book swap at our shop…"></textarea></div>
 <div class="dispatch">
 <button class="btn" id="send">Preview sign-up</button>
 <p class="preview-note">Demo only. Nothing gets sent or saved.</p>
 </div>
-<p id="msg" role="status"></p></form><div id="proof" hidden tabindex="-1"><h2 class="salute">Dear Kaza,</h2><dl></dl><p>Nothing was sent or saved.</p><button id="edit" class="btn">Edit details</button></div></div></section>
+<p id="msg" role="status"></p></form><div id="proof" hidden tabindex="-1"><h2 class="salute">My draft</h2><dl></dl><p>Nothing was sent or saved.</p><button id="edit" class="btn">Edit details</button></div></div></section>
 </main>
 
 <footer class="pad">
@@ -82,12 +92,12 @@
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
 <a href="index.html#city-guide">City guide</a>
-<a href="join.html" aria-current=page>Join the waitlist</a>
+<a href="join.html" aria-current="page">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<small><span>St. Louis · 2027</span><span>Photography from Pexels</span></small>
+<small><span>St. Louis · 2027</span><a href="partners.html#idea">Host a hangout ↗</a></small>
 </footer>
-<script src="assets/site.js?v=17"></script>
-<script src="assets/rooms.js?v=24"></script>
-<script src="assets/postcard.js?v=17"></script>
+<script src="assets/site.js?v=25"></script>
+<script src="assets/rooms.js?v=25"></script>
+<script type="module" src="assets/postcard.js?v=25"></script>
 </body></html>

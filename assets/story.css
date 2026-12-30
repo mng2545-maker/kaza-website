@@ -1,0 +1,105 @@
+/* Handwritten notes and instant prints for the two story pages. */
+.inner main :is(h1,h2,.threshold strong){font-weight:700;letter-spacing:-.065em}
+.pencil{position:absolute;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:5;pointer-events:none}
+.horizon{padding-top:clamp(50px,6vh,88px)}
+.horizon h1{position:relative;width:fit-content;margin:auto;font-size:min(13vw,235px)}
+.horizon h1 span{display:block;font:600 .35em/.88 Caveat,cursive;letter-spacing:-.035em;rotate:-6deg;color:var(--steel)}
+.horizon .pencil{width:.38em;top:16%;right:-.44em;stroke-width:8}
+.horizon p{max-width:min(32em,54vw);margin-block:1em .25em}
+.dusk .horizon h1 span{color:var(--ice)}
+.snap{position:absolute;width:min(16vw,300px);aspect-ratio:.84;background:white;top:24%;padding:clamp(5px,.75vw,14px);box-shadow:0 2px 8px #141f3112,0 14px 24px #141f3112;display:grid}
+.snap img{grid-area:1/1;width:100%;height:100%;object-fit:cover;min-height:0}
+.snap img+img{opacity:0}
+.snap-left{left:5%;rotate:-12deg}
+.snap-right{right:5%;rotate:11deg;top:29%}
+.dusk .snap img+img{opacity:1}
+.about-page .name-story h2,.plans h2{font-size:clamp(48px,6.1vw,112px)}
+.name-story .emblem{width:84%}
+.plans{background:white}
+.plans li:first-child::before{box-shadow:0 0 0 5px white}
+.plans a{text-underline-offset:.2em;text-decoration-thickness:1px}
+.about-page .threshold strong{font-size:clamp(35px,6vw,102px)}
+/* The dinner photo continues the crop used in the page transition. */
+html:has(.mission-page){--scene:url(dinner.webp);--focal:50%}
+.court{padding-bottom:5svh;text-align:center}
+.court::before{background:linear-gradient(#080f20b0,transparent 23%,transparent 37%,#0a1220c2)}
+.court img{object-position:50% 35%}
+.court h1{font-size:min(12.2vw,231px);line-height:1}
+.court span{position:relative;white-space:nowrap}
+.court .pencil{width:98%;bottom:-.06em;left:0;stroke-width:6}
+.court .read-on{margin-top:clamp(22px,3.5vw,62px);font-size:clamp(16px,1.35vw,22px)}
+.invitation{position:relative;margin:auto;max-width:2200px;padding:var(--space) var(--gutter);text-align:center}
+.invitation h2{font-size:clamp(46px,6.8vw,126px);max-width:11em;margin:0 auto .48em;text-wrap:balance}
+.invitation p{max-width:32em;margin:1em auto 0;font-size:clamp(18px,1.65vw,30px);line-height:1.42;text-wrap:pretty}
+.invitation .pencil{width:min(13vw,230px);left:10%;bottom:8%;color:var(--steel)}
+.first-five{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:var(--space) var(--gutter);align-items:center;background:var(--wash);overflow:hidden}
+.first-photos{display:grid;justify-self:center;width:78%;aspect-ratio:.84;isolation:isolate;cursor:pointer;touch-action:pan-y;user-select:none}
+.first-photos figure{margin:0;position:relative;grid-area:1/1;background:white;box-shadow:0 1px 7px #0a122021,0 12px 32px #0a12201f;pointer-events:none;transform:translate(7%,1%) rotate(10deg)}
+.first-photos img{position:absolute;top:3%;left:3.5%;width:93%;height:82%;object-fit:cover;object-position:50% 40%}
+.first-photos figcaption{position:absolute;bottom:0;inset-inline:0;height:15%;display:grid;place-items:center;font:600 clamp(25px,3.2vw,58px)/1 Caveat,cursive}
+.first-photos figure:first-child:not([data-order]),.first-photos [data-order="0"]{z-index:3;transform:translate(-1%) rotate(-4deg)}
+.first-photos [data-order="1"]{z-index:2;transform:translate(-6%,2%) rotate(-10deg)}
+.first-copy h2{font-size:clamp(47px,6.5vw,118px);max-width:7em}
+.first-choices{display:flex;gap:clamp(15px,2vw,36px);margin:1.65em 0 1.2em}
+.first-choices button{background:none;padding:8px 0;border:0;border-bottom:2px solid transparent;color:var(--steel);font:600 clamp(16px,1.32vw,24px) var(--font)}
+.first-choices button:is(:hover,[aria-pressed=true]){border-color:currentColor;color:var(--navy)}
+.first-lines{display:grid;max-width:23em;text-wrap:pretty}
+.first-lines p{grid-area:1/1}
+.first-lines p[hidden]{display:block!important;visibility:hidden}
+.first-five .go{margin-top:1.65em}
+@media (max-width:1210px){
+ .invitation .pencil{left:4%;bottom:4%;width:10vw}
+}
+@media (max-width:900px){
+ .horizon h1{font-size:15vw}
+ .horizon p{max-width:24em}
+ .snap{width:17vw}
+ .snap-left{left:2%}
+ .snap-right{right:2%}
+ .name-story .emblem{width:min(63%,340px)}
+ .name-story>div+div{text-align:center}
+ .name-story p{margin-inline:auto}
+ .first-five{padding-block:72px}
+ .horizon .pencil{width:.27em;right:-.23em;top:8%}
+}
+@media (max-width:800px){
+ .first-five{grid-template-columns:1fr;gap:0;justify-items:center;text-align:center;padding-top:50px}
+ .first-copy{display:contents}
+ .first-copy h2{order:-2;max-width:8em}
+ .first-choices{order:-1;margin:18px 0 38px;gap:7vw}
+ .first-photos{width:min(70%,320px);margin-bottom:44px}
+ .invitation .pencil{position:static;width:62px;transform:rotate(45deg);margin-top:18px}
+ .invitation{padding-bottom:38px}
+ .court h1{font-size:21vw;line-height:.91}
+ .court h1 span{display:block;width:fit-content;margin:auto}
+ .court .pencil{bottom:-.16em}
+ .court .read-on{margin-top:42px}
+}
+@media (max-width:680px){
+ .horizon{padding-top:max(48px,12vw)}
+ .horizon h1{font-size:20vw}
+ .horizon h1 span{font-size:.46em}
+ .horizon p{max-width:19em}
+ .snap{top:4%;width:17%;padding:4px}
+ .snap-left{left:-2%}
+ .snap-right{right:-2%}
+ .horizon .pencil{display:none}
+ .sky-tools{gap:14px}
+ .about-page .threshold strong{font-size:7.1vw}
+ .invitation h2{font-size:min(11.5vw,58px)}
+ .plans h2{font-size:min(12vw,56px)}
+ .mission-page .threshold strong{font-size:8.8vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pencil path{stroke-dasharray:1;animation:scrawl .95s .56s var(--ease) backwards}
+ @keyframes scrawl{from{stroke-dashoffset:1}}
+ .snap{animation:snapshot 1s .1s var(--ease) backwards}
+ .snap-right{animation-delay:.22s}
+ @keyframes snapshot{from{translate:0 -11%;transform:rotate(10deg);opacity:0}}
+ .snap img+img,.horizon h1 span{transition:opacity .68s,color .68s}
+ .first-photos figure{transition:transform .65s var(--ease),z-index 0s .18s}
+ .first-photos figure[data-order="0"]{animation:deal .64s var(--ease)}
+ @keyframes deal{0%{translate:0 0}35%{translate:14% -5%;rotate:5deg}100%{translate:0 0}}
+ .first-lines p:not([hidden]){animation:arrive .44s var(--ease)}
+ .first-choices button{transition:color .3s,border-color .3s}
+}

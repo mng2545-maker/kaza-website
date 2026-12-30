@@ -10,7 +10,7 @@
 .rm-portrait{height:53%;position:relative;color:white}
 .rm-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 27%}
 .rm-portrait>div{position:absolute;inset:auto 0 0;padding:40px 17px 13px;background:linear-gradient(transparent,#0a1220ed);font-size:13px;font-weight:500}
-.matching h3{font:400 38px/1.06 var(--display);letter-spacing:-.035em;margin-bottom:3px}
+.matching h3{font:700 32px/1.06 var(--display);letter-spacing:-.065em;margin-bottom:3px}
 .matching table{border-collapse:collapse;width:calc(100% - 30px);margin:6px auto 0;font-size:12.5px;text-align:left;table-layout:fixed}
 .matching th,.matching td{padding:6px 0 6px 4px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
 .matching th:first-child{width:25%;color:var(--soft);font-weight:500}
@@ -22,7 +22,7 @@
 .matching :focus-visible{outline:2px solid var(--steel);outline-offset:-3px}
 .matching button.rm-more{border:0;display:block;margin:auto;font-size:13px;color:var(--steel)}
 .rm-bio{padding:0 17px 26px;line-height:1.5}
-.rm-bio h4{font:400 27px/1.05 var(--display);letter-spacing:-.022em;margin:18px 0 9px}
+.rm-bio h4{font:700 23px/1.05 var(--display);letter-spacing:-.065em;margin:18px 0 9px}
 .rm-pair{display:flex;gap:5px;margin-top:14px}
 .rm-pair img{width:49%;height:146px;object-fit:cover;border-radius:5px}
 .rm-case{border-top:1px solid var(--rule);padding:13px 0;font-size:13px}
@@ -45,8 +45,8 @@
 .rm-note details{font-size:13px;margin:9px 0 15px}
 .rm-note summary{padding-block:12px;font-weight:600}
 .rm-notice:not(:empty),.matching:has([data-intent="Accept"]):before,.matching:has([data-intent="Reject"]):before{position:absolute;z-index:1;background:var(--navy);color:white;padding:8px 16px;border-radius:20px;font-size:13px;pointer-events:none;top:50px;justify-self:center}
-.matching:has([data-intent="Accept"]):before{content:"Accept"}
-.matching:has([data-intent="Reject"]):before{content:"Reject"}
+.matching:has([data-intent="Accept"]):before{content:"Yes"}
+.matching:has([data-intent="Reject"]):before{content:"Pass"}
 @media(max-width:360px){
  .matching table{font-size:12px;width:calc(100% - 20px)}
  .matching th,.matching td{padding-block:5px}
