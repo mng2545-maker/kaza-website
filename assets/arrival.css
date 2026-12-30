@@ -9,7 +9,6 @@
 /* The arch and the pool of light share a single threshold on every screen. */
 .hangout{
  --axis:72.4%;--line:84%;--span:min(31vw,44svh,700px);
- --outer:50% 50% 0 0 / 33% 33% 0 0;
  --sun:255 191 117;
  min-height:max(100svh,660px);position:relative;isolation:isolate;
  background:var(--navy);color:white;overflow:clip;display:flex;align-items:center;
@@ -28,18 +27,8 @@
 .spill{position:absolute;left:var(--axis);width:calc(3 * var(--span));top:0;height:100%;transform:translateX(-50%);filter:blur(2.5px);mask-image:linear-gradient(black,#000a 62%,#0006)}
 .spill:before,.spill:after{content:"";position:absolute;inset:0;clip-path:polygon(33.3% 0,66.7% 0,44% 100%,1% 100%);background:linear-gradient(177deg,rgb(var(--sun) / .98),rgb(var(--sun) / .48) 39%,rgb(var(--sun) / .11))}
 .spill:after{background:linear-gradient(173deg,#fff5bfeb,#ffda8f52 44%,transparent 65%);clip-path:polygon(33.3% 0,64% 0,40% 100%,1% 100%)}
-.portal{display:block;position:absolute;bottom:calc(100% - var(--line));left:var(--axis);translate:-50% 0;width:var(--span);aspect-ratio:.66;border-radius:var(--outer);isolation:isolate;outline-offset:12px}
-.portal:before,.portal:after,.vault,.reel,.reel:after,.reel img{position:absolute;inset:0;border-radius:inherit}
-.portal:before{content:"";inset:-.6% -.78% 0;background:linear-gradient(115deg,#192637,#697889 51%,#111e33);box-shadow:0 -1px 2px #acbfd038,-6px 6px 21px #06102173}
-.portal:after{content:"";pointer-events:none;background:url(plaster.svg?v=26);mix-blend-mode:overlay;opacity:.10}
-.vault{background:linear-gradient(105deg,#122135,#364455 25%,#d6ab81 54%,#ffdfaf 67%,#ae825f 84%,#f3bd88);
- box-shadow:inset 4px 1px 7px #0c15258c,inset -3px 0 8px #ffe9af66}
-.vault:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#191c23e0,transparent 29%,#ffe5bf4f 65%,#211c2a42)}
-.reel{inset:4.6% 7.2% 0 1.25%;border-radius:50% 50% 0 0 / 31.7% 31.7% 0 0;overflow:hidden;background:#152537;box-shadow:0 0 19px #ffbd7475}
-.reel img{display:block;border-radius:0;height:100%;width:100%;object-fit:cover;opacity:0;transition:opacity .64s ease,scale .94s var(--ease);scale:1.07}
+.reel img{position:absolute;inset:0;height:100%;width:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .64s ease,scale .94s var(--ease);scale:1.07}
 .reel img.current{opacity:1;scale:1}
-.reel:after{content:"";pointer-events:none;box-shadow:inset 0 0 14px #3b180e42;z-index:1}
-.sill{position:absolute;bottom:-1.5%;width:99%;height:1.6%;left:0;transform:skewX(-37deg);transform-origin:top;background:linear-gradient(#ffedc6,#fec982 45%,#916649 65%,#77533b);box-shadow:0 2px 7px #ffce8480}
 .welcome{position:relative;z-index:1;pointer-events:none;margin-top:1vw}
 .welcome a{pointer-events:auto}
 .launch-city,.edges,.gallery-nav,.counter,.scroll-hint,.hero-actions,.explore{display:flex;align-items:center}
@@ -91,7 +80,6 @@
 }
 @media(max-width:800px){
  .hangout{--axis:50%;--line:54%;--span:min(69vw,max(195px,28svh));align-items:start;justify-content:center;min-height:max(100svh,720px);padding:0 0 25px}
- .portal{aspect-ratio:.67}
  .floor{background:linear-gradient(#32445b,transparent 30%),var(--navy)}
  .spill{height:21%;mask-image:linear-gradient(#0009 0%,transparent 64%)}
  .welcome{position:absolute;inset:calc(var(--line) + 5%) 0 auto;text-align:center;padding:0 4vw;margin:0}
@@ -154,12 +142,11 @@
  @keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
  @keyframes settle-in{from{transform:scale(1.055)}}
  .reel img:first-child{animation:settle-in 1.65s var(--ease)}
- .launch-city,.welcome h1 span,.intro,.hero-actions,.scribble,.edges{animation:arrive-home .78s var(--ease) backwards}
+ .launch-city,.welcome h1 span,.intro,.hero-actions{animation:arrive-home .78s var(--ease) backwards}
  .welcome h1 span{animation-delay:.06s}
  .welcome h1 span:last-child{animation-delay:.14s}
  .intro{animation-delay:.21s}
  .hero-actions{animation-delay:.26s}
- .scribble,.edges{animation-delay:.4s}
  .welcome path[pathLength],.scribble path{stroke-dasharray:1;animation:ink .75s .46s var(--ease) backwards}
  .scribble path{animation-delay:.78s}
  .portal:is(:hover,:focus-visible) .reel img.current,.hangout:has(.enter:hover) .reel img.current{scale:1.04}
@@ -244,17 +231,5 @@ body:has(.invite-preview[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .prints img,.prints .open-plan,.scribble{transition:none}
 }
-@media(prefers-reduced-motion:no-preference){
- html.enter-kaza{view-transition-name:foyer}
- .enter-kaza .welcome{view-transition-name:invitation}
- .enter-kaza header{view-transition-name:masthead}
- .enter-kaza .edges{view-transition-name:edge}
- .enter-kaza .scribble{view-transition-name:note}
-}
-
 .hangout:has(.reel img.current:nth-child(2)){--sun:210 222 210}
 .hangout:has(.reel img.current:nth-child(3)){--sun:255 159 86}
-@media(prefers-reduced-motion:no-preference){
- .enter-kaza.fallback :is(.welcome,header,.edges,.scribble){opacity:0;transition:opacity .18s}
- .reel img{translate:var(--px,0) var(--py,0);transition:opacity .64s ease,scale .94s var(--ease),translate .78s var(--ease)}
-}
