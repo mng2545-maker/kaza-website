@@ -11,6 +11,38 @@ const clamp = t => Math.max(0,Math.min(1,t));
 const smooth = t => { t = clamp(t); return t*t*(3-2*t); };
 const frame = (transform, offset) => ({transform,offset});
 
+// The opening takes one screen. The Chicago demo starts only after that.
+const cover = document.querySelector('.entry');
+const panel = cover.querySelector('.entry-panel');
+const crest = cover.querySelector('.entry-crest');
+const mark = crest.querySelector('g');
+const apertureCover = crest.querySelector('.entry-window');
+const word = cover.querySelector('.entry-word');
+let start = 0, zoomEnd = 1, pivot = 390, previous = -1;
+function measureCover(active) {
+  cover.classList.toggle('pinned',active);
+  start = track.getBoundingClientRect().top + root.scrollTop;
+  previous = -1;
+  const screen = panel.getBoundingClientRect();
+  const icon = crest.getBoundingClientRect();
+  const unit = icon.width / 644;
+  // At the end the viewport fits inside the straight part of the doorway.
+  zoomEnd = Math.max(screen.width,screen.height) * 1.03 / (200 * unit);
+  pivot = (screen.height/2 - (icon.top - screen.top)) / unit;
+}
+function revealCover(y) {
+  const p = !distance ? 0 : y >= start-1 ? 1 : clamp(y/start);
+  if (p === previous) return;
+  previous = p;
+  cover.classList.toggle('through', p === 1);
+  const z = Math.pow(zoomEnd, p*(.65+.35*p));
+  const cy = 390 + (pivot-390)*smooth(p/.6);
+  mark.setAttribute('transform',`translate(322 ${cy}) scale(${z}) translate(-322 -390)`);
+  word.style.opacity = 1-smooth(p/.12);
+  apertureCover.style.opacity = 1-smooth((p-.21)/.32);
+  panel.style.opacity = 1-smooth((p-.77)/.23);
+}
+
 function animate(element, keys) {
   const effect = element.animate(keys, {duration:1000,fill:'both',easing:'linear'});
   effect.pause();
@@ -19,7 +51,9 @@ function animate(element, keys) {
 
 function update(){
   raf = 0;
-  const t = distance ? clamp(root.scrollTop / distance) : 0;
+  const y = root.scrollTop;
+  revealCover(y);
+  const t = distance ? clamp((y - start) / distance) : 0;
   if (t === progress) return;
   progress = t;
   if (!native) animations.forEach(a => { a.currentTime = t * 1000; });
@@ -38,6 +72,7 @@ function layout(){
   const active = !document.documentElement.classList.contains('expanded-text') && !reduced.matches && (innerHeight >= 520 || innerWidth >= 540)
     && CSS.supports('height','100svh') && typeof Element.prototype.animate === 'function';
   track.classList.toggle('travelling',active);
+  measureCover(active);
   if (!active) {
     distance = 0;
     update();
@@ -89,8 +124,8 @@ function layout(){
       for (const a of animations) {
         a.effect.updateTiming({duration:'auto'});
         a.timeline = timeline;
-        a.rangeStart = '0px';
-        a.rangeEnd = distance+'px';
+        a.rangeStart = start+'px';
+        a.rangeEnd = (start + distance)+'px';
         a.play();
       }
       native = true;
@@ -104,25 +139,41 @@ function layout(){
   }
   update();
 }
+// Keep keyboard focus clear of the cover, including Shift+Tab to the logo.
+lobby.querySelector('header').addEventListener('focusin',()=>{
+  if (root.scrollTop < start-1) {
+    window.scrollTo({top:Math.ceil(start),behavior:'instant'});
+    update();
+  }
+});
+cover.addEventListener('focus',()=>{
+  if (root.scrollTop > 0) {
+    window.scrollTo({top:0,behavior:'instant'});
+    update();
+  }
+});
 layout();
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('pageshow',onScroll);
 reduced.addEventListener('change',layout);
 // A changing browser toolbar should never restart the journey.
-let oldWidth = hero.clientWidth, oldHeight = hero.clientHeight;
-new ResizeObserver(() => {
-  if (hero.clientWidth === oldWidth && hero.clientHeight === oldHeight) return;
+let oldWidth = hero.clientWidth, oldHeight = hero.clientHeight, oldPanel = panel.clientHeight;
+const resize = new ResizeObserver(() => {
+  if (hero.clientWidth === oldWidth && hero.clientHeight === oldHeight && panel.clientHeight === oldPanel) return;
   oldWidth = hero.clientWidth;
   oldHeight = hero.clientHeight;
+  oldPanel = panel.clientHeight;
   layout();
-}).observe(hero);
+});
+resize.observe(hero);
+resize.observe(panel);
 
 // The two scenes alternate inertness. Cross that boundary in the same Tab step
 // so keyboard users don't bypass the demo or land on a fading control.
 const lastPhoto = hero.querySelector('.gallery-nav button:last-child');
 const firstMode = app.querySelector('.modes button');
 function crossDoor(enter) {
-  window.scrollTo({top:enter ? distance : 0,behavior:'instant'});
+  window.scrollTo({top:start + (enter ? distance : 0),behavior:'instant'});
   update();
   (enter ? firstMode : lastPhoto).focus({preventScroll:true});
 }

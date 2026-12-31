@@ -10,6 +10,14 @@ _Last updated: December 31, 2026_
 
 The live site runs on Sites at https://kazaconnect.com/ and https://www.kazaconnect.com/. Both domains share one private waitlist.
 
+**Dec 31 homepage release**
+
+[Standalone introduction](https://kaza-intro.dewy-iris-6584.chatgpt.site) sends signups to kazaconnect.com. To publish on both custom domains, deploy this branch through the existing Chicago Sites project, keeping its Worker and DB binding. The standalone link has no signup storage.
+
+The entry screen is the white Kaza shield and wordmark on solid navy. Scroll through it to see the Chicago homepage, or activate the logo to skip the animation. The existing second doorway still leads to the app demo. Reduced motion keeps both transitions in ordinary document flow.
+
+The new opening is in `index.html` and `assets/threshold.css`. Both scroll stages share `assets/threshold.js`. The site's Back to top behavior in `assets/site.js` focuses the opening when present. Updated asset references use `?v=39`. Test the entry, reverse scroll, keyboard focus, direct `#inside` link, mobile menu and photo controls. Waitlist storage, demo data and domain settings are unchanged.
+
 **Chicago 2027 website preview**
 
 [Public preview](https://kaza-stl-2027.codergautam.chatgpt.site/)
@@ -96,4 +104,4 @@ When you change a file in `assets`, raise the `?v=` number after its name in all
 
 Read the current status above first, then work on a branch and open a pull request so the other founder can look before it is merged.
 
-The site is hosted with GitHub Pages from the `main` branch, so anything merged there goes live.
+For kazaconnect.com, publish this Chicago branch through the existing Sites project with its DB binding. The separate GitHub Pages build from `main` does not update the Chicago deployment.
