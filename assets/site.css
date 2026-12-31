@@ -34,6 +34,43 @@ header nav a:hover,header nav a[aria-current]{background-size:100% 1px}
 .over{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;min-height:100svh;padding-block:140px clamp(44px,6vw,84px)}
 .over .lead{margin:26px 0 34px;color:#e3e8f0}
 
+/* Home entry. The initial HTML also works as a plain link without JavaScript. */
+.home-page{--entry-height:100vh}
+@supports(height:100dvh){.home-page{--entry-height:100dvh}}
+.entry{display:block;height:var(--entry-height);position:relative;z-index:30;color:white;background:var(--navy);text-decoration:none}
+.entry-panel{display:grid;place-items:center;height:100%;overflow:hidden}
+.entry-lockup{display:block;width:clamp(88px,min(15vw,19vh),184px);width:clamp(88px,min(15vw,19svh),184px)}
+.entry-crest{width:100%;height:auto;aspect-ratio:644/628;display:block;overflow:visible}
+.entry-field,.entry-window{fill:var(--navy)}
+.entry-word{position:relative;width:132%;max-width:none;height:auto;margin:18% 0 0 -16%}
+.entry:focus-visible{outline:none}
+.entry:focus-visible .entry-word{outline:2px solid white;outline-offset:8px}
+#home{left:0;right:0;top:var(--entry-height);outline:none}
+@media(max-width:900px){
+  .entry-lockup{width:clamp(76px,min(32vw,16vh),144px);width:clamp(76px,min(32vw,16svh),144px)}
+}
+/* Only pin the cover once the reveal script is ready. The page stays scrollable. */
+.home-page.revealing .entry{background:none;pointer-events:none}
+.revealing .entry-panel{position:fixed;top:0;left:0;right:0;bottom:0;height:var(--entry-height);pointer-events:auto}
+.revealing .entry.through,.revealing .entry.through .entry-panel{visibility:hidden;pointer-events:none}
+.revealing .walk{margin-top:calc(-1 * var(--entry-height));height:calc(var(--entry-height) + 220vh)}
+.revealing .open{height:var(--entry-height)}
+.revealing .open .over{height:100%}
+.revealing #home{opacity:var(--nav-opacity,0)}
+.home-page .open .enter{animation:none}
+@supports not (height:100svh){
+  .home-page .open,.home-page .open .over{height:100vh}
+  .home-page .door,.home-page .shade,.home-page .menu div{top:0;right:0;bottom:0;left:0}
+  .home-page .nyc{left:0;right:0;bottom:6vw}
+  .home-page .logo i{width:72px}
+}
+@supports not (padding-inline:1px){
+  .home-page .pad{padding-left:var(--pad);padding-right:var(--pad)}
+  #home{padding-top:18px;padding-bottom:18px}
+  #home .logo i{margin-left:11px}
+  #home nav a+a{margin-left:36px}
+}
+
 /* Home: the doorway opens onto the street as you scroll */
 .walk{height:220vh}
 .open{position:sticky;top:0;height:100svh;overflow:hidden}

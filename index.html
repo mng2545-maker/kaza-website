@@ -7,11 +7,28 @@
 <link rel="icon" href="assets/icon.svg?v=6" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="preload" href="assets/word.png?v=5" as="image">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
-</head><body>
+</head><body class="home-page">
 
-<header class="pad w">
+<!-- The shield's doorway becomes the opening into the site. -->
+<a class="entry" href="#home" aria-label="Enter Kaza">
+  <span class="entry-panel">
+    <span class="entry-lockup">
+      <svg class="entry-crest" width="644" height="628" viewBox="0 0 644 628" aria-hidden="true" focusable="false">
+        <g>
+          <path class="entry-field" fill-rule="evenodd" d="M-20000 -20000H20000V20000H-20000ZM312 177Q222 194 222 290V628H422V290Q422 194 332 177Z"/>
+          <path class="entry-window" d="M219 174H425V631H219Z"/>
+          <path fill="white" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/>
+        </g>
+      </svg>
+      <img src="assets/word.png?v=5" alt="" width="468" height="162" class="entry-word" fetchpriority="high">
+    </span>
+  </span>
+</a>
+
+<header class="pad" id="home" tabindex="-1">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
 <a href="app.html">The app</a>
@@ -89,5 +106,5 @@
 </nav>
 <small>Photos from Pexels</small>
 </footer>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=7"></script>
 </body></html>

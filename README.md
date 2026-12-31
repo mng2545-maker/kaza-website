@@ -6,7 +6,7 @@ The company website for Kaza, a social app for people moving to a new city.
 
 **Read this before every change and again before you finish, and update it each time.** Pull the latest version first, because someone else may be editing too.
 
-_Last updated: December 29, 2026_
+_Last updated: December 31, 2026_
 
 **Live site:** https://mng2545-maker.github.io/kaza-website/
 
@@ -24,6 +24,7 @@ _Last updated: December 29, 2026_
 
 **In progress**
 
+- [ ] Review the Dec 31 homepage intro on `design/navy-logo-reveal`. The opening shows only the white Kaza crest and name on navy. Scroll through the crest or select it to reach the existing home page. Move this entry to Done and live after the merge.
 - [ ] Internships page: built on the `internships` branch, not live. It needs an application form that saves what people send (`APPLY_FORM` in `assets/site.js` on that branch). It still uses the drawings.
 
 **Waiting on Michelle**
@@ -42,6 +43,13 @@ _Last updated: December 29, 2026_
 ## See it on your computer
 
 Download the repository and open `index.html` in a browser. There is nothing to install or build.
+
+## Homepage intro handoff
+
+- `index.html` uses the original shield and `assets/word.png` on `#121d2d`. Keep the opening free of headings, navigation, prompts and sound. The link is named “Enter Kaza” for screen readers.
+- `assets/site.css` sizes the opening. `assets/site.js` scales the shield around its doorway as the visitor scrolls. The existing street photo appears through it and settles into the original arch. Both assets now use `?v=7` on all six pages.
+- Test a narrow phone and a desktop. Scroll in both directions, select the logo, then check Tab and Enter. With reduced motion or JavaScript disabled, the cover scrolls away normally. Check the menu and waitlist link once the home page is visible.
+- The other pages, launch-city wording, form behavior and hosting settings are unchanged.
 
 ## What is where
 
