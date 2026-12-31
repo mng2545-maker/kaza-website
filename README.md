@@ -16,11 +16,11 @@ The live site runs on Sites at https://kazaconnect.com/ and https://www.kazaconn
 
 The preview still uses the existing URL and branch name `stl-2027-preview` to preserve shared links. Chicago is the first city. Anyone can join the waitlist. Keep changes to this website separate from the native app and GitHub Pages on `main`.
 
-Scroll through the Kaza doorway on the homepage or select Try the demo. The Mission page has sample introductions that link to the roommate and event demos. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
+Scroll through the Kaza doorway on the homepage or select Try the demo. The Mission page has sample introductions and replies that link to the roommate and event demos. The skyline switch on About also changes each neighborhood’s itinerary. Join previews a signed postcard and shows a photo only when the server confirms the signup. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
 
-- Try `app.html#roommates`. Compare schedules and rent, swipe or use Yes and Pass. Zoe is a mutual match with the default sample. Use `app.html#profile` to try different answers. The example ranks three profiles by agreements on household habits, rent range, move month and scenarios. It never uses names, schools or job titles.
+- Try `app.html#roommates`. Tap a photo to see more, compare routines, then swipe or use Yes and Pass. Zoe is a mutual match with the default sample. Choose replies, open the proposed plan and return to the same conversation from Chats. Expand demo keeps the same state and Escape closes it. Use `app.html#profile` to try different answers. The example ranks three profiles by agreements on household habits, rent range, move month and scenarios. It never uses names, schools or job titles.
 - Try `app.html#city`. Each pin opens a Kaza or partner plan. Tap a guest to see their sample introduction. RSVP and cancel within the demo. On the homepage the photo in the door, the event map, the invitations and the guest prints share the same Friday plan. Open an invite, choose Meet the group, then select a portrait and try Say hi. The guestbook has a short fictional exchange for each person. Switching events preserves the page’s sample RSVPs. No live locations or user event posting.
-- Partner proposals open `join.html#partner` and the three event examples use `#partner-1` through `#partner-3`. Proposals require manual review. Submitting does not publish events.
+- Partner proposals open `join.html#partner` and the three event examples use `#partner-1` through `#partner-3`. Changing a sample ticket’s group size pre-fills the proposal via the seats parameter. Proposals require manual review. Submitting does not publish events.
 
 **Waitlist and hosting**
 

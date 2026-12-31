@@ -1,3 +1,4 @@
+import {plans,selectPlan} from './plans.js?v=33';
 // Fictional, local-only profiles. No addresses, social accounts or messages leave the demo.
 const screen = document.querySelector('.phone .matching');
 const sample = {
@@ -9,7 +10,7 @@ const people = [
     name:'Zoe', age:23, move:'August 1', image:'p6', mutual:true,
     habits:['Hybrid', '1 am', 'Same night', 'Rarely', '$1,150'],
     photos:['arch-pilates', 'tennis'],
-    about:'I draw buildings for a living. On weekends I’m usually at Pilates or trying to get a tennis serve over the net.',
+    about:'I draw buildings for a living. On Saturdays I’m usually at Pilates or trying to get a tennis serve over the net.',
     home:'I love a dinner party. I just like a heads-up so I can make enough tiramisu.',
     scenarios:['Set a limit', 'Ask directly', 'Ask for quiet'],
     ask:'Last time you had friends over for dinner, who cleaned up?',
@@ -52,33 +53,86 @@ const undo = () => `<button type="button" class="rm-undo" data-do="undo" aria-la
 function reasons(p) {
   const matches = [];
   const cost = value => Number(value.replace(/[$,]/g,''));
-  if (you.move && p.move.startsWith(you.move)) matches.push('move month');
-  if (Math.abs(cost(p.habits[4])-cost(you.budget))<=100) matches.push('rent range');
+  if (you.move==='Flexible' || (you.move && p.move.startsWith(you.move))) matches.push('move month');
+  if (Math.abs(cost(p.habits[4])-cost(you.budget))<=100) matches.push('similar budgets');
   ['work routine','bedtime','kitchen habits','guests'].forEach((text,i)=>{
     if (p.habits[i]===you[habits[i][1]]) matches.push(text);
   });
   if (p.scenarios.filter((v,i)=>v===you.scenarios[i]).length>=2) matches.push('house rules');
   return matches;
 }
+// House details and replies belong to the fictional demo only.
+const details = {
+  Zoe:{
+    area:'Wicker Park',line:'I’ll make the tiramisu if you make the coffee.',
+    captions:['Zoe','Saturday mornings','Still working on my serve'],
+    after:['You and me both. I sleep better when the sink is empty.', 'That’s my rule too. Whoever cooks gets a pass.', 'Fair. I’d probably soak the pans before bed.'],
+    close:['I have a pasta roller! We should put it to use.', 'I know a great spot on Milwaukee Ave.'],
+    event:'dinner',invite:'A few of us are getting dinner Friday. Want to join us?'
+  },
+  Jordan:{
+    area:'Lakeview',line:'I’m up early for a run. There’s always coffee left for you.',
+    captions:['Jordan','Sunday long run','Pasta the night before']
+  },
+  Kai:{
+    area:'Lincoln Park',line:'I packed two crates of records and left my turntable in Ohio.',
+    captions:['Kai','The view from the roof','Out before work'],
+    after:['Makes sense. I’ll label my leftovers this time.', 'Deal. I go through a lot of olive oil.', 'Perfect. The market is a ten-minute walk.'],
+    close:['Excellent. I’ll ask my brother to send mine up.', 'Good call. I can bring a tape measure.'],
+    event:'tennis',invite:'I’m playing doubles in the park on Friday. Want to be my partner?'
+  }
+};
+const chats = new Map();
+let comparison = false, inbox = false, revisit = -1, slide = 0;
+const inboxLink = () => chats.size ? button('inbox','Chats ('+chats.size+')','rm-inbox') : '';
 function profile(p) {
-  const overlap = reasons(p).slice(0,3);
-  return `
-    <div class="rm-portrait">${photo(p.image)}
-      <div><h3>${p.name}, ${p.age}</h3>Looking from ${p.move}</div>
+  const info=details[p.name];
+  const overlap=reasons(p).slice(0,3);
+  const matchLine = overlap.length ? overlap.join(' · ') : 'Discuss rent and routines';
+  if (comparison) return `
+    <div class="rm-compare">
+      <div class="rm-person">${photo(p.image)}<h3>You &amp; ${p.name}</h3></div>
+      <p class="rm-fit"><b>What lines up</b> ${matchLine}</p>
+      <table aria-label="Living habits"><thead><tr><th scope="col">Topic</th><th scope="col">You</th><th scope="col">${p.name}</th></tr></thead>
+      <tbody>${habits.map(([label,key], i) => `<tr><th scope="row">${label}</th><td data-self="${key}"></td><td>${p.habits[i]}</td></tr>`).join('')}</tbody></table>
+      <div class="rm-bio">
+        <h4>Worth asking</h4><p>${you.guests!==p.habits[3]?'How much notice do you like before friends come over?':you.bedtime!==p.habits[1]?'What time should we keep the apartment quiet?':'How would we split the cost of groceries?'}</p>
+        <h4>What would you do?</h4>
+        ${situations.map((s,i) => `<div class="rm-case"><b>${s}</b><div><span>You<br><strong data-scenario="${i}"></strong></span><span>${p.name}<br><strong>${p.scenarios[i]}</strong></span></div></div>`).join('')}
+      </div>
+    </div>`;
+  return `<div class="rm-portrait">
+      ${[p.image,...p.photos].map((file,i)=>`<img src="assets/${file}.webp" alt="" draggable="false" class="${i===slide?'shown':''}">`).join('')}
+      <div><h3>${p.name}, ${p.age}</h3><span>${info.area} · ${p.move}</span></div>
+      <button type="button" class="rm-gallery" data-do="photo" aria-label="Next photo of ${p.name}">
+        <span class="rm-progress" aria-hidden="true">${info.captions.map((_,i)=>`<i class="${i===slide?'lit':''}"></i>`).join('')}</span>
+      </button>
+      <span class="rm-caption" aria-live="polite">${slide?info.captions[slide]:''}</span>
     </div>
-    <p class="rm-fit">${overlap.length ? '<b>What lines up</b> '+overlap.join(' · ') : 'Talk through rent and routines first.'}</p>
-    <table aria-label="Living habits"><thead><tr><th scope="col">Topic</th><th scope="col">You</th><th scope="col">${p.name}</th></tr></thead>
-    <tbody>${habits.map(([label,key], i) => `<tr><th scope="row">${label}</th><td data-self="${key}"></td><td>${p.habits[i]}</td></tr>`).join('')}</tbody></table>
-    ${button('more', 'More about '+p.name+' ↓', 'rm-more')}
-    <div class="rm-bio" tabindex="-1" role="group" aria-label="More about ${p.name}">
-      <h4>About me</h4><p>${p.about}</p>
+    <div class="rm-opening">
+      <div class="rm-facts"><strong>${p.habits[4]} <span>/ month</span></strong>${inboxLink()}</div>
+      <p>${info.line}</p>
+      <button class="rm-fit" data-do="compare"><b>Compare routines</b><span>${matchLine}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <div class="rm-bio">
+      <h4>My weekends</h4><p>${p.about}</p>
       <div class="rm-pair">${p.photos.map(photo).join('')}</div>
-      <h4>What to know about me</h4><p>${p.home}</p>
-      <h4>What would you do?</h4>
-      ${situations.map((s,i) => `<div class="rm-case"><b>${s}</b><div><span>You<br><strong data-scenario="${i}"></strong></span><span>${p.name}<br><strong>${p.scenarios[i]}</strong></span></div></div>`).join('')}
-      <small>Social profiles stay private until you both accept. Passing is always private.</small>
+      <h4>At home</h4><p>${p.home}</p>
+      ${button('compare','Compare house rules','rm-more')}
     </div>`;
 }
+function turnPhoto(p){
+  const info=details[p.name];
+  slide=(slide+1)%info.captions.length;
+  const portrait=screen.querySelector('.rm-portrait');
+  for(const selector of ['img','.rm-progress i']){
+    portrait.querySelectorAll(selector).forEach((el,i)=>el.classList.toggle(selector==='img'?'shown':'lit',i===slide));
+  }
+  portrait.querySelector('.rm-caption').textContent=slide?info.captions[slide]:'';
+}
+
 
 // In this local role-play the visitor can try both sides of one custom question.
 let exchange;
@@ -120,61 +174,100 @@ screen.addEventListener('input', event => {
   if (event.target.matches('.rm-extra textarea')) event.target.setCustomValidity('');
 });
 
-function connection(p) {
-  const personal = Object.hasOwn(questions, you.question) ? `<p><b>You asked</b><br>${questions[you.question]}</p><p class="rm-bubble">${p[you.question]}</p>` : '';
-  return `<div class="rm-note">
-    <div class="rm-avatar">${photo(p.image)}</div>
-    <h3>${answer ? 'Chat with '+p.name : 'Both said yes!'}</h3>
-    <small>${answer ? 'Sample chat · Nothing is sent.' : 'You and '+p.name+' both want to talk about living together.'}</small>
-    ${answer ? `
-      <div class="rm-message"><p>${p.ask}</p><p class="rm-mine">${answer}</p><p>${p.chat}</p>
-      ${message ? `<p class="rm-mine">${message}</p><small>End of sample chat</small>` : p.replies.map((text,i) => button('reply'+i,text)).join('')}</div>
-    ` : `<div class="rm-message">${personal}${extraQuestion(p)}
-      ${exchange && !exchange.reply ? '' : `<b>Answer to open chat</b><p>${p.ask}</p>
-      ${p.answers.map((text,i) => button('answer'+i,text)).join('')}`}</div>`}
-    <details><summary>Shared social profiles</summary>
-      <p>LinkedIn · ${p.name} (sample)<br>Instagram · ${p.name} (sample)</p>
-      <small>Fictional profiles have no external links.</small>
-    </details>
-  </div>`;
+function invitation(id){
+  const plan=plans.find(item=>item.id===id);
+  return button('meet',photo(id)+`<span><b>${plan.title}</b>Friday · ${plan.time}<br>${plan.place}</span>
+    <span class="sr-only">Open on the map</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>`,'rm-invitation');
 }
-
+function connection(p) {
+  const info=details[p.name];
+  const personal = Object.hasOwn(questions, you.question) ? `<p><b>You asked</b><br>${questions[you.question]}</p><p class="rm-bubble">${p[you.question]}</p>` : '';
+  const shared=`<details><summary>Shared social profiles</summary>
+      <p>LinkedIn · ${p.name} (sample)<br>Instagram · ${p.name} (sample)</p>
+      <small>Fictional profiles have no external links.</small></details>`;
+  if(answer) return `<div class="rm-thread">
+    <div class="rm-person">${photo(p.image)}<div><h3>${p.name}</h3><small>Sample chat · Nothing is sent</small></div></div>
+    <div class="rm-bubbles">
+      ${exchange?.reply ? '<p class="rm-mine rm-question"></p><p class="rm-response"></p>' : ''}
+      <p>${p.ask}</p><p class="rm-mine">${answer}</p>
+      <p>${info.after[p.answers.indexOf(answer)]}</p><p>${p.chat}</p>
+      ${message ? `<p class="rm-mine">${message}</p><p>${info.close[p.replies.indexOf(message)]}</p>
+        <p>${info.invite}</p>${invitation(info.event)}` :
+        p.replies.map((text,i)=>button('reply'+i,text)).join('')}
+    </div>${shared}</div>`;
+  return `<div class="rm-note rm-intro">
+    <div class="rm-avatar">${photo(p.image)}<svg viewBox="0 0 48 44" aria-hidden="true"><path pathLength="1" d="M5 25Q10 12 9 4M14 30Q24 16 34 12M21 39Q32 34 43 36"/></svg></div>
+    <h3>You both said yes!</h3>
+    <small>${p.name} has a question for you.</small>
+    <div class="rm-message">${personal}
+      <p class="rm-ask">${p.ask}</p>
+      ${exchange && !exchange.reply ? '' : p.answers.map((text,i) => button('answer'+i,text)).join('')}
+      ${extraQuestion(p)}
+    </div>${shared}</div>`;
+}
+function listChats(){
+  return `<div class="rm-list"><h3>Your chats</h3><p>Sample conversations clear on reload.</p>
+    ${[...chats].map(([id,chat])=>{
+      const person=people[id];
+      return button('open'+id,photo(person.image)+`<span><b>${person.name}</b>${chat.message ? details[person.name].invite : chat.answer ? person.chat : person.ask}</span>`,'rm-chat-row');
+    }).join('')}</div>`;
+}
+function remember(){
+  if(matched) chats.set(revisit>=0?revisit:index,{answer,message,exchange});
+}
+function leaveChat(){
+  answer=message='';
+  exchange=null;
+  matched=false;
+  revisit=-1;
+}
 function draw(focus = true) {
   drag = null;
-  const p = people[index];
-  const browsing = you && p && !matched;
+  const p = people[revisit>=0?revisit:index];
+  const browsing = you && p && !matched && !inbox && !comparison;
   let body, actions;
   if (!you) {
     body = '<div class="rm-note"><h3>Roommates is off</h3><p>Living habits are hidden. Try this with a fictional profile instead.</p></div>';
     actions = button('sample','Try sample profile','rm-primary');
+  } else if (inbox) {
+    body = listChats();
+    actions = button('resume','Back to profiles','rm-primary');
   } else if (!p) {
-    body = '<div class="rm-note"><h3>That’s the last profile.</h3><p>These were fictional introductions. Nobody was contacted.</p></div>';
+    body = '<div class="rm-note"><h3>That’s the last profile.</h3><p>These were fictional introductions. Nobody was contacted.</p>'+inboxLink()+'</div>';
     actions = undo()+button('reset','Start again','rm-primary');
   } else if (matched) {
+    remember();
     body = connection(p);
-    actions = undo()+button('next','Keep browsing','rm-primary');
+    actions = revisit>=0 ? button('go-inbox','Your chats')+button('resume','Profiles','rm-primary') : undo()+button('next','Keep browsing','rm-primary');
   } else {
     body = profile(p);
-    actions = button('pass','Pass')+undo()+button('accept','Yes','rm-primary');
+    actions = comparison?button('back','Back to '+p.name,'rm-primary'):button('pass','Pass')+undo()+button('accept','Yes','rm-primary');
   }
   screen.classList.toggle('rm-browsing',Boolean(browsing));
-  screen.innerHTML = `<div class="rm-scroll" tabindex="0" role="region" aria-label="${browsing ? p.name+'’s roommate profile' : 'Roommate demo'}">${body}</div>
+  screen.innerHTML = `<div class="rm-scroll" tabindex="0" role="region" aria-label="${inbox?'Sample chats':matched?'Conversation with '+p.name:comparison?'Compare routines':browsing?p.name+'’s roommate profile':'Roommate demo'}">${body}</div>
     <div class="rm-actions">${actions}</div>
     <div class="rm-notice" role="status"></div>`;
-  // The onboarding preview may include free text. Insert it as plain text only.
   screen.querySelectorAll('[data-self]').forEach(cell => { cell.textContent = you[cell.dataset.self]; });
   screen.querySelectorAll('[data-scenario]').forEach(cell => { cell.textContent = you.scenarios[cell.dataset.scenario]; });
-  if (exchange && !answer) {
+  if (exchange && matched) {
     screen.querySelector('.rm-question').textContent = exchange.question;
     if (exchange.reply) screen.querySelector('.rm-response').textContent = exchange.reply;
   }
-  if (focus) screen.firstElementChild.focus({preventScroll:true});
+  const view=screen.firstElementChild;
+  if (focus) view.focus({preventScroll:true});
+  if(answer && matched){
+    const end=view.querySelector('[data-do=meet],[data-do=reply1]');
+    view.scrollTop=Math.max(0,end.getBoundingClientRect().bottom-view.getBoundingClientRect().bottom+20);
+  }
 }
+
 
 function decide(accept) {
   const p = people[index];
   const outgoing = screen.firstElementChild;
   const offset = outgoing.scrollTop;
+  slide=0;
   past.push(index);
   matched = accept && p.mutual;
   if (!matched) index++;
@@ -202,6 +295,10 @@ function decide(accept) {
 function reset() {
   if(you) people.sort((a,b)=>reasons(b).length-reasons(a).length || a.name.localeCompare(b.name));
   index = 0;
+  chats.clear();
+  slide=0;
+  comparison=inbox=false;
+  revisit=-1;
   past.length = 0;
   exchange = null;
   answer = message = '';
@@ -211,25 +308,42 @@ function reset() {
 screen.addEventListener('click', event => {
   const action = event.target.closest('[data-do]')?.dataset.do;
   if (!action) return;
-  if (action === 'more') {
-    const area = screen.firstElementChild;
-    screen.querySelector('.rm-bio').focus({preventScroll:true});
-    area.scrollTo({top:screen.querySelector('.rm-bio').offsetTop-38,behavior:reduced.matches?'instant':'smooth'});
+  const person=people[revisit>=0?revisit:index];
+  if(action==='photo') return turnPhoto(person);
+  if(action==='meet'){
+    selectPlan(details[person.name].event);
+    document.getElementById('city').click();
+    const target=document.querySelector('.plan-pin[aria-pressed=true]');
+    target?.focus({preventScroll:true});
     return;
   }
-  if (action === 'sample') you = sample;
-  if (action === 'reset' || action === 'sample') { reset(); screen.firstElementChild.focus(); return; }
-  if (action === 'accept' || action === 'pass') return decide(action === 'accept');
-  if (action === 'cancel') exchange = null;
-  if (action === 'next' || action === 'undo') {
-    exchange = null;
-    index = action === 'undo' ? past.pop() : index + 1;
-    matched = false;
-    answer = message = '';
-  } else if (action.startsWith('answer')) answer = people[index].answers[Number(action.at(-1))];
-  else if (action.startsWith('reply')) message = people[index].replies[Number(action.at(-1))];
+  if(action==='sample') you=sample;
+  if(action==='reset'||action==='sample'){reset();screen.firstElementChild.focus();return;}
+  if(action==='accept'||action==='pass')return decide(action==='accept');
+  if(action==='compare'||action==='back') comparison=action==='compare';
+  if(action==='inbox'||action==='go-inbox'||action==='resume'){
+    leaveChat();
+    inbox=action!=='resume';
+  }
+  if(action.startsWith('open')){
+    revisit=Number(action.slice(4));
+    ({answer,message,exchange}=chats.get(revisit));
+    inbox=false;
+    matched=true;
+  }
+  if(action==='cancel')exchange=null;
+  if(action==='next'||action==='undo'){
+    if(action==='undo'){
+      index=past.pop();
+      chats.delete(index);
+    }else index++;
+    leaveChat();
+    slide=0;
+  }else if(action.startsWith('answer')) answer=person.answers[Number(action.at(-1))];
+  else if(action.startsWith('reply')) message=person.replies[Number(action.at(-1))];
   draw();
 });
+
 document.addEventListener('kaza:profile', event => {
   you = event.detail;
   reset();
@@ -239,28 +353,34 @@ document.addEventListener('kaza:profile', event => {
 screen.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.button !== 0 || !screen.classList.contains('rm-browsing')) return;
   const card = event.target.closest('.rm-scroll');
-  if (!card) return;
+  if (!card || event.target.closest('button:not(.rm-gallery)')) return;
+  card.style.removeProperty('transition');
   drag = {card, id:event.pointerId, x:event.clientX, y:event.clientY, distance:0};
   (event.target.closest('button') || card).setPointerCapture(event.pointerId);
 });
 screen.addEventListener('pointermove', event => {
   if (drag?.id !== event.pointerId) return;
   const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-  if (!drag.distance && Math.abs(dx) < 7) return;
+  if (!drag.distance && Math.abs(dx) < 7 && Math.abs(dy)<7) return;
   if (!drag.distance && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
   drag.distance = dx;
-  if (!reduced.matches) drag.card.style.transform = `translateX(${dx*.65}px) rotate(${dx*.035}deg)`;
+  if (!reduced.matches) drag.card.style.transform = `translate3d(${dx*.7}px,0,0) rotate(${dx*.035}deg)`;
   drag.card.dataset.intent = Math.abs(dx) > 60 ? (dx > 0 ? 'Accept' : 'Reject') : '';
 });
 function release(event) {
   if (drag?.id !== event.pointerId) return;
   const {distance, card} = drag;
   drag = null;
+  if (event.type === 'pointerup' && Math.abs(distance)>9) {
+    const suppressTap=e=>{if(e.detail){e.preventDefault();e.stopImmediatePropagation();}};
+    screen.addEventListener('click',suppressTap,true);
+    setTimeout(()=>screen.removeEventListener('click',suppressTap,true),0);
+  }
   if (event.type === 'pointerup' && Math.abs(distance)>60) {
     decide(distance>0);
   } else {
     delete card.dataset.intent;
-    card.style.transition = 'transform .25s var(--ease)';
+    if(!reduced.matches) card.style.transition = 'transform .22s var(--ease)';
     card.style.transform = '';
     setTimeout(() => card.style.removeProperty('transition'),260);
   }

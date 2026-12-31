@@ -70,3 +70,6 @@ copy.addEventListener('click', async () => {
     message.textContent = 'Select Copy to finish';
   }
 });
+
+const linkedStop=new URLSearchParams(location.search).get('stop');
+if(linkedStop)select(stops.findIndex(el=>el.getAttribute('aria-controls')===linkedStop));

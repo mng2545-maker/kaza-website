@@ -1,0 +1,81 @@
+/* Turn a first message over to hear the other side of the conversation. */
+.first-answer{max-width:25em}
+.first-answer button,.local-tour button{
+  font:600 clamp(16px,1.24vw,23px)/1.35 var(--font);color:inherit;cursor:pointer;
+  border:none;background:transparent;min-height:44px;padding:8px 0
+}
+.first-answer button{margin-top:12px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.first-answer #reply:not([hidden]){display:flex;align-items:flex-end;gap:12px;text-align:left;margin-top:12px}
+.first-answer img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.first-answer p{background:white;padding:15px 20px;border-radius:23px 23px 23px 4px;font-size:clamp(16px,1.25vw,22px);line-height:1.4}
+.first-five .go{margin-top:1em}
+.first-photos{touch-action:pan-y pinch-zoom}
+@media(max-width:800px){
+ .first-five .first-choices{margin-block:10px 34px}
+ .first-lines p{margin-inline:auto}
+}
+/* A Friday night and Saturday morning for each neighborhood. */
+.js .sky-tools .lights{display:flex;align-items:center;gap:9px;min-height:44px;font:600 16px var(--font);letter-spacing:-.02em}
+.sky-tools{flex-wrap:wrap}
+.local-stops{
+  display:grid;grid-template-columns:36% 56%;gap:8%;align-items:center;padding:clamp(58px,6vw,112px) var(--gutter);
+  background:var(--navy);color:white;border-bottom:1px solid #ffffff45
+}
+.local-title span{display:block;font:600 clamp(26px,2.8vw,52px)/1.05 Caveat,cursive;color:var(--ice);margin-bottom:.55em;rotate:-3deg;transform-origin:left}
+.about-page .local-title h2{font-size:clamp(42px,4.9vw,98px);max-width:8em;text-wrap:initial}
+.local-tour [role=group]{display:flex;gap:clamp(22px,3vw,60px);border-bottom:1px solid #ffffff55;flex-wrap:wrap}
+.local-tour button{color:var(--ice);border-bottom:2px solid transparent;padding:12px 0}
+.local-tour button:is(:hover,[aria-pressed=true]){border-color:currentColor;color:white}
+.local-stop{display:grid;grid-template-columns:31% 1fr;gap:7%;align-items:center;margin-top:clamp(32px,3vw,64px);min-height:16vw}
+.local-stop figure{padding:6% 6% 1%;background:white;margin:0;rotate:-5deg;box-shadow:0 12px 22px #020c1d60}
+.local-stop img{width:100%;aspect-ratio:1;object-fit:cover}
+.local-stop figcaption{font:600 clamp(20px,2.1vw,41px)/1.4 Caveat,cursive;text-align:center;color:var(--navy)}
+.local-stop h3{font:700 clamp(26px,2.65vw,48px)/1.15 var(--font);letter-spacing:-.045em}
+.local-stop p{margin:10px 0;line-height:1.43;text-wrap:pretty}
+.local-stop a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px;font-weight:550;color:var(--ice)}
+.after-hours .local-stop figure{rotate:4deg}
+.after-hours .local-title span{color:white}
+@media(max-width:1050px){
+ .local-stops{grid-template-columns:minmax(0,1fr);gap:25px}
+ .about-page .local-title h2{max-width:none;font-size:min(9.4vw,68px)}
+ .local-title,.local-stop{text-align:center}
+ .local-title span{transform-origin:center}
+ .local-tour [role=group]{justify-content:center;gap:5vw}
+ .local-stop{grid-template-columns:32% 1fr;gap:6%;max-width:680px;margin:auto;padding-top:36px;text-align:left}
+}
+@media(max-width:540px){
+ .sky-tools{gap:4px 16px}
+ .sky-tools .read-on,.js .sky-tools .lights{font-size:15px}
+ .js .sky-tools .lights svg{width:40px}
+ .local-tour [role=group]{gap:4vw}
+ .local-tour button{font-size:15px}
+ .local-stop{grid-template-columns:1fr;gap:26px;text-align:center}
+ .local-stop figure{width:51%;margin:auto;padding:8px 8px 2px}
+ .local-stop figcaption{font-size:24px}
+}
+/* Let the host size the table on the sample ticket. */
+.group-size{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:fit-content;margin:0 0 26px}
+.group-size span{font-weight:600;margin-right:8px}
+.group-size button{width:44px;height:44px;background:none;border:1px solid var(--steel);border-radius:50%;color:var(--navy);font:500 23px/1 var(--font)}
+.group-size button:enabled:hover{color:white;background:var(--navy)}
+.group-size button:disabled{opacity:.48;cursor:default}
+.group-size output{min-width:5.2em;text-align:center;font:600 clamp(16px,1.2vw,22px) var(--font);font-variant-numeric:tabular-nums}
+@media(max-width:409px){.group-size span{width:100%}}
+/* Signed postcard and a keepsake once storage is confirmed. */
+.signoff{color:var(--soft);font-size:15px;line-height:1.3;text-align:right;overflow-wrap:anywhere}
+.signoff b{font:600 clamp(28px,3vw,48px)/1.25 Caveat,cursive;color:var(--navy);margin-left:6px}
+.mail-print{width:min(205px,72%);margin:12px auto 32px;padding:8px 8px 2px;box-shadow:0 2px 6px #141f311a,0 9px 22px #141f3126;background:white;rotate:-5deg;text-align:center}
+.mail-print img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover}
+.mail-print span{display:block;font:600 21px/1.4 Caveat,cursive}
+.envelope #proof p{font-size:16px}
+.envelope #proof h2{width:auto;overflow-wrap:anywhere}
+.envelope #proof a{white-space:normal;line-height:1.3;padding-block:10px;text-align:center}
+.expanded-text .local-title h2{overflow-wrap:anywhere}
+.expanded-text .local-tour [role=group]{gap:5px 18px}
+@media(prefers-reduced-motion:no-preference){
+ #reply:not([hidden]){animation:reply-in .34s var(--ease)}
+ @keyframes reply-in{from{opacity:.4;transform:translateY(10px)}}
+ .mail-print{animation:place-mail .5s var(--ease)}
+ @keyframes place-mail{from{transform:translateY(15px) rotate(6deg)}}
+ .local-stop figure{transition:rotate .5s var(--ease)}
+}

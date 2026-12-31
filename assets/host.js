@@ -35,3 +35,30 @@ function openQuestion() {
 }
 openQuestion();
 addEventListener('hashchange',openQuestion);
+
+// Adjust a sample ticket before bringing the draft to the proposal form.
+plans.forEach(article=>{
+  const stub=article.querySelector('.stub span');
+  const link=article.querySelector('.host-detail a');
+  const [count,unit]=stub.textContent.split(' ');
+  let size=Number(count);
+  const field=document.createElement('div');
+  field.className='group-size';
+  field.innerHTML='<span>Group size</span><button type="button" aria-label="One fewer person">−</button><output aria-live="polite"></output><button type="button" aria-label="One more person">+</button>';
+  const [less,more]=field.querySelectorAll('button');
+  function change(step){
+    size=Math.max(2,Math.min(12,size+step));
+    less.disabled=size===2;
+    more.disabled=size===12;
+    field.querySelector('output').textContent=size+' people';
+    stub.textContent=size+' '+unit;
+    link.href='join.html?seats='+size+link.hash;
+    if(step && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      stub.animate([{transform:'translateY(4px)',opacity:.4},{transform:'none',opacity:1}],{duration:220});
+    }
+  }
+  less.onclick=()=>change(-1);
+  more.onclick=()=>change(1);
+  link.before(field);
+  change(0);
+});

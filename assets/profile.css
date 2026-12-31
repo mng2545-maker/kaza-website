@@ -90,7 +90,7 @@
   .pw-toggle input::after,.pw-route::after,.pw-options span,.pw-main { transition:transform .36s var(--ease),background .24s,color .24s }
   .pw-route:hover::after { transform:translateX(4px) }
   .pw-sheet form > :is(h3,.pw-prompt,.pw-person,fieldset,.pw-input,dl) { animation:pw-note .38s var(--ease) both }
-  @keyframes pw-note { from { opacity:0; transform:translateY(8px) } }
+  @keyframes pw-note { from { transform:translateY(8px) } }
 }
 
 .app-page .profile-workshop h2,.pw-sheet h3{font-weight:700;letter-spacing:-.065em}
@@ -110,3 +110,6 @@
  .pw-sheet{border-radius:20px}
  .pw-sheet h3{font-size:clamp(29px,8vw,40px)}
 }
+.pw-track{height:3px;border-radius:6px;background:var(--mist);margin:10px 0 22px;overflow:hidden}
+.pw-track i{display:block;width:100%;height:100%;background:var(--steel);transform-origin:left}
+@media(prefers-reduced-motion:no-preference){.pw-track i{transition:transform .32s var(--ease)}}

@@ -13,3 +13,54 @@ document.querySelector('.studio').innerHTML = `
 </div>
 <small>Demo only · Fictional profiles and events</small>
 `;
+
+// Expand the same interactive screen. Keep the current chat, scroll and map.
+(() => {
+  const studio=document.querySelector('.studio');
+  const phone=studio.querySelector('.phone');
+  const modes=[...document.querySelectorAll('.modes button')];
+  const launch=document.createElement('button');
+  launch.type='button';
+  launch.className='open-demo';
+  launch.setAttribute('aria-haspopup','dialog');
+  launch.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>Expand demo';
+  studio.insertBefore(launch,studio.querySelector('small'));
+  const viewer=document.createElement('dialog');
+  viewer.className='demo-view';
+  viewer.setAttribute('aria-label','Kaza demo with fictional profiles and plans');
+  viewer.innerHTML='<div class="demo-bar"><button type="button">Roommates</button><button type="button">Events</button><button autofocus type="button" aria-label="Close demo">×</button></div><small>Demo only · Nothing gets sent</small>';
+  studio.append(viewer);
+  const controls=[...viewer.querySelectorAll('.demo-bar button')];
+  const sync=()=>modes.forEach((mode,i)=>controls[i].setAttribute('aria-pressed',mode.getAttribute('aria-pressed')));
+  modes.forEach((mode,i)=>{
+    controls[i].onclick=()=>mode.click();
+    mode.addEventListener('click',()=>queueMicrotask(sync));
+  });
+  controls[2].onclick=()=>viewer.close();
+  const spacer=document.createElement('div');
+  spacer.className='demo-space';
+  function move(parent,before){
+    const scrollers=[...phone.querySelectorAll('.rm-scroll,.guest-sheet')];
+    const tops=scrollers.map(el=>el.scrollTop);
+    parent.insertBefore(phone,before);
+    scrollers.forEach((el,i)=>el.scrollTop=tops[i]);
+  }
+  launch.onclick=()=>{
+    spacer.style.height=phone.offsetHeight+'px';
+    studio.insertBefore(spacer,phone);
+    sync();
+    viewer.showModal();
+    move(viewer,viewer.querySelector('small'));
+  };
+  viewer.addEventListener('close',()=>{
+    phone.classList.add('demo-returned');
+    move(studio,spacer);
+    spacer.remove();
+    launch.focus({preventScroll:true});
+  });
+  viewer.addEventListener('click',event=>{
+    if(event.target!==viewer)return;
+    const b=viewer.getBoundingClientRect();
+    if(event.clientX<b.left||event.clientY<b.top||event.clientX>b.right||event.clientY>b.bottom)viewer.close();
+  });
+})();

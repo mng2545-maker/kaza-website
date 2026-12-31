@@ -77,10 +77,12 @@
   if(form) {
     const host = one('#who-partner');
     const note = one('#note');
+    const size=Number(new URLSearchParams(location.search).get('seats'));
+    const group=defaultSize=>Number.isInteger(size) && size>=2 && size<=12 ? size : defaultSize;
     const prompts = [
-      'I’d like to host a beginner Pilates class for eight and serve tea after.',
-      'I’d like to lead an easy mile in Lincoln Park followed by coffee.',
-      'I’d like to host a rooftop pizza dinner for six at sunset.'
+      'I’d like to host a beginner Pilates class for '+group(8)+' people and serve tea after.',
+      'I’d like to lead an easy mile in Lincoln Park for '+group(8)+' people, then stop for coffee.',
+      'I’d like to host a rooftop pizza dinner for '+group(6)+' people at sunset.'
     ];
     function routeForm(){
       const match = location.hash.match(/^#partner(?:-([123]))?$/);

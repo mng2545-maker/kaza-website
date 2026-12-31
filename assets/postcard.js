@@ -89,6 +89,11 @@ form.addEventListener('submit',async event=>{
     if(!response.ok || (await response.json()).saved!==true) throw Error();
     proof.querySelector('h2').textContent=partner?'Idea received!':'You’re on the list.';
     proof.querySelector('p').textContent=partner?'We’ll review your event idea and follow up by email.':'We’ll email you when the app launches. Until then, you can try the demo.';
+    proof.querySelector(".mail-print img").src=photo.src;
+    proof.querySelector(".mail-print span").textContent=partner?"Thanks for the idea!":"See you in Chicago";
+    const next=proof.querySelector("a");
+    next.href=partner?"partners.html#idea":plan.value==="plans"?"app.html#city":"app.html#roommates";
+    next.textContent=partner?"More hosting ideas":plan.value==="plans"?"Explore sample events":"Try roommate matching";
     form.hidden=true;
     proof.hidden=false;
     proof.focus();
@@ -138,3 +143,17 @@ help.addEventListener('submit', async event=>{
     status.focus();
   }
 });
+
+// The handwritten preview is local. Only the existing submit handler saves anything.
+const signature=form.querySelector('.signoff');
+const firstName=form.querySelector('#name');
+function sign(){
+  const name=firstName.value.trim();
+  signature.hidden=!name;
+  signature.querySelector('b').textContent=name;
+  signature.querySelector('span').textContent=form.elements.who.value==='partner'?'Thanks,':'See you there,';
+}
+firstName.addEventListener('input',sign);
+form.addEventListener('change',sign);
+window.addEventListener('hashchange',sign);
+sign();

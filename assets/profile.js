@@ -3,14 +3,14 @@ const section = document.querySelector('#profile');
 section.innerHTML = `
   <div class="pw-intro">
     <h2>What’s your <br>routine?</h2>
-    <p>Try changing your rent budget or bedtime. See how that changes the order of your roommate suggestions.</p>
+    <p>Would you share a kitchen with someone who leaves dishes until morning? Try a few answers and see who comes up first.</p>
     <div class="pw-postscript" aria-hidden="true">
       <img src="assets/arch-friends.webp" alt=""><span>See you Sunday!</span>
     </div>
   </div>
   <div class="pw-sheet">
     <div class="pw-index"><span>Profile demo</span><span id="pw-page"></span></div>
-    <form autocomplete="off"></form>
+    <div class="pw-track" aria-hidden="true"><i></i></div><form autocomplete="off"></form>
   </div>`;
 const form = section.querySelector('form');
 const topics = [
@@ -21,7 +21,7 @@ const topics = [
   ['dishes','When do you do the dishes?', ['Right away','Same night','Next day']],
   ['guests','How often do you have people over?', ['Rarely','Weekends','Most days']],
   ['budget','What’s your monthly rent limit?', ['$900','$1,100','$1,300']],
-  ['move','When would you move in?', ['June','August','Flexible']]
+  ['move','When would you move in?', ['June','July','August','Flexible']]
 ];
 const scenarios = [
   ['visitor','Your roommate’s guest has stayed five nights in a row. What do you do?', ['Talk privately','Set a limit','Fine with me']],
@@ -54,7 +54,7 @@ function choose([key, prompt, options]) {
     <span>${escape(option)}</span></label>`).join('')}</div></fieldset>`;
 }
 function start() {
-  return `<p>Use a made-up name and answers. This preview clears when you refresh.</p>
+  return `<p>Use a made-up name. A new profile resets the demo and its sample chats.</p>
     <label class="pw-toggle">I’m looking for a roommate<input type="checkbox" role="switch" name="roommates" ${answers.roommates ? 'checked' : ''}></label>
     <p class="pw-mode">${modeNote()}</p>
     ${action('chat','<span>Talk it through<small>Write a reply or try a sample answer.</small></span>', 'pw-route')}
@@ -132,6 +132,7 @@ function render(first = false) {
   const review = step === pages.length - 1;
   const [title, contents] = pages[step];
   section.querySelector('#pw-page').textContent = approved ? 'Preview ready' : step ? `${step} / ${pages.length - 1}` : 'Chicago';
+  section.querySelector('.pw-track i').style.transform='scaleX('+((step+1)/pages.length)+')';
   const submit = review ? 'See my preview' : step === pages.length - 2 ? 'Review profile' : 'Continue';
   const controls = approved ? action('edit','Edit profile','pw-main') + action('reset','Start over','pw-text') :
     `<button class="pw-main">${submit}</button>${action('back','Back','pw-text')}${review ? action('edit','Edit details','pw-text') : ''}`;

@@ -65,3 +65,7 @@ document.addEventListener('kaza:plan',e=>{
 });
 document.addEventListener('kaza:rsvp',e=>{if(plans[chosen].id===e.detail)render();});
 render();
+
+// Links from the city guide and Mission carry a public sample event ID.
+const linkedPlan=new URLSearchParams(location.search).get('event');
+if(linkedPlan)selectPlan(linkedPlan);
