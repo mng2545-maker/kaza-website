@@ -24,3 +24,22 @@ assert.equal((await signup(new Request('https://example.org/api/signup'),env)).s
 assert.equal(db.prepare('select count(*) n from signups').get().n,2);
 assert.equal(db.prepare("select city from signups where kind='user'").get().city,'Chicago');
 console.log('Passed signup and partner storage, validation, duplicates, private reads and failure handling');
+
+db.exec(readFileSync('drizzle/0001_requests.sql','utf8'));
+const requestHelp=(payload,headers={})=>signup(new Request('https://example.org/api/request',{
+  method:'POST',headers:{'Content-Type':'application/json', ...headers}, body:JSON.stringify(payload)
+}),env);
+const contact={email:user.email,topic:'removal'};
+for(const topic of ['removal','removal','accessibility','privacy']){
+  const response=await requestHelp({...contact,topic});
+  assert.deepEqual(await response.json(),{saved:true});
+}
+assert.equal((await requestHelp({...contact,topic:'other'})).status,400);
+assert.equal((await requestHelp(contact,{origin:'https://example.net'})).status,403);
+assert.equal((await requestHelp({...contact,email:'abc'})).status,400);
+assert.equal((await requestHelp({...contact,website:'spam'})).status,400);
+assert.equal((await requestHelp({...contact,x:'a'.repeat(8200)})).status,413);
+assert.equal((await signup(new Request('https://example.org/api/request'),env)).status,405);
+assert.equal(db.prepare('select count(*) n from requests').get().n,3);
+assert.equal(db.prepare('select count(*) n from signups').get().n,2);
+console.log('Passed request isolation, private responses, duplicate handling and body limits');

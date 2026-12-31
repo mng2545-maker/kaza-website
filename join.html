@@ -10,8 +10,10 @@
 <link rel="preload" as="image" href="assets/door-mark.svg?v=28">
 <link rel="stylesheet" href="assets/rooms.css?v=28">
 <link rel="stylesheet" href="assets/postcard.css?v=29">
-<script>document.documentElement.classList.add('js')</script>
+<script src="assets/boot.js?v=30"></script>
+<link rel="stylesheet" href="assets/access.css?v=32">
 </head><body class="inner join-page">
+<a class="skip-link" href="#content">Skip to content</a>
 
 <header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
@@ -32,7 +34,7 @@
 </div></details>
 </header>
 
-<main>
+<main id="content" tabindex="-1">
 <section class="letterbox"><div class="post-title">
 <h1>Count<br> me in.</h1>
 <p>We’ll email you when Kaza launches in Chicago in 2027. You can join the waitlist from any city.</p>
@@ -74,15 +76,41 @@
 <label><input type="radio" name="who" id="who-partner" value="partner"><span>Partner with us</span></label>
 </div></fieldset>
 <div class="f"><label for="name">First name</label><input id="name" maxlength="60" placeholder="Alex" autocomplete="given-name"></div>
-<div class="f"><label for="email">Email</label><input id="email" maxlength="254" placeholder="alex@example.com" required type="email" autocomplete="email" aria-describedby="msg"></div>
+<div class="f"><label for="email">Email (required)</label><input id="email" maxlength="254" placeholder="alex@example.com" required type="email" autocomplete="email" aria-describedby="msg"></div>
 <div class="f" data-for="user"><label for="city">City</label><input id="city" maxlength="80" placeholder="Where are you headed?" ></div>
 <div class="f" data-for="user"><label for="want">Interested in</label><select id="want"><option value="both">Roommates and plans</option><option value="roommates">Finding a roommate</option><option value="plans">Going to events</option></select></div>
-<div class="f" data-for="partner" hidden><label for="note" id="nl">What would you like to host?</label><textarea id="note" maxlength="1000" rows="4" placeholder="A Sunday book swap at our shop…"></textarea></div>
+<div class="f" data-for="partner" hidden><label for="note" id="nl">What would you like to host? (required)</label><textarea id="note" aria-describedby="msg" maxlength="1000" rows="4" placeholder="A Sunday book swap at our shop…"></textarea></div>
 <div class="dispatch">
 <button class="btn" id="send">Join the waitlist</button>
 <p class="preview-note">Only your email is required for launch updates.</p>
 </div>
-<p id="msg" role="status"></p></form><div id="proof" hidden tabindex="-1"><h2 class="salute"></h2><p></p><a class="btn" href="app.html">Explore Kaza</a></div></div></section>
+<p id="msg" role="status" aria-atomic="true"></p>
+<a class="data-link" href="#privacy">How we use your information</a></form><div id="proof" hidden tabindex="-1"><h2 class="salute"></h2><p></p><a class="btn" href="app.html">Explore Kaza</a></div></div></section>
+<section class="privacy-help" id="privacy" tabindex="-1" aria-labelledby="privacy-title">
+<div><h2 id="privacy-title">Privacy &amp;<br>accessibility</h2>
+<p>Only the forms on this page send your answers to Kaza. The app demo runs in your browser. Its matches, messages and RSVPs are fictional.</p>
+<p>Use Tab to move between controls or turn on reduced motion on your device to skip the doorway zoom. If anything gets in your way, you can request help below.</p></div>
+<div class="questions">
+<details><summary>What does Kaza keep?</summary>
+<p>When you join the waitlist, we store your email, interest and signup time, plus your first name and city if you enter them. We use this to plan the launch and email you when Kaza opens.</p>
+<p>For event proposals we keep your email, first name if supplied, idea and submission time to review your proposal and follow up. Please leave out personal details about guests.</p></details>
+<details><summary>Who can see my information?</summary>
+<p>Kaza stores form entries in a private database on our hosting platform. People with authorized database access and our hosting providers can process this information. Your entry does not appear on the website.</p>
+<p>Our hosting providers may process technical information such as IP addresses to deliver and protect the site. This site doesn’t use advertising trackers.</p></details>
+<details><summary>How can I leave the waitlist?</summary>
+<p>Choose “Remove me from the waitlist” below and enter the email you used. Entries stay on file until removed. Requests need manual review and we may need to verify your email first.</p></details>
+<details id="help"><summary>Request help or removal</summary>
+<form id="request-help" action="api/request" method="post">
+<label for="topic">What do you need?</label>
+<select id="topic" name="topic"><option value="accessibility">Help using the website</option><option value="removal">Remove me from the waitlist</option><option value="privacy">Ask about my information</option></select>
+<label for="reply">Email (required)</label>
+<input type="email" id="reply" name="email" required autocomplete="email" maxlength="254" aria-describedby="request-use">
+<input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+<p id="request-use">We save your email, request type and time separately for review and follow-up. This won’t add you to the waitlist.</p>
+<button class="btn">Send request</button>
+<p role="status" aria-atomic="true" tabindex="-1"></p>
+</form></details>
+</div></section>
 </main>
 
 <footer class="pad">
@@ -96,9 +124,9 @@
 <a href="join.html" aria-current="page">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<small><span>Chicago · 2027</span><a href="partners.html#idea">Partner with us</a></small>
+<small><span>Chicago · 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
-<script src="assets/site.js?v=28"></script>
-<script src="assets/rooms.js?v=28"></script>
-<script type="module" src="assets/postcard.js?v=29"></script>
+<script src="assets/site.js?v=31"></script>
+<script src="assets/rooms.js?v=30"></script>
+<script type="module" src="assets/postcard.js?v=30"></script>
 </body></html>

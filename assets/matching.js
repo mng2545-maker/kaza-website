@@ -67,10 +67,10 @@ function profile(p) {
       <div><h3>${p.name}, ${p.age}</h3>Looking from ${p.move}</div>
     </div>
     <p class="rm-fit">${overlap.length ? '<b>What lines up</b> '+overlap.join(' · ') : 'Talk through rent and routines first.'}</p>
-    <table aria-label="Living habits"><thead><tr><th></th><th>You</th><th>${p.name}</th></tr></thead>
+    <table aria-label="Living habits"><thead><tr><th scope="col">Topic</th><th scope="col">You</th><th scope="col">${p.name}</th></tr></thead>
     <tbody>${habits.map(([label,key], i) => `<tr><th scope="row">${label}</th><td data-self="${key}"></td><td>${p.habits[i]}</td></tr>`).join('')}</tbody></table>
     ${button('more', 'More about '+p.name+' ↓', 'rm-more')}
-    <div class="rm-bio">
+    <div class="rm-bio" tabindex="-1" role="group" aria-label="More about ${p.name}">
       <h4>About me</h4><p>${p.about}</p>
       <div class="rm-pair">${p.photos.map(photo).join('')}</div>
       <h4>What to know about me</h4><p>${p.home}</p>
@@ -213,11 +213,12 @@ screen.addEventListener('click', event => {
   if (!action) return;
   if (action === 'more') {
     const area = screen.firstElementChild;
+    screen.querySelector('.rm-bio').focus({preventScroll:true});
     area.scrollTo({top:screen.querySelector('.rm-bio').offsetTop-38,behavior:reduced.matches?'instant':'smooth'});
     return;
   }
   if (action === 'sample') you = sample;
-  if (action === 'reset' || action === 'sample') return reset();
+  if (action === 'reset' || action === 'sample') { reset(); screen.firstElementChild.focus(); return; }
   if (action === 'accept' || action === 'pass') return decide(action === 'accept');
   if (action === 'cancel') exchange = null;
   if (action === 'next' || action === 'undo') {

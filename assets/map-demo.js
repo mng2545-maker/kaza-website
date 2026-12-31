@@ -28,7 +28,7 @@ map.innerHTML = `
       </g>
     </svg>
     <strong>Chicago · Friday</strong>
-    ${plans.map((p,i)=>`<button class="plan-pin" style="left:${p.x}%;top:${p.y}%" data-plan="${i}" aria-label="${p.title}, ${p.place}">${p.pin}</button>`).join('')}
+    ${plans.map((p,i)=>`<button class="plan-pin" style="left:${p.x}%;top:${p.y}%" data-plan="${i}" aria-label="${p.pin}, ${p.title}, ${p.place}">${p.pin}</button>`).join('')}
   </div>
   <div class="guest-sheet" aria-live="polite"></div>`;
 const sheet=map.querySelector('.guest-sheet');
@@ -53,13 +53,13 @@ map.addEventListener('click',e=>{
     const [name,bio]=guests[guest];
     sheet.innerHTML=`<img class="guest-face" src="assets/p${guest}.webp" alt=""><h3>${name}</h3><p>${bio}</p>
     <button class="rsvp" data-back="${guest}">Back to ${plans[chosen].pin.toLowerCase()}</button>`;
-    sheet.querySelector('button').focus({preventScroll:true});
+    sheet.querySelector('button').focus();
   }
-  if(back){render();sheet.querySelector('[data-guest="'+back+'"]').focus({preventScroll:true});}
+  if(back){render();sheet.querySelector('[data-guest="'+back+'"]').focus();}
   if(rsvp!==undefined){
     const id=plans[chosen].id;
     respondToPlan(id,!attending(id));
-    sheet.querySelector('[data-rsvp]').focus({preventScroll:true});
+    sheet.querySelector('[data-rsvp]').focus();
   }
 });
 document.addEventListener('kaza:rsvp',e=>{if(plans[chosen].id===e.detail)render();});

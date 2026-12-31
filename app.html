@@ -9,12 +9,14 @@
 <link rel="stylesheet" href="assets/site.css?v=28">
 <link rel="preload" as="image" href="assets/door-mark.svg?v=28">
 <link rel="stylesheet" href="assets/rooms.css?v=28">
-<script>document.documentElement.classList.add('js')</script>
+<script src="assets/boot.js?v=30"></script>
 <link rel="stylesheet" href="assets/tour.css?v=28">
 <link rel="stylesheet" href="assets/matching.css?v=28">
 <link rel="stylesheet" href="assets/map-demo.css?v=29">
 <link rel="stylesheet" href="assets/profile.css?v=29">
+<link rel="stylesheet" href="assets/access.css?v=32">
 </head><body class="inner app-page">
+<a class="skip-link" href="#content">Skip to content</a>
 
 <header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
@@ -35,17 +37,17 @@
 </div></details>
 </header>
 
-<main>
+<main id="content" tabindex="-1">
 <section class="walkthrough" id="invites">
 <div class="explain">
 <div class="modes" role="group" aria-label="Try Kaza">
 <button id="roommates" aria-pressed="true" data-scene="0">Roommates</button>
-<button id="city" aria-pressed="false" data-scene="1">Plans</button>
+<button id="city" aria-pressed="false" data-scene="1">Events</button>
 </div>
 <div class="descriptions" aria-live="polite">
-<div class="feature"><h1>Could we<br>live <span>together?<svg aria-hidden="true" viewBox="0 0 260 28"><path d="M5 19Q91 -1 253 9Q106 7 31 25" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
-<p>Tell Kaza when you need a place, what you can spend and how you live. We’ll suggest roommates. If you both say yes, you can chat.</p></div>
-<div class="feature" hidden><h1>Chicago<br>events</h1><p>Already have a place? You can still join events. Tap a pin to see who’s hosting, who’s going and how to RSVP.</p></div>
+<div class="feature"><h1>Could we<br>live <span>together?</span></h1>
+<p>Kaza suggests roommates based on your budget, move date and daily habits. Compare your answers. If you both say yes, you can chat.</p></div>
+<div class="feature" hidden><h1>Chicago<br>events</h1><p>Already have a place? You can still join events. Choose a pin to see the host, meet the guests and try an RSVP.</p></div>
 </div>
 <a class="setup-link go" href="#profile">Try a sample profile <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
 <div class="page-turn"><button aria-label="Previous feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><span>1 / 2</span><button aria-label="Next feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
@@ -58,9 +60,9 @@
 <div class="questions">
 <details open><summary>Why did I get this roommate suggestion?</summary><p>Kaza compares rent budgets, move dates and everyday habits. You can see what you have in common and where you differ, down to how long you’ll leave dishes in the sink.</p></details>
 <details><summary>When can I message a roommate?</summary><p>Once you both say yes. Start with something you’d want to know before sharing a place, like how often friends stay over.</p></details>
-<details><summary>Can I just come to events?</summary><p>Yes. Choose Plans to browse events. You can skip the roommate questions and keep your budget to yourself.</p></details>
+<details><summary>Can I just come to events?</summary><p>Yes. Choose Events to see what’s happening nearby. You can skip the roommate questions and keep your budget to yourself.</p></details>
 <details><summary>Who runs the events?</summary><p>Kaza and approved local partners host them. The map shows where the event is. It never shows your live location.</p></details>
-<details><summary>Do I need an invite?</summary><p>No. You can join the waitlist from anywhere. The app will be free at launch in Chicago.</p></details>
+<details><summary>Do I need an invite?</summary><p>No. You can join the waitlist from anywhere. We’re starting in Chicago in 2027.</p></details>
 <details><summary>What gets saved?</summary><p>Your demo profile disappears when you reload the page. We save the details you submit through the <a href="join.html">waitlist or partner form</a>.</p></details>
 </div></section><a class="threshold" href="mission.html"><div><span>Why we started Kaza</span><strong>Our mission <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div><div class="peek"><img src="assets/dinner.webp" alt=""></div></a>
 </main>
@@ -76,12 +78,12 @@
 <a href="join.html">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<small><span>Chicago · 2027</span><a href="partners.html#idea">Partner with us</a></small>
+<small><span>Chicago · 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
-<script src="assets/site.js?v=28"></script>
-<script src="assets/studio.js?v=28"></script>
-<script src="assets/rooms.js?v=28"></script>
-<script type="module" src="assets/matching.js?v=28"></script>
-<script type="module" src="assets/map-demo.js?v=29"></script>
-<script type="module" src="assets/profile.js?v=29"></script>
+<script src="assets/site.js?v=31"></script>
+<script src="assets/studio.js?v=30"></script>
+<script src="assets/rooms.js?v=30"></script>
+<script type="module" src="assets/matching.js?v=30"></script>
+<script type="module" src="assets/map-demo.js?v=30"></script>
+<script type="module" src="assets/profile.js?v=30"></script>
 </body></html>

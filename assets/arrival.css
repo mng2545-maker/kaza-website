@@ -224,7 +224,7 @@ body:has(.invite-preview[open]){overflow:hidden}
  @supports(animation-timeline:view()){
   .prints button,.snapshot{animation:develop linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
   .snapshot{animation-name:print-snapshot}
-  @keyframes develop{from{translate:0 6vw;clip-path:inset(0 0 20%);opacity:.4}to{clip-path:inset(0)}}
+  @keyframes develop{from{translate:0 6vw;clip-path:inset(0 0 20%)}to{clip-path:inset(0)}}
   @keyframes print-snapshot{from{translate:-10% 18%;rotate:4deg}}
  }
 }

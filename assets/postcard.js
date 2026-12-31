@@ -19,7 +19,10 @@ const hostIndex = () => Number(location.hash.match(/^#partner-([123])$/)?.[1] ||
 function update() {
   const hosting = form.elements.who.value === 'partner';
   for (const field of form.querySelectorAll('[data-for]')) field.hidden = field.dataset.for !== form.elements.who.value;
-  form.querySelector('#msg').textContent = '';
+  const noteField = form.querySelector('#note');
+  noteField.required = hosting;
+  if (!hosting) noteField.removeAttribute('aria-invalid');
+  if (!form.querySelector('[aria-invalid=true]')) form.querySelector('#msg').textContent = '';
   form.querySelector('.preview-note').textContent = hosting
     ? 'Send your idea and email to Kaza for review. We’ll use them to follow up.'
     : 'Only your email is required for launch updates.';
@@ -36,6 +39,12 @@ function update() {
   }
 }
 form.addEventListener('change',update);
+form.querySelector('#note').addEventListener('input',event=>{
+  if(event.target.value.trim() && event.target.hasAttribute('aria-invalid')){
+    event.target.removeAttribute('aria-invalid');
+    form.querySelector('#msg').textContent='';
+  }
+});
 window.addEventListener('hashchange',update);
 update();
 email.addEventListener('input', () => {
@@ -52,6 +61,7 @@ form.addEventListener('submit',async event=>{
   event.preventDefault();
   if(send.disabled) return;
   if(!email.value.trim() || !email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){
+    form.querySelector('#note').removeAttribute('aria-invalid');
     email.setAttribute('aria-invalid','true');
     msg.textContent='Please enter a valid email address.';
     email.focus();
@@ -62,6 +72,7 @@ form.addEventListener('submit',async event=>{
   const value=id=>form.querySelector('#'+id).value.trim();
   if(partner && !value('note')){
     msg.textContent='Tell us a little about your event idea.';
+    form.querySelector('#note').setAttribute('aria-invalid','true');
     form.querySelector('#note').focus();
     return;
   }
@@ -83,9 +94,47 @@ form.addEventListener('submit',async event=>{
     proof.focus();
     msg.textContent='';
   }catch{
+    msg.tabIndex=-1;
+    msg.focus();
     msg.textContent='We couldn’t confirm your submission. Please try again in a moment.';
   }finally{
     clearTimeout(timeout);
     controls.forEach(el=>el.disabled=false);
+  }
+});
+
+// A request is recorded for manual review. Never disclose membership or
+// change someone's signup based on an unverified email address.
+const help = document.querySelector('#request-help');
+help.addEventListener('submit', async event=>{
+  event.preventDefault();
+  const button = help.querySelector('button');
+  const status = help.querySelector('[role=status]');
+  const reply = help.elements.email;
+  if(button.disabled) return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reply.value.trim())){
+    reply.setAttribute('aria-invalid','true');
+    status.textContent='Enter an email address like alex@example.com.';
+    reply.focus();
+    return;
+  }
+  reply.removeAttribute('aria-invalid');
+  const data = Object.fromEntries(new FormData(help));
+  button.disabled=true;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  status.textContent='Sending…';
+  try{
+    const response=await fetch(help.action,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data),signal:controller.signal});
+    if(!response.ok || (await response.json()).saved!==true) throw Error();
+    help.reset();
+    status.textContent='Request received for manual review. No waitlist entry has been changed.';
+  }catch{
+    status.textContent='We couldn’t confirm your request. Please try again.';
+  }finally{
+    clearTimeout(timeout);
+    button.disabled=false;
+    status.focus();
   }
 });

@@ -16,7 +16,7 @@ The live site runs on Sites at https://kazaconnect.com/ and https://www.kazaconn
 
 The preview still uses the existing URL and branch name `stl-2027-preview` to preserve shared links. Chicago is the first city. Anyone can join the waitlist. Keep changes to this website separate from the native app and GitHub Pages on `main`.
 
-Scroll through the Kaza mark on the homepage or select Try the app. The Mission page has sample introductions that link to the roommate and event demos. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
+Scroll through the Kaza mark on the homepage or select Try the demo. The Mission page has sample introductions that link to the roommate and event demos. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
 
 - Try `app.html#roommates`. Compare schedules and rent, swipe or use Yes and Pass. Zoe is a mutual match with the default sample. Use `app.html#profile` to try different answers. The example ranks three profiles by agreements on household habits, rent range, move month and scenarios. It never uses names, schools or job titles.
 - Try `app.html#city`. Each pin opens a Kaza or partner plan. Tap a guest to see their sample introduction. RSVP and cancel within the demo. The homepage's invitations reflect its own map selections. No live locations or user event posting.
@@ -25,6 +25,10 @@ Scroll through the Kaza mark on the homepage or select Try the app. The Mission 
 **Waitlist and hosting**
 
 The Join page sends only the form fields to the same-origin `POST /api/signup`. The Sites Worker writes signups and partner proposals to a private D1 database bound as `DB`. There is no public read route. The Sites owner can review the signups table. A repeat signup with the same email is idempotent. Form success confirms storage, not email delivery. No automated email sender is configured. Do not put contact data in this repo.
+
+Every footer links to `join.html#privacy`. The private `requests` table receives email, topic and time via `POST /api/request`. Assign an owner to check it regularly. These are requests for human follow-up, with no automatic email, unsubscribe or deletion. Verify control of the address before disclosing data or removing someone. Document the outcome privately. Treat all form values as untrusted text when exporting, especially in spreadsheets.
+
+Before each release, check all six pages at narrow phone and desktop widths. Tab across the doorway in both directions. Check Escape in the menu and invitation, the event map, both profile paths and form errors. Repeat with reduced motion, large text and screen readers. Use isolated test data for the forms. Automated checks alone cannot establish WCAG conformance.
 
 Run `node server/test.mjs` with Node 24 for local in-memory storage tests. Run `node server/build.mjs /tmp/kaza-output` for a standalone Worker and ordered SQL migrations. Deploy with Sites using a Worker manifest with the same project ID and `"d1":"DB"`. Keep applied migrations intact. A static HTML server can display the six pages but cannot collect signups. The Join form reports an error if storage is unavailable.
 
@@ -53,8 +57,8 @@ The City guide footer links open `index.html#city-guide`. Three illustrated Satu
 - [ ] Optional: send photos of real beta testers, with their permission, to replace the stock photos
 - [ ] Choose a verified sender and set up launch emails, consent handling and unsubscribe links before sending campaigns.
 - [ ] Check the Partners page, the mission wording, the safety rules and the company roadmap on the About page
-- [ ] Buy the domain and point it to the server-backed website so signups work.
-- [ ] Choose a contact email, so a privacy notice can be added
+- [x] Connect both domain names to the server-backed website.
+- [ ] Confirm a monitored public email, assign someone to review the requests table, and set retention and deletion rules.
 - [ ] Choose the final logo lettering (the bolder version is in use)
 - [ ] Decide whether to add the founders (left out for now)
 

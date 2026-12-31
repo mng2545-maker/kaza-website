@@ -35,7 +35,7 @@ function layout(){
   animations.forEach(a => a.cancel());
   animations = [];
   progress = -1;
-  const active = !reduced.matches && (innerHeight >= 520 || innerWidth >= 540)
+  const active = !document.documentElement.classList.contains('expanded-text') && !reduced.matches && (innerHeight >= 520 || innerWidth >= 540)
     && CSS.supports('height','100svh') && typeof Element.prototype.animate === 'function';
   track.classList.toggle('travelling',active);
   if (!active) {
@@ -116,3 +116,20 @@ new ResizeObserver(() => {
   oldHeight = hero.clientHeight;
   layout();
 }).observe(hero);
+
+// The two scenes alternate inertness. Cross that boundary in the same Tab step
+// so keyboard users don't bypass the demo or land on a fading control.
+const lastPhoto = hero.querySelector('.gallery-nav button:last-child');
+const firstMode = app.querySelector('.modes button');
+function crossDoor(enter) {
+  window.scrollTo({top:enter ? distance : 0,behavior:'instant'});
+  update();
+  (enter ? firstMode : lastPhoto).focus({preventScroll:true});
+}
+track.addEventListener('keydown',e=>{
+  if (!distance || e.key!=='Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target===lastPhoto && !e.shiftKey || e.target===firstMode && e.shiftKey) {
+    e.preventDefault();
+    crossDoor(!e.shiftKey);
+  }
+});

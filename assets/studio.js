@@ -1,6 +1,7 @@
 // Both entry points use the same interactive phone and scene backgrounds.
 document.querySelector('.studio').innerHTML = `
-<div class="set">
+<h2 class="sr-only">Interactive demo with fictional profiles and events</h2>
+<div class="set" aria-hidden="true">
 <img src="assets/station.webp" alt="" class="now">
 <img src="assets/arch-roof.webp" alt="">
 </div>
@@ -10,5 +11,5 @@ document.querySelector('.studio').innerHTML = `
 <div class="scr on matching"></div>
 <div class="scr plan-map" inert></div>
 </div>
-<small>Interactive demo · Sample people and plans</small>
+<small>Demo only · Fictional profiles and events</small>
 `;

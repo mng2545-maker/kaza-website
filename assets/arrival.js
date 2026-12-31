@@ -12,7 +12,7 @@ function changePhoto(step) {
     image.classList.toggle('current', i === now);
     image.setAttribute('aria-hidden', String(i !== now));
   });
-  note.setAttribute('aria-label', 'You’re invited! Open the ' + ['rooftop','tennis','dinner'][now] + ' invitation');
+  note.setAttribute('aria-label', 'You’re invited! Open the ' + ['rooftop','tennis','dinner'][now] + ' sample invitation');
   counter.style.setProperty('--slide', now);
   counter.querySelector('b').textContent = String(now + 1).padStart(2, '0');
   counter.setAttribute('aria-label', frames[now].alt + ', photo ' + (now+1) + ' of ' + frames.length);

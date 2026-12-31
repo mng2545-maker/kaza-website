@@ -16,10 +16,12 @@
 <link rel="stylesheet" href="assets/tour.css?v=28">
 <link rel="stylesheet" href="assets/matching.css?v=28">
 <link rel="stylesheet" href="assets/map-demo.css?v=29">
-<link rel="stylesheet" href="assets/arrival.css?v=29">
+<link rel="stylesheet" href="assets/arrival.css?v=31">
 <link rel="stylesheet" href="assets/threshold.css?v=29">
-<script>document.documentElement.classList.add('js')</script>
+<script src="assets/boot.js?v=30"></script>
+<link rel="stylesheet" href="assets/access.css?v=32">
 </head><body class="home">
+<a class="skip-link" href="#content">Skip to content</a>
 
 <main>
 <div class="journey">
@@ -42,7 +44,7 @@
 <a href="join.html">Join the waitlist</a>
 </div></details>
 </header>
-<section class="hangout" aria-labelledby="hello">
+<section id="content" tabindex="-1" class="hangout" aria-labelledby="hello">
 <div class="architecture">
   <div class="wall" aria-hidden="true"></div>
   <div class="floor" aria-hidden="true">
@@ -61,38 +63,39 @@
 </div>
 <div class="welcome">
   <p class="launch-city"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5.8-8 12-8 12s-8-6.2-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Chicago, IL <i></i> Launching 2027</p>
-  <h1 id="hello"><span>Find a</span> <br><span>roommate.</span> <span>Make friends.<svg class="swash" viewBox="0 0 430 40" aria-hidden="true"><path pathLength="1" d="M5 32C62 15 248-2 419 13Q452 18 248 30"/></svg></span></h1>
-  <p class="intro">Kaza is an app for people new to Chicago. Find roommates who fit your budget and routine, or meet people at small events we host.</p>
+  <h1 id="hello"><span>Find a</span> <br><span>roommate.</span> <span>Make friends.<svg class="swash" viewBox="0 0 430 40" aria-hidden="true"><path pathLength="1" d="M6 30C112 11 274 6 421 18"/></svg></span></h1>
+  <p class="intro">Kaza is an app for finding roommates and meeting people at small events around Chicago.</p>
   <div class="hero-actions">
-    <a class="btn enter" href="#inside">Try the app <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <a class="btn enter" href="#inside">Try the demo <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     <a class="explore" href="#demo">See events <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
   </div>
 </div>
-<button type="button" class="scribble" aria-label="You’re invited! Open the rooftop invitation" aria-haspopup="dialog">
+<button type="button" class="scribble" aria-label="You’re invited! Open the rooftop sample invitation" aria-haspopup="dialog">
 <svg viewBox="0 0 121 73" aria-hidden="true"><path pathLength="1" d="M3 66C51 68 75 33 54 29S47 79 112 6M94 10 114 4 111 24"/></svg>
 <span>you’re invited!</span></button>
 <div class="edges">
   <a href="#inside" class="scroll-hint"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Scroll to enter</a>
   <div class="gallery-nav" role="group" aria-label="Hangout photos">
-    <span class="counter" aria-live="polite" aria-atomic="true"><b>01</b><i></i>03</span>
+    <span class="counter" role="status" aria-live="polite" aria-atomic="true"><b>01</b><i></i>03</span>
     <button type="button" aria-label="Previous photo"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
     <button type="button" aria-label="Next photo"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
   </div>
 </div>
 </section>
 </div>
-<span id="inside" tabindex="-1" aria-label="Kaza app preview"></span>
+<h1 class="sr-only demo-heading">Kaza roommate and events demo</h1>
+<span id="inside" tabindex="-1" role="group" aria-label="Kaza app demo"></span>
 <div class="home-app inner app-page">
 <section class="walkthrough" id="invites" aria-label="Interactive Kaza app preview">
 <div class="explain">
 <div class="modes" role="group" aria-label="Try Kaza">
 <button id="roommates" aria-pressed="true" data-scene="0">Roommates</button>
-<button id="city" aria-pressed="false" data-scene="1">Plans</button>
+<button id="city" aria-pressed="false" data-scene="1">Events</button>
 </div>
 <div class="descriptions" aria-live="polite">
-<div class="feature"><h2>Could we<br>live <span>together?<svg aria-hidden="true" viewBox="0 0 260 28"><path d="M5 19Q91 -1 253 9Q106 7 31 25" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2>
-<p>Tell Kaza when you need a place, what you can spend and how you live. We’ll suggest roommates. If you both say yes, you can chat.</p></div>
-<div class="feature" hidden><h2>Chicago<br>events</h2><p>Already have a place? You can still join events. Tap a pin to see who’s hosting, who’s going and how to RSVP.</p></div>
+<div class="feature"><h2>Could we<br>live <span>together?</span></h2>
+<p>Kaza suggests roommates based on your budget, move date and daily habits. Compare your answers. If you both say yes, you can chat.</p></div>
+<div class="feature" hidden><h2>Chicago<br>events</h2><p>Already have a place? You can still join events. Choose a pin to see the host, meet the guests and try an RSVP.</p></div>
 </div>
 <a class="setup-link go" href="app.html#profile">Try a sample profile <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <div class="page-turn"><button aria-label="Previous feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><span>1 / 2</span><button aria-label="Next feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
@@ -135,7 +138,7 @@
 <section class="plus-one">
   <div class="snapshot"><img fetchpriority="low" src="assets/arch-friends.webp" alt="A group of friends posing for a photo on the steps"><span>same time next week?</span></div>
   <div><h2>Who’s<br><em>going?</em></h2>
-  <p>You can see the guest list before you RSVP. Tap a name to find out a little about them, like who’s new to the city or looking for a running buddy.</p>
+  <p>You can see the guest list before you RSVP. Choose a guest to find out a little about them, like who’s new to the city or looking for a running buddy.</p>
   <a class="btn" href="app.html#city">Try the guest list <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   </div>
 </section>
@@ -167,7 +170,7 @@
 </section>
 
 <section class="launch" id="launch">
-  <h2>See you in <span>Chicago.<svg aria-hidden="true" viewBox="0 0 400 36" fill="none"><path pathLength="1" d="M5 28Q138-4 345 10T311 13Q253 14 172 26"/></svg></span></h2>
+  <h2>See you in <span>Chicago.</span></h2>
   <p>We’re launching in 2027. Join the waitlist and we’ll email you when the app opens.</p>
   <a class="btn" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   <a class="room-link" href="app.html#roommates">Try roommate matching</a>
@@ -184,14 +187,14 @@
 <a href="join.html">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<small><span>Chicago · 2027</span><a href="partners.html#idea">Partner with us</a></small>
+<small><span>Chicago · 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
-<script src="assets/site.js?v=28"></script>
-<script type="module" src="assets/arrival.js?v=29"></script>
-<script src="assets/studio.js?v=28"></script>
-<script type="module" src="assets/map-demo.js?v=29"></script>
-<script type="module" src="assets/matching.js?v=28"></script>
-<script type="module" src="assets/threshold.js?v=29"></script>
-<script src="assets/rooms.js?v=28"></script>
+<script src="assets/site.js?v=31"></script>
+<script type="module" src="assets/arrival.js?v=30"></script>
+<script src="assets/studio.js?v=30"></script>
+<script type="module" src="assets/map-demo.js?v=30"></script>
+<script type="module" src="assets/matching.js?v=30"></script>
+<script type="module" src="assets/threshold.js?v=31"></script>
+<script src="assets/rooms.js?v=30"></script>
 <script type="module" src="assets/saturday.js?v=28"></script>
 </body></html>

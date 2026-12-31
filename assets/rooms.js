@@ -8,7 +8,7 @@
   function photographs(images, index, active = 'now') {
     images.forEach((image, i) => {
       image.classList.toggle(active, index === i);
-      image.setAttribute('aria-hidden', index !== i);
+      if (!image.closest('.set')) image.setAttribute('aria-hidden', index !== i);
     });
   }
   function arrows(selector, cycle) {

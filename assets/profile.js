@@ -2,7 +2,7 @@
 const section = document.querySelector('#profile');
 section.innerHTML = `
   <div class="pw-intro">
-    <h2>What’s your<br>routine?</h2>
+    <h2>What’s your <br>routine?</h2>
     <p>Try changing your rent budget or bedtime. See how that changes the order of your roommate suggestions.</p>
     <div class="pw-postscript" aria-hidden="true">
       <img src="assets/arch-friends.webp" alt=""><span>See you Sunday!</span>
