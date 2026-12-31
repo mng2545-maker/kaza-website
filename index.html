@@ -3,11 +3,12 @@
 <title>Kaza | Find a roommate and make friends in Chicago</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Kaza is an app for people new to Chicago. Find a roommate whose budget and daily routine fit yours, or meet people at small local events. Launching in 2027.">
-<meta name="theme-color" content="#141f31">
+<meta name="theme-color" content="#121d2d">
 <link rel="icon" href="assets/icon.svg?v=28" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=28">
 
+<link rel="preload" href="assets/word.png?v=5" as="image">
 <link rel="preload" href="assets/roof.webp" as="image" fetchpriority="high">
 <link rel="preload" as="image" href="assets/door-mark.svg?v=28">
 
@@ -17,14 +18,29 @@
 <link rel="stylesheet" href="assets/matching.css?v=36">
 <link rel="stylesheet" href="assets/map-demo.css?v=38">
 <link rel="stylesheet" href="assets/arrival.css?v=33">
-<link rel="stylesheet" href="assets/threshold.css?v=29">
+<link rel="stylesheet" href="assets/threshold.css?v=39">
 <script src="assets/boot.js?v=30"></script>
 <link rel="stylesheet" href="assets/access.css?v=32">
 <link rel="stylesheet" href="assets/guestbook.css?v=34">
 </head><body class="home">
 <a class="skip-link" href="#content">Skip to content</a>
 
-<main>
+<!-- The shield's doorway becomes the opening into the site. -->
+<a class="entry" href="#home" aria-label="Enter Kaza">
+  <span class="entry-panel">
+    <span class="entry-lockup">
+      <svg class="entry-crest" width="644" height="628" viewBox="0 0 644 628" aria-hidden="true" focusable="false">
+        <g>
+          <path class="entry-field" fill-rule="evenodd" d="M-20000 -20000H20000V20000H-20000ZM312 177Q222 194 222 290V628H422V290Q422 194 332 177Z"/>
+          <path class="entry-window" d="M219 174H425V631H219Z"/>
+          <path fill="white" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/>
+        </g>
+      </svg>
+      <img src="assets/word.png?v=5" alt="" width="468" height="162" class="entry-word" fetchpriority="high">
+    </span>
+  </span>
+</a>
+<main id="home" tabindex="-1">
 <div class="journey">
 <div class="lobby">
 <header class="pad">
@@ -210,12 +226,12 @@
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <small><span>Chicago · 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
-<script src="assets/site.js?v=31"></script>
+<script src="assets/site.js?v=39"></script>
 <script type="module" src="assets/arrival.js?v=37"></script>
 <script src="assets/studio.js?v=37"></script>
 <script type="module" src="assets/map-demo.js?v=38"></script>
 <script type="module" src="assets/matching.js?v=37"></script>
-<script type="module" src="assets/threshold.js?v=31"></script>
+<script type="module" src="assets/threshold.js?v=39"></script>
 <script src="assets/rooms.js?v=35"></script>
 <script type="module" src="assets/guestbook.js?v=33"></script>
 <script type="module" src="assets/saturday.js?v=35"></script>

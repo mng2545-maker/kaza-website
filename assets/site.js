@@ -46,7 +46,7 @@ topLink?.addEventListener('click',e=>{
   e.preventDefault();
   window.scrollTo({top:0,behavior:'instant'});
   // Let the scroll animation restore the navigation before moving focus.
-  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('header .logo').focus({preventScroll:true})));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.entry, header .logo').focus({preventScroll:true})));
 });
 }
 

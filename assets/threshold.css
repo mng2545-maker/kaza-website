@@ -1,3 +1,31 @@
+/* The cover is a plain link until the scroll animation is ready. */
+.home .entry{
+  --cover:#121d2d;display:block;position:relative;z-index:8;isolation:isolate;
+  height:100vh;height:100dvh;background:var(--cover);color:white;scroll-margin:0
+}
+.entry-panel{
+  position:relative;height:100%;display:grid;place-items:center;
+  background:var(--cover);overflow:hidden;isolation:isolate
+}
+.entry-lockup{width:clamp(88px,min(15vw,19vh),184px);width:clamp(88px,min(15vw,19svh),184px)}
+.entry-crest{width:100%;height:auto;aspect-ratio:644/628;display:block;overflow:visible}
+.entry-field,.entry-window{fill:var(--cover)}
+.entry-word{position:relative;width:132%;max-width:none;height:auto;margin:18% 0 0 -16%}
+body.home .entry:focus-visible{box-shadow:none;outline:none}
+.entry:focus-visible .entry-word{outline:3px solid white;outline-offset:9px}
+.home #home,.home #content{scroll-margin:0;outline:none}
+@media(max-width:900px){
+  .entry-lockup{width:clamp(76px,min(32vw,16vh),144px);width:clamp(76px,min(32vw,16svh),144px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .home .entry.pinned{height:100svh}
+  .entry.pinned .entry-panel{
+    position:fixed;inset:0;height:100dvh;
+    background:var(--cover) url(roof.webp) center/cover no-repeat
+  }
+  .entry.pinned.through{visibility:hidden;pointer-events:none}
+}
+
 /* Keep the complete 644 × 628 mark. Its 200-unit opening is the camera path. */
 .journey{
   overflow-anchor:none;isolation:isolate;background:white;
