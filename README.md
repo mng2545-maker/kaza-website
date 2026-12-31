@@ -6,12 +6,13 @@ The company website for Kaza, a social app for people moving to a new city.
 
 **Read this before every change and again before you finish, and update it each time.** Pull the latest version first, because someone else may be editing too.
 
-_Last updated: December 29, 2026_
+_Last updated: December 31, 2026_
 
 **Live site:** https://mng2545-maker.github.io/kaza-website/
 
 **Done and live**
 
+- [x] Dec 31: the home page opens on the white Kaza crest and name on solid navy. Scroll through the crest, tap it or press Enter to reach the site. [PR #1](https://github.com/mng2545-maker/kaza-website/pull/1)
 - [x] Six pages: Home, The app, Mission, About, Partners and Join
 - [x] Dec 29: real photos of people on every page, replacing the drawings and 3D pictures
 - [x] Dec 29: the roadmap now ends on a dark New York map with people on it, like the LinkedIn banner
@@ -42,6 +43,13 @@ _Last updated: December 29, 2026_
 ## See it on your computer
 
 Download the repository and open `index.html` in a browser. There is nothing to install or build.
+
+## Homepage intro handoff
+
+- `index.html` uses the original shield and `assets/word.png` on `#121d2d`. Keep the opening free of headings, navigation, prompts and sound. The link is named “Enter Kaza” for screen readers.
+- `assets/site.css` sizes the opening. `assets/site.js` scales the shield around its doorway as the visitor scrolls. The existing street photo appears through it and settles into the original arch. Both assets now use `?v=7` on all six pages.
+- Test a narrow phone and a desktop. Scroll in both directions, select the logo, then check Tab and Enter. With reduced motion or JavaScript disabled, the cover scrolls away normally. Check the menu and waitlist link once the home page is visible.
+- The other pages, launch-city wording, form behavior and hosting settings are unchanged.
 
 ## What is where
 
