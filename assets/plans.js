@@ -11,3 +11,23 @@ export function respondToPlan(id,yes){
   else going.delete(id);
   document.dispatchEvent(new CustomEvent('kaza:rsvp',{detail:id}));
 }
+
+// The doorway, sample invitations and map refer to the same fictional Friday.
+// Keep the current selection in memory only.
+export const guests = {
+  1:{name:'Ben',bio:'I play tennis after work. I’ve got a spare racket and a very unreliable serve.',
+    hello:'Any chance I could borrow that racket?',answer:'All yours. Fair warning, the grip is hot pink.'},
+  2:{name:'Maya',bio:'Just moved here for the summer. Looking for someone who runs as slowly as I do on Sundays.',
+    hello:'Does your Sunday run include a coffee stop?',answer:'It’s mostly a coffee stop. Meet you by the lake?'},
+  4:{name:'Kai',bio:'Moved to Chicago with two crates of records. Left the record player in Ohio.',
+    hello:'I have a turntable. What are we putting on first?',answer:'You pick a side, I’ll bring the whole crate.'},
+  6:{name:'Zoe',bio:'I draw buildings for a living. I’ve also spent three weekends trying to get my grandma’s tiramisu right.',
+    hello:'Do you need a second opinion on the tiramisu?',answer:'Yes please. My grandma thinks I go too light on the coffee.'}
+};
+let currentPlan = plans[0];
+export function selectPlan(id){
+  const next=plans.find(plan=>plan.id===id);
+  if(!next || currentPlan===next) return;
+  currentPlan=next;
+  document.dispatchEvent(new CustomEvent('kaza:plan',{detail:next}));
+}

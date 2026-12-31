@@ -1,4 +1,4 @@
-import {attending,respondToPlan} from './plans.js?v=29';
+import {plans,selectPlan,attending,respondToPlan} from './plans.js?v=33';
 // The photos move on request, never on a timer.
 const hero = document.querySelector('.hangout');
 const frames = [...hero.querySelectorAll('.reel img')];
@@ -7,16 +7,27 @@ const counter = hero.querySelector('.counter');
 const controls = hero.querySelector('.gallery-nav');
 let now = 0;
 function changePhoto(step) {
-  now = (now + step + frames.length) % frames.length;
+  selectPlan(plans[(now + step + frames.length) % frames.length].id);
+}
+document.addEventListener('kaza:plan',({detail:plan})=>{
+  now = plans.indexOf(plan);
   frames.forEach((image, i) => {
     image.classList.toggle('current', i === now);
     image.setAttribute('aria-hidden', String(i !== now));
   });
-  note.setAttribute('aria-label', 'You’re invited! Open the ' + ['rooftop','tennis','dinner'][now] + ' sample invitation');
-  counter.style.setProperty('--slide', now);
-  counter.querySelector('b').textContent = String(now + 1).padStart(2, '0');
-  counter.setAttribute('aria-label', frames[now].alt + ', photo ' + (now+1) + ' of ' + frames.length);
-}
+  const line=['pizza at six?', 'up for doubles?', 'dinner at seven?'][now];
+  note.querySelector('span').textContent=line;
+  note.setAttribute('aria-label',line+' Open the '+plan.title+' sample invitation');
+  counter.querySelector('b').textContent=plan.place;
+  counter.querySelector('time').textContent=plan.time;
+  counter.querySelector('time').dateTime=['18:00','17:00','19:00'][now];
+  counter.querySelector('.sr-only').textContent=plan.title+', photo '+(now+1)+' of '+frames.length+'. ';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const el of [note.querySelector('span'),counter]) {
+      el.animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
+    }
+  }
+});
 controls.querySelectorAll('button').forEach((button,i) => {
   button.addEventListener('click',()=>changePhoto(i ? 1 : -1));
 });
@@ -55,7 +66,7 @@ const invites = {
   },
   dinner: {
     name:'Zoe', photo:'p6',
-    invite:'We have a table for six and one seat left. Ben’s already picked out three appetizers.',
+    invite:'We have a table for six and a couple of seats left. Ben’s already picked out three appetizers.',
     line:'Save me a seat. I’m in!',
     response:'Done. Ask for Zoe’s table when you get here. We’ll be by the window.',
     solo:'Please do! I’ll meet you out front. Ben and Kai are coming on their own too.'
@@ -65,6 +76,14 @@ const dialog = document.querySelector('.invite-preview');
 const replies = dialog.querySelector('.reply-space');
 const printButtons = [...document.querySelectorAll('[data-hang]')];
 note.addEventListener('click', () => printButtons[now].click());
+// On a narrow screen the Friday prints form a horizontal strip. When the
+// visitor follows See events, land on the photo already in the doorway.
+hero.querySelector('.explore').addEventListener('click',()=>{
+  const strip=document.querySelector('.prints');
+  if(strip.scrollWidth>strip.clientWidth){
+    strip.scrollLeft=printButtons[now].offsetLeft-printButtons[0].offsetLeft;
+  }
+});
 const responses = new Map();
 document.addEventListener('kaza:rsvp',e=>{
   const key=e.detail;
@@ -105,6 +124,7 @@ function preview(key, focus = false) {
 }
 printButtons.forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.hang;
+  selectPlan(key);
   const plan = invites[key];
   dialog.querySelector('.invite-photo').src = button.querySelector('img').src;
   dialog.querySelector('#invite-title').textContent = button.querySelector('strong').textContent;
@@ -112,10 +132,20 @@ printButtons.forEach(button => button.addEventListener('click', () => {
   dialog.querySelector('.host img').src = 'assets/' + plan.photo + '.webp';
   dialog.querySelector('.host strong').textContent = plan.name + (key === 'dinner' ? ' · Partner host' : ' · Kaza host');
   dialog.querySelector('.host p').textContent = plan.invite;
+  const faces=plans[now].guests.map(id=>{
+    const img=document.createElement('img');
+    img.src='assets/p'+id+'.webp';
+    img.alt='';
+    return img;
+  });
+  dialog.querySelector('.meet-group span').replaceChildren(...faces);
   preview(key);
   dialog.showModal();
   dialog.scrollTop = 0;
 }));
+dialog.querySelector('.meet-group').addEventListener('click',e=>{
+  if(!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) dialog.close();
+});
 dialog.querySelector('.dismiss').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => {
   if (e.target !== dialog) return;

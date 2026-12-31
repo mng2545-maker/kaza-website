@@ -16,10 +16,11 @@
 <link rel="stylesheet" href="assets/tour.css?v=28">
 <link rel="stylesheet" href="assets/matching.css?v=28">
 <link rel="stylesheet" href="assets/map-demo.css?v=29">
-<link rel="stylesheet" href="assets/arrival.css?v=31">
+<link rel="stylesheet" href="assets/arrival.css?v=33">
 <link rel="stylesheet" href="assets/threshold.css?v=29">
 <script src="assets/boot.js?v=30"></script>
 <link rel="stylesheet" href="assets/access.css?v=32">
+<link rel="stylesheet" href="assets/guestbook.css?v=34">
 </head><body class="home">
 <a class="skip-link" href="#content">Skip to content</a>
 
@@ -70,13 +71,13 @@
     <a class="explore" href="#demo">See events <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
   </div>
 </div>
-<button type="button" class="scribble" aria-label="You’re invited! Open the rooftop sample invitation" aria-haspopup="dialog">
+<button type="button" class="scribble" aria-label="pizza at six? Open the Sunset on the roof sample invitation" aria-haspopup="dialog">
 <svg viewBox="0 0 121 73" aria-hidden="true"><path pathLength="1" d="M3 66C51 68 75 33 54 29S47 79 112 6M94 10 114 4 111 24"/></svg>
-<span>you’re invited!</span></button>
+<span>pizza at six?</span></button>
 <div class="edges">
   <a href="#inside" class="scroll-hint"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Scroll to enter</a>
   <div class="gallery-nav" role="group" aria-label="Hangout photos">
-    <span class="counter" role="status" aria-live="polite" aria-atomic="true"><b>01</b><i></i>03</span>
+    <span class="counter" role="status" aria-live="polite" aria-atomic="true"><span class="sr-only">Sunset on the roof, photo 1 of 3. </span><b>West Loop</b><span aria-hidden="true">·</span><time datetime="18:00">6 pm</time></span>
     <button type="button" aria-label="Previous photo"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
     <button type="button" aria-label="Next photo"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
   </div>
@@ -106,7 +107,7 @@
 </div>
 <section class="lineup" id="demo" aria-labelledby="pick">
   <div class="lineup-title"><h2 id="pick">Friday in<br><em>Chicago</em></h2>
-  <p>Kaza and local partners host events you can come to on your own. Open a sample invite to see how it works.</p></div>
+  <p>Coming on your own? Open a sample invite. You can see who’s going and ask the host to meet you outside.</p></div>
   <div class="prints">
   <button type="button" aria-haspopup="dialog" data-hang="roof">
     <img fetchpriority="low" src="assets/roof.webp" alt="Friends dancing on a rooftop">
@@ -130,16 +131,36 @@
     <div class="invite-details">
       <span class="where"></span><h3 id="invite-title"></h3>
       <div class="host"><img alt=""><div><strong></strong><p></p></div></div>
+      <a href="#guests" class="meet-group"><span aria-hidden="true"></span>Meet the group</a>
       <div class="reply-space" aria-live="polite"></div>
       <small>Preview only. Nothing gets sent.</small>
     </div>
   </dialog>
 </section>
-<section class="plus-one">
-  <div class="snapshot"><img fetchpriority="low" src="assets/arch-friends.webp" alt="A group of friends posing for a photo on the steps"><span>same time next week?</span></div>
-  <div><h2>Who’s<br><em>going?</em></h2>
-  <p>You can see the guest list before you RSVP. Choose a guest to find out a little about them, like who’s new to the city or looking for a running buddy.</p>
-  <a class="btn" href="app.html#city">Try the guest list <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<section class="guestbook" id="guests" tabindex="-1" aria-labelledby="guest-title">
+  <div class="guest-heading">
+    <h2 id="guest-title">Who’s <em>going?</em></h2>
+    <div class="nights" role="group" aria-label="Choose a sample guest list">
+      <button type="button" aria-pressed="true" data-night="roof">Rooftop</button>
+      <button type="button" aria-pressed="false" data-night="tennis">Tennis</button>
+      <button type="button" aria-pressed="false" data-night="dinner">Dinner</button>
+    </div>
+  </div>
+  <div class="album" role="group" aria-label="Choose a guest to meet">
+    <button class="print-guest" type="button" aria-pressed="false"><img loading="lazy" src="assets/p6.webp" alt=""><span>Zoe</span></button>
+    <button class="print-guest" type="button" aria-pressed="true"><img loading="lazy" src="assets/p2.webp" alt=""><span>Maya</span></button>
+    <button class="print-guest" type="button" aria-pressed="false"><img loading="lazy" src="assets/p1.webp" alt=""><span>Ben</span></button>
+  </div>
+  <div class="guest-body">
+    <div class="guest-story" aria-live="polite" aria-atomic="true">
+      <h3>Maya is hosting</h3>
+      <p>Just moved here for the summer. Looking for someone who runs as slowly as I do on Sundays.</p>
+    </div>
+    <div class="guest-actions">
+      <button type="button" class="btn hello-guest">Say hi to Maya</button>
+      <button type="button" class="guest-invite" aria-haspopup="dialog">Open invite</button>
+    </div>
+    <small>Fictional guests. Nothing gets sent.</small>
   </div>
 </section>
 <section class="saturday" id="city-guide" aria-labelledby="saturday-title">
@@ -190,11 +211,12 @@
 <small><span>Chicago · 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
 <script src="assets/site.js?v=31"></script>
-<script type="module" src="assets/arrival.js?v=30"></script>
+<script type="module" src="assets/arrival.js?v=33"></script>
 <script src="assets/studio.js?v=30"></script>
-<script type="module" src="assets/map-demo.js?v=30"></script>
+<script type="module" src="assets/map-demo.js?v=33"></script>
 <script type="module" src="assets/matching.js?v=30"></script>
 <script type="module" src="assets/threshold.js?v=31"></script>
 <script src="assets/rooms.js?v=30"></script>
+<script type="module" src="assets/guestbook.js?v=33"></script>
 <script type="module" src="assets/saturday.js?v=28"></script>
 </body></html>

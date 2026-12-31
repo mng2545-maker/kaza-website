@@ -1,11 +1,5 @@
-import {plans, attending, respondToPlan} from './plans.js?v=29';
+import {plans, guests, attending, respondToPlan, selectPlan} from './plans.js?v=33';
 
-const guests = {
-  1:['Ben','Tennis after work. Always happy to lend a racket.'],
-  2:['Maya','Summer intern. Looking for a good deep dish and a Sunday running buddy.'],
-  4:['Kai','My first summer in Chicago. I have a record collection and no record player.'],
-  6:['Zoe','Learning to play tennis. I’ll bring tiramisu if you bring coffee.']
-};
 const map = document.querySelector('.plan-map');
 map.innerHTML = `
   <div class="lakeshore">
@@ -39,7 +33,7 @@ function render(){
   sheet.innerHTML=`<small>${p.host} · ${p.place} · ${p.time}</small>
     <h3>${p.title}</h3><p>${p.note}</p>
     <div class="guest-list"><b>Who’s going</b>
-      ${p.guests.map(id=>`<button data-guest="${id}" aria-label="Meet ${guests[id][0]}"><img src="assets/p${id}.webp" alt=""></button>`).join('')}
+      ${p.guests.map(id=>`<button data-guest="${id}" aria-label="Meet ${guests[id].name}"><img src="assets/p${id}.webp" alt=""></button>`).join('')}
     </div>
     <button class="rsvp" data-rsvp aria-pressed="${attending(p.id)}">${attending(p.id)?'Going · Cancel RSVP':'Save my spot'}</button>`;
   sheet.scrollTop=0;
@@ -48,9 +42,12 @@ map.addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button) return;
   const {plan,guest,back,rsvp}=button.dataset;
-  if(plan!==undefined){chosen=Number(plan);render();}
+  if(plan!==undefined){
+    if(chosen===Number(plan)) render();
+    else selectPlan(plans[Number(plan)].id);
+  }
   if(guest){
-    const [name,bio]=guests[guest];
+    const {name,bio}=guests[guest];
     sheet.innerHTML=`<img class="guest-face" src="assets/p${guest}.webp" alt=""><h3>${name}</h3><p>${bio}</p>
     <button class="rsvp" data-back="${guest}">Back to ${plans[chosen].pin.toLowerCase()}</button>`;
     sheet.querySelector('button').focus();
@@ -61,6 +58,10 @@ map.addEventListener('click',e=>{
     respondToPlan(id,!attending(id));
     sheet.querySelector('[data-rsvp]').focus();
   }
+});
+document.addEventListener('kaza:plan',e=>{
+  chosen=plans.indexOf(e.detail);
+  render();
 });
 document.addEventListener('kaza:rsvp',e=>{if(plans[chosen].id===e.detail)render();});
 render();
