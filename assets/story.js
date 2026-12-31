@@ -2,10 +2,13 @@
 const photos = document.querySelector('.first-photos');
 const prints = [...photos.children];
 const controls = [...document.querySelectorAll('.first-choices button')];
+const demo = document.querySelector('.first-five .go');
 const lines = document.querySelectorAll('.first-lines p');
 let selected = 0;
 function select(index) {
   selected = (index + prints.length) % prints.length;
+  demo.href = selected ? 'app.html#city' : 'app.html#roommates';
+  demo.querySelector('span').textContent = selected ? 'Explore sample events' : 'Try roommate matching';
   prints.forEach((print, i) => {
     print.dataset.order = (i - selected + prints.length) % prints.length;
     print.setAttribute('aria-hidden', i !== selected);

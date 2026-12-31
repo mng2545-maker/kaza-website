@@ -1,4 +1,4 @@
-import {attending,respondToPlan} from './plans.js?v=28';
+import {attending,respondToPlan} from './plans.js?v=29';
 // The photos move on request, never on a timer.
 const hero = document.querySelector('.hangout');
 const frames = [...hero.querySelectorAll('.reel img')];
@@ -42,14 +42,14 @@ const invites = {
   roof: {
     name:'Maya', photo:'p2',
     invite:'Zoe, Ben and I are bringing pizza up to the roof. Got a song for the playlist?',
-    line:'I’ll bring my favorite track.',
-    response:'You get the first song. I’ll wait by the stairs with the speaker.',
+    line:'I’m in. Can I add a song?',
+    response:'You get the first pick. I’ll be by the stairs with the speaker.',
     solo:'Of course! Zoe’s new too. Meet me downstairs at 5:55 and we’ll head up together.'
   },
   tennis: {
     name:'Ben', photo:'p1',
     invite:'Maya and Kai are in. We need a fourth for doubles. My serve still hits the net half the time.',
-    line:'I’m rusty. Can I borrow a racket?',
+    line:'Count me in. Got a spare racket?',
     response:'I’ve got a spare. You and me against Maya and Kai?',
     solo:'Yes, let’s be partners. I’ll be by the gate five minutes early, carrying two rackets.'
   },
@@ -99,7 +99,7 @@ function preview(key, focus = false) {
   }
   if (state !== 'yes') option(plan.line, () => respond('yes'), true);
   if (!state) option('Can I come solo?', () => respond('solo'));
-  if (state === 'yes') option('Leave this hangout', () => respond(null));
+  if (state === 'yes') option('Leave this event', () => respond(null));
   if (focus) replies.querySelector('button').focus({preventScroll:true});
   dialog.scrollTop = focus ? dialog.scrollHeight : 0;
 }

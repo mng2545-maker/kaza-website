@@ -1,4 +1,4 @@
-import {plans, attending, respondToPlan} from './plans.js?v=28';
+import {plans, attending, respondToPlan} from './plans.js?v=29';
 
 const guests = {
   1:['Ben','Tennis after work. Always happy to lend a racket.'],

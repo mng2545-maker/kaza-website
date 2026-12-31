@@ -120,14 +120,14 @@
 .lobby .intro{max-width:21em}
 @media(max-width:800px) and (min-height:520px), (max-width:539px){
  .lobby .welcome h1{font-size:min(9.3vw,6svh);margin:.21em auto .44em}
- .lobby .welcome h1 span:last-child{display:inline-block}
- .lobby .welcome h1 br{display:block}
- .lobby .welcome h1 span+br+span{margin:0}
+ .lobby .welcome h1 span:last-child{display:table;margin-inline:auto}
+ .lobby .welcome h1 br{display:none}
+ .lobby .welcome h1 span+br+span{margin-left:0}
  .lobby .welcome{top:calc(var(--line) + 3%)}
  .lobby .intro{max-width:24em}
  .lobby .hero-actions{margin-top:15px}
 }
-@media(max-height:720px) and (max-width:800px) and (min-height:520px){
+@media(max-height:780px) and (max-width:800px) and (min-height:520px){
  .lobby .welcome h1{font-size:min(8.4vw,5.5svh)}
  .lobby .welcome{top:calc(var(--line) + 2%)}
  .lobby .hero-actions{margin-top:10px}

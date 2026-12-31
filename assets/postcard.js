@@ -22,11 +22,11 @@ function update() {
   form.querySelector('#msg').textContent = '';
   form.querySelector('.preview-note').textContent = hosting
     ? 'Send your idea and email to Kaza for review. We’ll use them to follow up.'
-    : 'Join to receive Kaza launch emails. Only your email is required.';
+    : 'Only your email is required for launch updates.';
   const [image, note] = hosting ? hosts[hostIndex()] : samples[plan.selectedIndex];
   intro.textContent = hosting
-    ? 'What would your brand host in Chicago? Tell us how you’d welcome someone coming alone.'
-    : 'Get an email when Kaza opens. Chicago goes first in 2027, and you can join from anywhere.';
+    ? 'Tell us about your business and the event you’d like to host in Chicago.'
+    : 'We’ll email you when Kaza launches in Chicago in 2027. You can join the waitlist from any city.';
   if (caption.textContent !== note) {
     caption.textContent = note;
     photo.src = 'assets/' + image + '.webp';
@@ -77,7 +77,7 @@ form.addEventListener('submit',async event=>{
       body:JSON.stringify(body),signal:controller.signal});
     if(!response.ok || (await response.json()).saved!==true) throw Error();
     proof.querySelector('h2').textContent=partner?'Idea received!':'You’re on the list.';
-    proof.querySelector('p').textContent=partner?'Thanks for sharing your idea. The Kaza team will review it before any event is listed.':'We’ll email you when Kaza opens. In the meantime, try a roommate introduction or meet the people coming to dinner.';
+    proof.querySelector('p').textContent=partner?'We’ll review your event idea and follow up by email.':'We’ll email you when the app launches. Until then, you can try the demo.';
     form.hidden=true;
     proof.hidden=false;
     proof.focus();

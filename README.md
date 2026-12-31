@@ -6,9 +6,9 @@ The company website for Kaza, an app for finding roommates and meeting people th
 
 **Read this before every change and again before you finish, and update it each time.** Pull the latest version first, because someone else may be editing too.
 
-_Last updated: December 30, 2026_
+_Last updated: December 31, 2026_
 
-**Live site:** https://mng2545-maker.github.io/kaza-website/
+The live site runs on Sites at https://kazaconnect.com/ and https://www.kazaconnect.com/. Both domains share one private waitlist.
 
 **Chicago 2027 website preview**
 
@@ -16,7 +16,7 @@ _Last updated: December 30, 2026_
 
 The preview still uses the existing URL and branch name `stl-2027-preview` to preserve shared links. Chicago is the first city. Anyone can join the waitlist. Keep changes to this website separate from the native app and GitHub Pages on `main`.
 
-Scroll through the Kaza mark on the homepage or use Open Kaza. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
+Scroll through the Kaza mark on the homepage or select Try the app. The Mission page has sample introductions that link to the roommate and event demos. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
 
 - Try `app.html#roommates`. Compare schedules and rent, swipe or use Yes and Pass. Zoe is a mutual match with the default sample. Use `app.html#profile` to try different answers. The example ranks three profiles by agreements on household habits, rent range, move month and scenarios. It never uses names, schools or job titles.
 - Try `app.html#city`. Each pin opens a Kaza or partner plan. Tap a guest to see their sample introduction. RSVP and cancel within the demo. The homepage's invitations reflect its own map selections. No live locations or user event posting.

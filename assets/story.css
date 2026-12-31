@@ -22,12 +22,13 @@
 /* The dinner photo continues the crop used in the page transition. */
 html:has(.mission-page){--scene:url(dinner.webp);--focal:50%}
 .court{padding-bottom:5svh;text-align:center}
-.court::before{background:linear-gradient(#080f20b0,transparent 23%,transparent 37%,#0a1220c2)}
+.court::before{background:linear-gradient(#080f20b0,transparent 23%,transparent 32%,#0a1220dc)}
 .court img{object-position:50% 35%}
 .court h1{font-size:min(12.2vw,231px);line-height:1}
 .court span{position:relative;white-space:nowrap}
 .court .pencil{width:98%;bottom:-.06em;left:0;stroke-width:6}
-.court .read-on{margin-top:clamp(22px,3.5vw,62px);font-size:clamp(16px,1.35vw,22px)}
+.court .mission-line{font-size:clamp(18px,1.62vw,29px);line-height:1.35;max-width:34em;margin:clamp(26px,3vw,48px) auto 0;text-wrap:balance}
+.court .read-on{margin-top:clamp(16px,2vw,32px);font-size:clamp(16px,1.35vw,22px)}
 .invitation{position:relative;margin:auto;max-width:2200px;padding:var(--space) var(--gutter);text-align:center}
 .invitation h2{font-size:clamp(46px,6.8vw,126px);max-width:11em;margin:0 auto .48em;text-wrap:balance}
 .invitation p{max-width:32em;margin:1em auto 0;font-size:clamp(18px,1.65vw,30px);line-height:1.42;text-wrap:pretty}
@@ -73,7 +74,8 @@ html:has(.mission-page){--scene:url(dinner.webp);--focal:50%}
  .court h1{font-size:21vw;line-height:.91}
  .court h1 span{display:block;width:fit-content;margin:auto}
  .court .pencil{bottom:-.16em}
- .court .read-on{margin-top:42px}
+ .court .mission-line{margin-top:32px}
+ .court .read-on{margin-top:18px}
 }
 @media (max-width:680px){
  .horizon{padding-top:max(48px,12vw)}

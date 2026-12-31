@@ -3,7 +3,7 @@ const section = document.querySelector('#profile');
 section.innerHTML = `
   <div class="pw-intro">
     <h2>What’s your<br>routine?</h2>
-    <p>Early shifts? Friends over on weekends? Try a few answers, then see which roommate comes up first.</p>
+    <p>Try changing your rent budget or bedtime. See how that changes the order of your roommate suggestions.</p>
     <div class="pw-postscript" aria-hidden="true">
       <img src="assets/arch-friends.webp" alt=""><span>See you Sunday!</span>
     </div>
@@ -18,14 +18,14 @@ const topics = [
   ['week','When are you usually free?', ['After work','Weekends','It varies']],
   ['work','Where do you work most days?', ['Office','Hybrid','Remote']],
   ['bedtime','When do you turn in?', ['10 pm','Midnight','1 am']],
-  ['dishes','When do you wash up?', ['Right away','Same night','Next day']],
+  ['dishes','When do you do the dishes?', ['Right away','Same night','Next day']],
   ['guests','How often do you have people over?', ['Rarely','Weekends','Most days']],
   ['budget','What’s your monthly rent limit?', ['$900','$1,100','$1,300']],
   ['move','When would you move in?', ['June','August','Flexible']]
 ];
 const scenarios = [
   ['visitor','Your roommate’s guest has stayed five nights in a row. What do you do?', ['Talk privately','Set a limit','Fine with me']],
-  ['sink','Last time someone else left dishes for three days, what did you do?', ['Ask directly','Wash them','Wait']],
+  ['sink','Your roommate’s dishes have been in the sink for three days. What do you do?', ['Ask directly','Wash them','Wait']],
   ['noise','Friends are over at midnight. You have an early shift. What’s your move?', ['Ask for quiet','Join in','Earplugs']]
 ];
 const questions = {
@@ -60,7 +60,7 @@ function start() {
     ${action('chat','<span>Talk it through<small>Write a reply or try a sample answer.</small></span>', 'pw-route')}
     ${action('tap','<span>Quick taps<small>Choose from a few suggestions.</small></span>', 'pw-route')}`;
 }
-const modeNote = () => answers.roommates ? 'We’ll ask about rent and routines after your interests.' : 'Leave this off to meet people for plans only.';
+const modeNote = () => answers.roommates ? 'We’ll ask about rent and routines after your interests.' : 'Leave this off if you only want to go to events.';
 function identity() {
   return `<div class="pw-person">${photo()}${input('name','First name','Alex',24,true)}</div>
     ${action('sample',answers.sample ? 'Remove LinkedIn sample' : 'Try a LinkedIn sample','pw-text')}
@@ -86,7 +86,7 @@ function privateQuestion() {
       `<option value="${key}" ${answers.question === key ? 'selected' : ''}>${question}</option>`).join('')}</select></label>`;
 }
 function buildPages() {
-  pages = [['Let’s introduce you.', start],['What should we call you?', identity]];
+  pages = [['Set up a sample profile', start],['What should we call you?', identity]];
   if (chat) {
     topics.slice(0,answers.roommates ? 8 : 2).forEach((_,i) =>
       pages.push(['Chat with Kaza', () => promptChat(i)]));
@@ -112,7 +112,7 @@ function summary() {
   const home = answers.roommates && (!approved || view === 'roommate');
   const views = approved && answers.roommates ? `<div class="pw-options" role="group" aria-label="Profile view">
     ${['friend','roommate'].map(id => `<button type="button" data-action="${id}" aria-pressed="${id === view}">${id === 'friend' ? 'Guest view' : 'Roommate view'}</button>`).join('')}</div>` : '';
-  const context = !approved ? 'Review both sections before approving.' : home ? 'Only people looking for a roommate see the household details.' : 'Guests see your interests and free time.';
+  const context = !approved ? 'Check your answers before you preview your profile.' : home ? 'Only people looking for a roommate see the household details.' : 'Guests see your interests and free time.';
   const fields = topics.map(([key],i) => [labels[i],answers[key]]);
   const personal = [['Job',answers.job],['School',answers.school]].filter(([,value]) => value);
   return `${views}
@@ -123,7 +123,7 @@ function summary() {
       ${rows([...fields.slice(2),['Five nights over',answers.visitor],['Dishes left out',answers.sink],['Midnight noise',answers.noise]])}
       ${answers.question ? `<p>After matching · ${questions[answers.question]}</p>` : ''}` : ''}
     ${!approved && personal.length ? '<h4>Private draft only</h4>' + rows(personal) : ''}
-    ${approved ? `<p>${home ? 'Compare your routine with someone else’s.' : 'Try a plan with the group.'}</p>
+    ${approved ? `<p>${home ? 'Compare your routine with someone else’s.' : 'See what’s happening in Chicago.'}</p>
       ${home ? '<a href="#roommates">Compare with a sample roommate →</a>' : invitation()}
       ${action('mode',answers.roommates ? 'Turn off roommate view' : 'Set up roommate view','pw-text')}` : ''}`;
 }
