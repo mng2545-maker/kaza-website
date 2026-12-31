@@ -1,4 +1,4 @@
-import {plans,selectPlan} from './plans.js?v=33';
+import {plans,selectPlan} from './plans.js?v=40';
 // Fictional, local-only profiles. No addresses, social accounts or messages leave the demo.
 const screen = document.querySelector('.phone .matching');
 const sample = {
