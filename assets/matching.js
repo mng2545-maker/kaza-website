@@ -312,6 +312,7 @@ screen.addEventListener('click', event => {
   if(action==='photo') return turnPhoto(person);
   if(action==='meet'){
     selectPlan(details[person.name].event);
+    document.dispatchEvent(new Event('kaza:open-map'));
     document.getElementById('city').click();
     const target=document.querySelector('.plan-pin[aria-pressed=true]');
     target?.focus({preventScroll:true});

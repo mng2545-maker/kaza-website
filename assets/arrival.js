@@ -69,7 +69,7 @@ const invites = {
     invite:'We have a table for six and a couple of seats left. Ben’s already picked out three appetizers.',
     line:'Save me a seat. I’m in!',
     response:'Done. Ask for Zoe’s table when you get here. We’ll be by the window.',
-    solo:'Please do! I’ll meet you out front. Ben and Kai are coming on their own too.'
+    solo:'Please do! I’ll meet you out front. Ben and Maya are coming on their own too.'
   }
 };
 const dialog = document.querySelector('.invite-preview');

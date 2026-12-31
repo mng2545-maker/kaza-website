@@ -40,7 +40,7 @@ document.querySelector('.studio').innerHTML = `
   const spacer=document.createElement('div');
   spacer.className='demo-space';
   function move(parent,before){
-    const scrollers=[...phone.querySelectorAll('.rm-scroll,.guest-sheet')];
+    const scrollers=[...phone.querySelectorAll('.rm-scroll,.guest-sheet,.ev-explore,.ev-scroll')];
     const tops=scrollers.map(el=>el.scrollTop);
     parent.insertBefore(phone,before);
     scrollers.forEach((el,i)=>el.scrollTop=tops[i]);
