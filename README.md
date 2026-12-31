@@ -8,7 +8,9 @@ The company website for Kaza, a social app for people moving to a new city.
 
 _Last updated: December 31, 2026_
 
-**Live site:** https://mng2545-maker.github.io/kaza-website/
+**Which branch is the website?** As of December 31, 2026, the current Kaza site (swiping plus events) lives on the [`stl-2027-preview` branch](https://github.com/mng2545-maker/kaza-website/tree/stl-2027-preview), and its README says kazaconnect.com is published from there through Sites. Make website changes on that branch. The new events map is in [PR #3](https://github.com/mng2545-maker/kaza-website/pull/3).
+
+`main` holds the earlier New York version, published by GitHub Pages at https://mng2545-maker.github.io/kaza-website/. The checklists below describe that older version.
 
 **Done and live**
 
@@ -33,7 +35,7 @@ _Last updated: December 31, 2026_
 - [ ] Choose a sign-up service for the Join form (it currently saves nothing)
 - [ ] Send the link to the internship application form
 - [ ] Check the Partners page, the mission wording, the safety rules and the company roadmap on the About page
-- [ ] Buy the domain and connect it under Settings > Pages
+- [x] Domain bought: kazaconnect.com
 - [ ] Choose a contact email, so a privacy notice can be added
 - [ ] Choose the final logo lettering (the bolder version is in use)
 - [ ] Decide whether to add the founders (left out for now)
