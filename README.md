@@ -12,6 +12,7 @@ _Last updated: December 31, 2026_
 
 **Done and live**
 
+- [x] Dec 31: the home page opens on the white Kaza crest and name on solid navy. Scroll through the crest, tap it or press Enter to reach the site. [PR #1](https://github.com/mng2545-maker/kaza-website/pull/1)
 - [x] Six pages: Home, The app, Mission, About, Partners and Join
 - [x] Dec 29: real photos of people on every page, replacing the drawings and 3D pictures
 - [x] Dec 29: the roadmap now ends on a dark New York map with people on it, like the LinkedIn banner
@@ -24,7 +25,6 @@ _Last updated: December 31, 2026_
 
 **In progress**
 
-- [ ] Review the Dec 31 homepage intro on `design/navy-logo-reveal`. The opening shows only the white Kaza crest and name on navy. Scroll through the crest or select it to reach the existing home page. Move this entry to Done and live after the merge.
 - [ ] Internships page: built on the `internships` branch, not live. It needs an application form that saves what people send (`APPLY_FORM` in `assets/site.js` on that branch). It still uses the drawings.
 
 **Waiting on Michelle**
