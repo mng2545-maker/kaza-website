@@ -2,7 +2,7 @@
 <html lang="en" id="top"><head><meta charset="utf-8">
 <title>Join | Kaza</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Join the Kaza waitlist for roommates and plans. Chicago launches first in 2027. Brands can propose an event.">
+<meta name="description" content="Join the Kaza waitlist for roommates and events, or just for events. Brands can propose an event.">
 <meta name="theme-color" content="#141f31">
 <link rel="icon" href="assets/icon.svg?v=28" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,6 +20,7 @@
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
 <a href="app.html">The app</a>
+<a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
@@ -28,6 +29,7 @@
 <details class="menu"><summary>Menu</summary><div>
 <a href="index.html">Home</a>
 <a href="app.html">The app</a>
+<a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
@@ -38,7 +40,7 @@
 <main id="content" tabindex="-1">
 <section class="letterbox"><div class="post-title">
 <h1>Count<br> me in.</h1>
-<p>We’ll email you when Kaza launches in Chicago in 2027. You can join the waitlist from any city.</p>
+<p>For interns and new full-time hires. We’ll email you when Kaza launches in 2027.</p>
 <figure class="snapshots" aria-hidden="true">
   <div><img src="assets/station.webp" alt=""></div>
   <figcaption>Coffee at ten?</figcaption>
@@ -53,7 +55,7 @@
   <path d="M8 8h104v128H8z"/>
   <g fill="#779bcb">
     <path d="M12 12h96v90H12z"/>
-    <text x="60" y="126" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="18">CHICAGO</text>
+    <text x="60" y="126" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="18">NEW CITY</text>
   </g>
   <circle cx="76" cy="61" r="18" fill="#ffffff"/>
   <path d="M12 91V64h10v7h6V54h3v-4h5v4h3v23h6v-6h8v11h7V70h8v10h6V66h9v12h8V59h5v-6h4v6h8v32z"/>
@@ -65,7 +67,7 @@
   <circle cx="43" cy="43" r="40"/><circle cx="43" cy="43" r="36" stroke-width="1"/>
   <path d="M12 31h62M12 55h62M91 21q16-8 40 0t42 0M91 35q16-8 40 0t42 0M91 49q16-8 40 0t42 0M91 63q16-8 40 0t42 0"/>
   <g fill="currentColor" stroke="none" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="700" letter-spacing="1">
-    <text x="43" y="26" font-size="13">KAZA</text><text x="43" y="50" font-size="19">2027</text><text x="43" y="68" font-size="11">CHI</text>
+    <text x="43" y="26" font-size="13">KAZA</text><text x="43" y="50" font-size="19">2027</text><text x="43" y="68" font-size="11">USA</text>
   </g>
 </svg>
 </div>
@@ -78,9 +80,9 @@
 </div></fieldset>
 <div class="f"><label for="name">First name</label><input id="name" maxlength="60" placeholder="Alex" autocomplete="given-name"></div>
 <div class="f"><label for="email">Email (required)</label><input id="email" maxlength="254" placeholder="alex@example.com" required type="email" autocomplete="email" aria-describedby="msg"></div>
-<div class="f" data-for="user"><label for="city">City</label><input id="city" maxlength="80" placeholder="Where are you headed?" ></div>
-<div class="f" data-for="user"><label for="want">Interested in</label><select id="want"><option value="both">Roommates and plans</option><option value="roommates">Finding a roommate</option><option value="plans">Going to events</option></select></div>
-<div class="f" data-for="partner" hidden><label for="note" id="nl">What would you like to host? (required)</label><textarea id="note" aria-describedby="msg" maxlength="1000" rows="4" placeholder="A Sunday book swap at our shop…"></textarea></div>
+<div class="f" data-for="user"><label for="city">Which city are you moving to?</label><input id="city" maxlength="80" placeholder="Chicago, New York, Seattle…"></div>
+<div class="f" data-for="user"><label for="want">Interested in</label><select id="want"><option value="both">A roommate and events</option><option value="roommates">Finding a roommate</option><option value="plans">Just going to events</option></select></div>
+<div class="f" data-for="partner" hidden><label for="note" id="nl">What would you host, and in which city? (required)</label><textarea id="note" aria-describedby="msg" maxlength="1000" rows="4" placeholder="A Sunday book swap at our shop in Austin…"></textarea></div>
 <p class="signoff" aria-hidden="true" hidden><span>See you there,</span> <b></b></p>
 <div class="dispatch">
 <button class="btn" id="send">Join the waitlist</button>
@@ -88,7 +90,7 @@
 </div>
 <p id="msg" role="status" aria-atomic="true"></p>
 <a class="data-link" href="#privacy">How we use your information</a></form><div id="proof" hidden tabindex="-1"><h2 class="salute"></h2><p></p>
-<div class="mail-print" aria-hidden="true"><img alt="" src="assets/station.webp"><span>See you in Chicago</span></div><a class="btn" href="app.html">Explore Kaza</a></div></div></section>
+<div class="mail-print" aria-hidden="true"><img alt="" src="assets/station.webp"><span>See you there</span></div><a class="btn" href="app.html">Explore Kaza</a></div></div></section>
 <section class="privacy-help" id="privacy" tabindex="-1" aria-labelledby="privacy-title">
 <div><h2 id="privacy-title">Privacy &amp;<br>accessibility</h2>
 <p>Only the forms on this page send your answers to Kaza. The app demo runs in your browser. Its matches, messages and RSVPs are fictional.</p>
@@ -99,7 +101,8 @@
 <p>For event proposals we keep your email, first name if supplied, idea and submission time to review your proposal and follow up. Please leave out personal details about guests.</p></details>
 <details><summary>Who can see my information?</summary>
 <p>Kaza stores form entries in a private database on our hosting platform. People with authorized database access and our hosting providers can process this information. Your entry does not appear on the website.</p>
-<p>Our hosting providers may process technical information such as IP addresses to deliver and protect the site. This site doesn’t use advertising trackers.</p></details>
+<p>Our hosting providers may process technical information such as IP addresses to deliver and protect the site. This site doesn’t use advertising trackers.</p>
+<p>The events map loads its background from OpenFreeMap, which receives your IP address when the map appears. Your form entries are not sent to it.</p></details>
 <details><summary>How can I leave the waitlist?</summary>
 <p>Choose “Remove me from the waitlist” below and enter the email you used. Entries stay on file until removed. Requests need manual review and we may need to verify your email first.</p></details>
 <details id="help"><summary>Request help or removal</summary>
@@ -120,6 +123,7 @@
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Footer">
 <a href="app.html">The app</a>
+<a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
@@ -127,9 +131,9 @@
 <a href="join.html" aria-current="page">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<small><span>Chicago · 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
+<small><span>Launching 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
 <script src="assets/site.js?v=39"></script>
 <script src="assets/rooms.js?v=35"></script>
-<script type="module" src="assets/postcard.js?v=35"></script>
+<script type="module" src="assets/postcard.js?v=40"></script>
 </body></html>

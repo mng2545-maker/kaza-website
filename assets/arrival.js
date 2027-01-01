@@ -1,4 +1,4 @@
-import {plans,selectPlan,attending,respondToPlan} from './plans.js?v=33';
+import {plans,selectPlan,attending,respondToPlan} from './plans.js?v=40';
 // The photos move on request, never on a timer.
 const hero = document.querySelector('.hangout');
 const frames = [...hero.querySelectorAll('.reel img')];
@@ -130,7 +130,7 @@ printButtons.forEach(button => button.addEventListener('click', () => {
   dialog.querySelector('#invite-title').textContent = button.querySelector('strong').textContent;
   dialog.querySelector('.where').textContent = 'Friday · ' + button.querySelector('span').textContent;
   dialog.querySelector('.host img').src = 'assets/' + plan.photo + '.webp';
-  dialog.querySelector('.host strong').textContent = plan.name + (key === 'dinner' ? ' · Partner host' : ' · Kaza host');
+  dialog.querySelector('.host strong').textContent = plan.name + (key === 'dinner' ? ' · Brand × Kaza' : ' · Kaza host');
   dialog.querySelector('.host p').textContent = plan.invite;
   const faces=plans[now].guests.map(id=>{
     const img=document.createElement('img');

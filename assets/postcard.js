@@ -28,8 +28,8 @@ function update() {
     : 'Only your email is required for launch updates.';
   const [image, note] = hosting ? hosts[hostIndex()] : samples[plan.selectedIndex];
   intro.textContent = hosting
-    ? 'Tell us about your business and the event you’d like to host in Chicago.'
-    : 'We’ll email you when Kaza launches in Chicago in 2027. You can join the waitlist from any city.';
+    ? 'Tell us about your business and the event you’d like to host, and where.'
+    : 'For interns and new full-time hires. We’ll email you when Kaza launches in 2027.';
   if (caption.textContent !== note) {
     caption.textContent = note;
     photo.src = 'assets/' + image + '.webp';
@@ -38,6 +38,10 @@ function update() {
     }
   }
 }
+// Links from the events map fill in the city and what the visitor wants.
+const asked = new URLSearchParams(location.search);
+if (['both','roommates','plans'].includes(asked.get('want'))) plan.value = asked.get('want');
+if (asked.get('city')) form.querySelector('#city').value = asked.get('city').slice(0,80);
 form.addEventListener('change',update);
 form.querySelector('#note').addEventListener('input',event=>{
   if(event.target.value.trim() && event.target.hasAttribute('aria-invalid')){
@@ -90,7 +94,7 @@ form.addEventListener('submit',async event=>{
     proof.querySelector('h2').textContent=partner?'Idea received!':'You’re on the list.';
     proof.querySelector('p').textContent=partner?'We’ll review your event idea and follow up by email.':'We’ll email you when the app launches. Until then, you can try the demo.';
     proof.querySelector(".mail-print img").src=photo.src;
-    proof.querySelector(".mail-print span").textContent=partner?"Thanks for the idea!":"See you in Chicago";
+    proof.querySelector(".mail-print span").textContent=partner?"Thanks for the idea!":"See you there";
     const next=proof.querySelector("a");
     next.href=partner?"partners.html#idea":plan.value==="plans"?"app.html#city":"app.html#roommates";
     next.textContent=partner?"More hosting ideas":plan.value==="plans"?"Explore sample events":"Try roommate matching";

@@ -1,4 +1,4 @@
-import {plans, guests, attending, respondToPlan, selectPlan} from './plans.js?v=33';
+import {plans, guests, attending, respondToPlan, selectPlan} from './plans.js?v=40';
 
 // Each introduction belongs to one Friday plan. Only the shared RSVP changes
 // other parts of the website. A reload clears the whole sample conversation.

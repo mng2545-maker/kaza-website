@@ -1,4 +1,4 @@
-import {plans,guests,selectPlan} from './plans.js?v=33';
+import {plans,guests,selectPlan} from './plans.js?v=40';
 
 const section = document.querySelector('.guestbook');
 const album = section.querySelector('.album');
