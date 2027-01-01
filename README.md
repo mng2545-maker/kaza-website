@@ -15,9 +15,9 @@ kazaconnect.com is published through Sites from this branch (`stl-2027-preview`)
 - [x] Home headline: "New city. No strangers. Join the club."
 - [x] One zoom on the home page: the navy crest opening. The second zoom through the door is gone.
 - [x] The home page is short: the headline with a short "What is Kaza?" and "How Kaza works" on white. No video is shown there. The door picture is off the home page.
+- [x] The Events page and its menu link are removed, at Michelle's request (Dec 31). With it went the United States events map, Friday in Chicago, the guest list and the Saturday city guide. Events are still explained on the home page and the app demo, and people can still sign up just for events. To bring the page back, restore it from the commit before its removal.
 - [x] "Home" is in the top menu on every page. It opens `index.html#home`, the headline screen, without the logo cover.
 - [x] "See Kaza in real life" (on the first screen and under How Kaza works) sends out a little blue bear: he waves "follow me", walks through the door in the Kaza mark, and the app page opens and plays a 44-second video with no sound (one sample move from Austin to Chicago). Skip, Escape or a click jumps ahead. With reduced motion, or without scripts, the button is a plain link. The app page starts with the video, then the "Could we live together?" demo.
-- [x] Friday in Chicago, the guest list and the Saturday city guide moved to the Events page. The second copy of the demo and the map on the home page were removed.
 - [x] The "Join the club. We're launching in 2027" block at the bottom of the home page was removed.
 - [ ] Before or right after publishing, play the video on an iPhone. Safari only plays it if the host can send part of a file. `server/worker.mjs` does this; it has not been tried on the real hosting.
 - [x] The rooftop photo is off every page. Other photos took its place.
@@ -26,28 +26,17 @@ kazaconnect.com is published through Sites from this branch (`stl-2027-preview`)
 - [x] Swiping is with everyone on the app headed to your city, not only people near you. Events are where matches (and new friends) can meet in person, including people who match, live in the same area and attend the same event.
 - [x] The waitlist and the proposal are now two separate screens with different designs: `join.html` asks one question at a time and fills in a ticket; `propose.html` is a single-page proposal builder with a preview of the event.
 - [ ] The waitlist asks only where you are moving. Events before a move also need the city you live in now.
-- [x] Interactive United States events map on the new Events page, with 26 sample events in 12 cities
 - [x] No launch city. Kaza and Brand × Kaza events are planned city by city. Chicago stays as the worked example in the demos.
 - [x] No interest communities or short videos. The friend map appears only as "Coming soon" on the How Kaza works map.
 - [x] The waitlist asks which city you are moving to, and offers events only
 - [ ] Publish to kazaconnect.com (steps below)
-- [ ] After publishing, check that the map shows streets when zoomed in. It could not be tested against the real map service before publishing.
 
 **Publish**
 
 1. Merge the open pull request into `stl-2027-preview`, then pull.
 2. Run `node server/test.mjs`, then `node server/build.mjs /tmp/kaza-output`.
 3. Deploy that output through the existing Chicago Sites project, keeping its project ID and the `"d1":"DB"` binding. There are no new database migrations.
-4. On kazaconnect.com, open Events, choose a city, zoom in and tap a pin. Then send one test sign-up with your own email.
-
-**The events map**
-
-- `assets/events-data.js` holds the cities and events. **Every event is a sample.** Do not remove the sample labels until real events replace them.
-- `assets/events-map.js` and `assets/events-map.css` are the map, city buttons, list and pop-ups. `assets/flow.css` is the idea map.
-- The map library is [MapLibre GL JS](https://maplibre.org/) 6.23.1, kept in `assets/maplibre-*` with its license. To update it, copy the new files in and rename `.mjs` to `.js`.
-- Map backgrounds come from [OpenFreeMap](https://openfreemap.org/): free, no key, commercial use allowed, no uptime guarantee. If it cannot be reached, the map draws state outlines from `assets/us-states.js`.
-- `server/worker.mjs` lets the browser contact `tiles.openfreemap.org`. Without that line the map stays on state outlines.
-- Google Maps was considered. It needs a Google Cloud billing account and an API key, with 10,000 free map loads a month and then about $7 per 1,000 (checked Dec 31, 2026).
+4. On kazaconnect.com, click "See Kaza in real life" and check the video plays. Then send one test sign-up with your own email.
 
 **Dec 31 homepage release**
 
@@ -66,7 +55,7 @@ The preview still uses the existing URL and branch name `stl-2027-preview` to pr
 Open The app for the video and the "Could we live together?" demo. The Mission page has sample introductions and replies that link to the roommate and event demos. The skyline switch on About also changes each neighborhood’s itinerary. Join fills in a ticket as you answer and stamps it only when the server confirms the signup. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
 
 - Try `app.html#roommates`. Tap a photo to see more, compare routines, then swipe or use Yes and Pass. Zoe is a mutual match with the default sample. Choose replies, open the proposed plan and return to the same conversation from Chats. Expand demo keeps the same state and Escape closes it. Use `app.html#profile` to try different answers. The example ranks three profiles by agreements on household habits, rent range, move month and scenarios. It never uses names, schools or job titles.
-- Try `app.html#city`. Each pin opens a Kaza or Brand × Kaza plan. Select a photo pin or swipe between plans. List shows the schedule by time. Open the event photo for details. Tap a guest to try a conversation and arrange to walk in together. Only one meetup is active per event. Removing a meetup keeps the RSVP. Canceling the RSVP clears the meetup. All chats stay in the page until reload. On the Events page the invitations and the guest prints share the same Friday plan. Open an invite, choose Meet the group, then select a portrait and try Say hi. The guestbook has a short fictional exchange for each person. Switching events preserves the page’s sample RSVPs. No live locations or user event posting.
+- Try `app.html#city`. Each pin opens a Kaza or Brand × Kaza plan. Select a photo pin or swipe between plans. List shows the schedule by time. Open the event photo for details. Tap a guest to try a conversation and arrange to walk in together. Only one meetup is active per event. Removing a meetup keeps the RSVP. Canceling the RSVP clears the meetup. All chats stay in the page until reload. All chats and RSVPs are samples. No live locations or user event posting.
 - Partner proposals open `propose.html` and the three event examples use `#partner-1` through `#partner-3`. Changing a sample ticket’s group size pre-fills the proposal via the seats parameter. Old `join.html#partner` links forward there. Proposals require manual review. Submitting does not publish events.
 
 **Waitlist and hosting**
@@ -75,15 +64,15 @@ The Join and proposal pages send only the form fields to the same-origin `POST /
 
 Every footer links to `join.html#privacy`. The private `requests` table receives email, topic and time via `POST /api/request`. Assign an owner to check it regularly. These are requests for human follow-up, with no automatic email, unsubscribe or deletion. Verify control of the address before disclosing data or removing someone. Document the outcome privately. Treat all form values as untrusted text when exporting, especially in spreadsheets.
 
-Before each release, check all eight pages at narrow phone and desktop widths. Tab through the opening and the home page in both directions. Check Escape in the menu and invitation, the bear walk and its Skip button, Back after it, the video, the event map, both profile paths and form errors. Repeat with reduced motion, large text and screen readers. Use isolated test data for the forms. Automated checks alone cannot establish WCAG conformance.
+Before each release, check all seven pages at narrow phone and desktop widths. Tab through the opening and the home page in both directions. Check Escape in the menu and invitation, the bear walk and its Skip button, Back after it, the video, the event map, both profile paths and form errors. Repeat with reduced motion, large text and screen readers. Use isolated test data for the forms. Automated checks alone cannot establish WCAG conformance.
 
-Run `node server/test.mjs` with Node 24 for local in-memory storage tests. Run `node server/build.mjs /tmp/kaza-output` for a standalone Worker and ordered SQL migrations. Deploy with Sites using a Worker manifest with the same project ID and `"d1":"DB"`. Keep applied migrations intact. A static HTML server can display the eight pages but cannot collect signups. Both forms report an error if storage is unavailable.
+Run `node server/test.mjs` with Node 24 for local in-memory storage tests. Run `node server/build.mjs /tmp/kaza-output` for a standalone Worker and ordered SQL migrations. Deploy with Sites using a Worker manifest with the same project ID and `"d1":"DB"`. Keep applied migrations intact. A static HTML server can display the seven pages but cannot collect signups. Both forms report an error if storage is unavailable.
 
-**Logo palette and city guide**
+**Logo palette**
 
-Headlines use DM Sans with handwritten Caveat notes. The website uses navy `#141F31` and white `#FFFFFF` based on the supplied Kaza logo. Shared CSS colors live in `assets/site.css`. The city scenes, metal key, and app illustrations use lighter blue and silver shades. Photography keeps its natural colors.
+Headlines use DM Sans with handwritten Caveat notes. The website uses navy `#141F31` and white `#FFFFFF` based on the supplied Kaza logo. Shared CSS colors live in `assets/site.css`. Illustrations use lighter blue and silver shades. Photography keeps its natural colors.
 
-The City guide footer links open `events.html#city-guide`. Three illustrated Saturday plans support swiping, keyboard controls and copying the invitation text. Clipboard access requires a secure context. If access fails, the text is selected for manual copying. Page-end photos expand during navigation in supported browsers.
+Photos on the app page expand during navigation in supported browsers.
 
 **Previously live on main**
 
@@ -118,13 +107,12 @@ From the website directory run `python3 -m http.server 3000 --bind 127.0.0.1` an
 
 ## What is where
 
-- `index.html`, `app.html`, `events.html`, `mission.html`, `about.html`, `partners.html`, `join.html`, `propose.html`: one file per page. The header and footer are repeated in each, so change them in all eight.
+- `index.html`, `app.html`, `mission.html`, `about.html`, `partners.html`, `join.html`, `propose.html`: one file per page. The header and footer are repeated in each, so change them in all seven.
 - `assets/site.css`: colours, layout and transitions. Local fonts and licenses are in `assets/fonts/`.
 - `assets/intro.css` styles the first screen of the home page.
-- `assets/arrival.css` styles the home page header and the Friday prints on the Events page; `assets/arrival.js` runs the sample invitation conversations there. The door and photo reel styles are no longer used.
+- `assets/arrival.css` styles the home page header. Its other styles are no longer used.
 - `assets/threshold.js` zooms through the crest in the opening at the top of the home page, and `assets/threshold.css` lays out the opening. Reduced motion keeps everything in ordinary document flow. Test forward and reverse scrolling, keyboard activation and mobile orientation changes.
 - `assets/studio.js` supplies the interactive phone on the app page.
-- `assets/saturday.css` and `assets/saturday.js` handle the city guide on the Events page. Its drawings are `morning.svg` and `block.svg`.
 - `assets/kaza-life.mp4` and `assets/kaza-life-poster.webp` are the video and its cover picture; `assets/life.css` and `assets/life.js` place it on the app page. To change the video, edit `video/kaza-life.html`, then run `python3 video/render.py` (needs Playwright, ffmpeg and Pillow). The `video/` folder is not part of the website. If the words or scenes change, update the written version under the video in `app.html`.
 - `assets/bear.js` and `assets/bear.css` draw the blue bear and run his walk from the home page to the app page. He is drawn in the script, so there is no picture file. Any link with the class `see-life` starts the walk.
 - `assets/site.js`: mobile navigation and scroll effects.

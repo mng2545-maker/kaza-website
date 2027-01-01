@@ -13,7 +13,7 @@
   const evening=[
     ['Very casual tennis','Ben needs a fourth in Lincoln Park. He’s bringing a spare racket if you’re coming straight from work.','arch-tennis','5 pm','tennis'],
     ['Dinner for six','Zoe asked for the table by the window. She’ll meet you outside if you’re coming on your own.','dinner','7 pm','dinner'],
-    ['Sunset on the roof','Maya is bringing the pizza. Everyone else gets a song on the playlist.','roof','6 pm','roof']
+    ['Sunset on the roof','Maya is bringing the pizza. Everyone else gets a song on the playlist.','street','6 pm','roof']
   ];
   let night=false, current=0;
   function visit(index){
@@ -25,8 +25,8 @@
     panel.querySelector('figcaption').textContent=time;
     panel.querySelector('h3').textContent=title;
     panel.querySelector('p').textContent=text;
-    panel.querySelector('a').href=night?'app.html?event='+link+'#city':'events.html?stop='+link+'#city-guide';
-    panel.querySelector('a').textContent=night?'Meet the group':'See the Saturday guide';
+    panel.querySelector('a').href=night?'app.html?event='+link+'#city':'join.html';
+    panel.querySelector('a').textContent=night?'Meet the group':'Join the waitlist';
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       panel.animate([{opacity:.45,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
     }
