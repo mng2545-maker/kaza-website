@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<defs>
+<path id="top" d="M23 80a57 57 0 0 1 114 0"/>
+<path id="bottom" d="M13 80a67 67 0 0 0 134 0"/>
+</defs>
+<circle cx="80" cy="80" r="78" fill="#b1c8e4"/>
+<g fill="#141f31" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" letter-spacing="3">
+<text><textPath href="#top" startOffset="50%">CHICAGO</textPath></text>
+<text><textPath href="#bottom" startOffset="50%">ILLINOIS</textPath></text>
+<path d="M18 71l2 6 7-1-5 5 5 5-7-1-2 6-2-6-7 1 5-5-5-5 7 1zm124 0 2 6 7-1-5 5 5 5-7-1-2 6-2-6-7 1 5-5-5-5 7 1z"/>
+<circle cx="88" cy="63" r="17" fill="#fff"/>
+<path d="M33 111V90h11V77h7V62h8V48h14v23h6v18h7V75h10v22h5l4-38h10l5 52Z"/>
+<path stroke="#141f31" stroke-width="2" d="M62 48V35m8 13V35m37 25V48m6 12V48"/>
+<path stroke="#b1c8e4" stroke-width="2" fill="none" d="M63 56h6m-6 6h6m-6 6h6m-6 6h6m-6 6h6m-6 6h6m37-19 7 12h-8l10 13h-11l13 15m-4-40-7 12 9 13-11 15"/>
+</g>
+<path stroke="#141f31" stroke-width="3" stroke-linecap="round" d="M32 111h96m-67 7h32m8 0h7"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 422" preserveAspectRatio="none">
+  <defs>
+    <pattern id="lots" width="41" height="32" patternUnits="userSpaceOnUse">
+      <rect width="41" height="32" fill="#fffdfa"/>
+      <path d="M1 1h11v14H1zm13 0h11v14H14zm13 0h13v14H27zM1 17h11v14H1zm13 0h11v14H14zm13 0h13v14H27z" fill="#e1e7eb"/>
+      <path d="M2 2h9v5H2zm26 16h10v12H28z" fill="#d6e0e7"/>
+    </pattern>
+    <pattern id="trees" width="25" height="20" patternUnits="userSpaceOnUse">
+      <rect width="25" height="20" fill="#bbdaca"/>
+      <path d="M6 8h2m9 9h1" stroke="#95c2b0" stroke-width="4" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="waves" width="63" height="53" patternUnits="userSpaceOnUse">
+      <rect width="63" height="53" fill="#9ec8ed"/>
+      <path d="M3 18q4 3 8 0t8 0m21 20q3 3 6 0t6 0" fill="none" stroke="#bdddf6" stroke-width="1.5"/>
+    </pattern>
+    <g id="boat" fill="#fff"><path d="M0 13h15l-3 3H3zM7 0v11H0zm2 4v7h5z"/><path d="M3 19h10" stroke="#679bcf" stroke-linecap="round"/></g>
+    <path id="river" d="M90-10l18 52q18 29 42 38l12 27 17 17 4 22 9 13 2 27q11 20 24 28l20 36 15 13-2 19q-14 18-8 37l3 18q-13 29-22 38l-31 13-25 36M251 282l14-4 25 3 13-6h62"/>
+    <path id="avenues" d="M0 64H330M0 128H319M0 192H345M0 240H327M0 272H331M0 320H356M0 352H332M0 384H340M41 0V422M82 0V422M123 0V422M164 0V422M205 0V422M246 0V422M287 0V422M0 62L268 324M-5 230L229 390M0 366L126 249M0 15L193 191M68 422L253 319"/>
+  </defs>
+  <rect width="420" height="422" fill="url(#lots)"/>
+  <path fill="url(#trees)" d="M2 113h54v57H2zM92 92h19v21H92zM124 225h19v14h-19zM56 273h25v19H56zM195 299h24v19h-24zM85 356h24v23H85zM274 20h51l16 175-21-7-17-47-12-13-13-36zM309 304h35l9 70h-44z"/>
+  <path fill="#a0cbed" d="M7 135q11-14 23 0t21 1q-2 17-13 12t-24 5zM298 82q15 5 12 28t-8-5z"/>
+  <use href="#avenues" fill="none" stroke="#fff" stroke-width="4.5"/>
+  <path d="M108-4l35 65 19 30 9 51 18 46 4 65 32 26-7 66-3 78M0 329h145l26-4 57 5 59-4" fill="none" stroke="#c6d3db" stroke-width="9"/>
+  <path d="M108-4l35 65 19 30 9 51 18 46 4 65 32 26-7 66-3 78M0 329h145l26-4 57 5 59-4" fill="none" stroke="white" stroke-width="6"/>
+  <use href="#river" fill="none" stroke="#fff" stroke-width="13"/>
+  <use href="#river" fill="none" stroke="#88bce6" stroke-width="9"/>
+  <path fill="url(#waves)" stroke="#fff" stroke-width="4" d="M303-5l-1 50 22 27-1 56 16 39-6 18 17 15-6 28 15 24-12 10 43 6-3 6-38-2-17 21 3 30 13 23-1 24 24 24-7 38h69V-5Z"/>
+  <path d="M0 46l153 151 18 42 81 64v44H30M289 0v119l20 57v164h-34v-52h34" stroke="#759bc0" stroke-width="2.6" fill="none" opacity=".65"/>
+  <g stroke="#6f91b6" fill="#fff" stroke-width="1.6">
+    <circle cx="51" cy="96" r="3"/><circle cx="153" cy="197" r="3"/><circle cx="171" cy="239" r="3"/><circle cx="252" cy="347" r="3"/><circle cx="123" cy="347" r="3"/><circle cx="289" cy="64" r="3"/><circle cx="309" cy="192" r="3"/><circle cx="309" cy="288" r="3"/><circle cx="275" cy="320" r="3"/>
+  </g>
+  <use href="#boat" x="370" y="72"/><use href="#boat" x="359" y="316"/>
+  <path d="M12 208h29m82 65h40m39-81h44m10 161h64" stroke="#fff" stroke-width="5"/>
+</svg>

@@ -1,0 +1,194 @@
+/* A small illustrated Chicago. Keep the pins and street art on one layer
+   so a change of plan only moves a single composited surface. */
+.inner .studio .phone .plan-map{
+  --ev-head:34px;--ev-side:15px;--ev-size:14px;
+  padding:0;display:block;overflow:hidden;background:#e2e8ee;
+  font:450 var(--ev-size)/1.38 var(--font);color:var(--navy)
+}
+.inner .studio .demo-view .phone .plan-map{--ev-head:8px;--ev-side:clamp(14px,5vw,22px);--ev-size:16px}
+.plan-map button{border:none;line-height:1.25;font-family:var(--font);font-size:inherit;font-weight:650;color:inherit;background:transparent;cursor:pointer;padding:0}
+.plan-map button:active{scale:.97}
+.plan-map svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.plan-map img{object-fit:cover;flex:none}
+.plan-map h3{font:700 25px/1.06 var(--display);letter-spacing:-.055em}
+.inner .studio .plan-map small{color:var(--steel);font:550 13px/1.35 var(--font)}
+.ev-explore{position:absolute;inset:0;display:grid;grid-template-rows:minmax(244px,1fr) auto;overflow:auto;touch-action:pan-y pinch-zoom;scrollbar-width:none}
+.ev-explore,.ev-scroll,.plan-map .guest-sheet{scrollbar-width:none;overscroll-behavior-x:contain}
+.ev-explore::-webkit-scrollbar,.ev-scroll::-webkit-scrollbar,.plan-map .guest-sheet::-webkit-scrollbar{display:none}
+.demo-view :is(.ev-scroll,.ev-explore,.guest-sheet){overscroll-behavior:contain}
+.plan-map .lakeshore{position:relative;overflow:hidden;margin-bottom:-25px;isolation:isolate;background:#e2e8ee}
+.ev-toolbar{position:absolute;top:var(--ev-head);left:13px;right:13px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:1}
+.ev-toolbar strong,.plan-map .ev-toolbar button{
+  font-size:14px;background:white;padding:8px 12px;border-radius:30px;box-shadow:0 1px 4px #152d4830,0 4px 14px #162a4414
+}
+.ev-toolbar strong{letter-spacing:-.025em}
+.ev-toolbar strong span{font-weight:550}
+.plan-map .ev-toolbar button{pointer-events:auto;display:flex;gap:6px;align-items:center;min-height:38px;position:relative}
+.ev-toolbar button:before{content:"";position:absolute;inset:-3px}
+.ev-toolbar button svg{width:16px}
+.ev-field{position:absolute;inset:calc(var(--ev-head) + 38px) 0 20px}
+.ev-camera{position:absolute;inset:0;transform-origin:center}
+.ev-paper{position:absolute;inset:0;pointer-events:none}
+.ev-paper:before{content:"";position:absolute;inset:-112px -19px -44px;background:url('friday.svg?v=37') center/100% 100% no-repeat}
+.ev-paper span{position:absolute;font-size:10px;line-height:1.15;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#45596f;text-shadow:0 0 3px white,0 0 3px white;translate:-50% -50%}
+.ev-paper span:nth-child(1){left:21%;top:14%}
+.ev-paper span:nth-child(2){left:19%;top:76%;max-width:7em;text-align:center}
+.ev-paper span:nth-child(3){left:65%;top:45%;white-space:nowrap}
+.ev-paper span:nth-child(4){left:76%;top:86%}
+.ev-paper i{position:absolute;color:#224d72;font:600 18px Caveat,cursive;rotate:78deg;top:40%;left:92%;translate:-50% -50%;white-space:nowrap}
+.plan-map .plan-pin{
+  position:absolute;translate:-50% -50%;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 4px;background:white;
+  font-size:14px;line-height:1.1;border-radius:24px;box-shadow:0 1px 3px #1c395225,0 4px 12px #1328443d
+}
+.plan-pin img{width:29px;height:29px;border-radius:50%}
+.plan-pin:after{content:"";position:absolute;bottom:-4px;left:calc(50% - 5px);rotate:45deg;width:10px;height:10px;background:inherit;border-bottom-right-radius:3px}
+.plan-pin:before{content:"";position:absolute;inset:-4px}
+.plan-pin span{display:none}
+.plan-pin.ev-going span{position:absolute;right:-4px;top:-5px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:white;border:2px solid white;width:21px;height:21px}
+.plan-pin span svg{width:14px;height:14px;stroke-width:3}
+.plan-map .plan-pin[aria-pressed=true]{background:var(--navy);color:white;z-index:1;box-shadow:0 3px 8px #101f3652,0 0 0 4px #ffffffb0}
+.plan-pin[aria-pressed=true] img{border:1.5px solid white}
+.demo-view .plan-pin{font-size:15px}
+.demo-view .plan-pin img{width:35px;height:35px}
+.demo-view .ev-paper span{font-size:11px}
+.demo-view .ev-paper i{font-size:22px}
+
+/* Overview stays in the thumb zone. Long copy lives in the event and guest views. */
+.inner .studio .plan-map .guest-sheet{
+  position:relative;z-index:1;background:white;padding:14px var(--ev-side) 16px;
+  touch-action:pan-y pinch-zoom;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px #19314812;max-height:285px;overflow:auto
+}
+.ev-preview{display:flex;align-items:center;gap:12px;position:relative;min-height:65px}
+.ev-preview>img,.ev-ticket img{
+  width:62px;height:60px;border:3px solid white;border-bottom-width:8px;box-shadow:0 1px 4px #081b3944;
+  rotate:-5deg;object-position:center;pointer-events:none
+}
+.ev-preview>div{flex:1;padding-right:18px}
+.ev-preview h3{font-size:22px;margin-top:3px;text-wrap:balance}
+.plan-map .ev-preview button{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:center;width:100%;border-radius:8px}
+.ev-prompt{display:flex;align-items:baseline;justify-content:space-between;gap:4px;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.ev-prompt span{font-size:13px;color:var(--soft)}
+.ev-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0 12px}
+.ev-people button{display:flex;align-items:center;gap:6px;min-height:44px;justify-content:center;letter-spacing:-.02em;text-align:left;border-radius:8px;font-size:14px}
+.ev-people button:first-child{justify-content:start}
+.ev-people button:last-child{justify-content:end}
+.ev-face{position:relative}
+.ev-face img{width:38px;height:38px;border-radius:50%;display:block}
+.ev-face svg{position:absolute;width:18px;height:18px;right:-4px;bottom:-2px;border-radius:50%;padding:3px;background:var(--navy);color:white}
+.inner .studio .ev-people small{display:block;font-weight:450;font-size:12px}
+.plan-map .rsvp{display:flex;gap:8px;justify-content:center;align-items:center;background:var(--navy);color:white;border-radius:32px;padding:10px 12px;min-height:46px;width:100%;font-size:15px}
+.plan-map .rsvp[aria-pressed=true]{background:var(--mist);color:var(--navy)}
+.plan-map [data-meeting]{display:flex;align-items:center;gap:7px;width:100%;padding:4px 2px;min-height:44px;font-size:14px;text-align:left}
+.plan-map [data-meeting] img{width:30px;height:30px;border-radius:50%}
+.plan-map [data-meeting] svg{margin-left:auto}
+.ev-actions:has([data-meeting]){border-top:1px solid var(--rule)}
+.ev-actions [data-meeting]+button{margin-top:4px}
+.inner .studio .demo-view .plan-map .guest-sheet{max-height:350px;padding-block:18px}
+.demo-view .ev-preview>img{width:77px;height:75px}
+.demo-view .ev-preview h3{font-size:26px}
+.demo-view .ev-prompt{margin-top:18px;padding-top:14px}
+.demo-view .ev-people{margin-block:10px 16px}
+.demo-view .ev-face img{width:44px;height:44px}
+.demo-view .ev-people button{font-size:15px}
+.demo-view .plan-map .rsvp{font-size:16px;min-height:49px}
+
+/* Drill into an event, an introduction or the Friday schedule. */
+.plan-map .ev-panel:not([hidden]){position:absolute;inset:0;background:white;display:grid;grid-template-rows:auto minmax(0,1fr);z-index:2;padding-top:var(--ev-head)}
+.ev-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--ev-side) 5px;border-bottom:1px solid var(--rule)}
+.ev-top button{display:flex;align-items:center;gap:5px;min-height:44px}
+.ev-top button svg{rotate:180deg}
+.ev-top span{font-size:14px;font-weight:550;text-align:right}
+.ev-scroll{position:relative;overflow:auto;padding:18px var(--ev-side) 22px;overflow-wrap:anywhere}
+.ev-scroll h3{font-size:29px;margin:5px 0 12px}
+.plan-map .ev-scroll .ev-script{color:var(--steel);font:600 25px/1.1 Caveat,cursive;rotate:-3deg;transform-origin:left;margin:5px 0}
+.ev-list button{display:flex;align-items:center;gap:12px;padding:17px 0;width:100%;text-align:left;border-top:1px solid var(--rule);font-size:13px;font-weight:450}
+.ev-list img{width:25%;aspect-ratio:1;border-radius:13px}
+.ev-list b{display:block;font-size:18px;letter-spacing:-.045em;margin-block:3px}
+.ev-list svg{margin-left:auto}
+.ev-cover{margin-bottom:16px;position:relative}
+.ev-cover img{object-position:center 30%;width:100%;aspect-ratio:1.95;border-radius:16px}
+.ev-cover span{position:absolute;bottom:10px;left:10px;padding:5px 10px;background:white;border-radius:24px;font:650 14px var(--font)}
+.ev-when,.ev-ticket{margin-block:14px;background:var(--mist);padding:12px 14px;border-radius:16px}
+.ev-profile{margin:0 0 16px;padding:3px 0 16px;border-bottom:1px solid var(--rule)}
+.ev-profile>div{display:flex;gap:14px;align-items:center}
+.ev-profile img{border-radius:50% 50% 7px 7px;width:82px;height:88px;rotate:-4deg;margin-bottom:7px}
+.ev-profile span{font:600 27px/1.1 Caveat,cursive;rotate:-6deg;color:var(--steel)}
+.ev-profile h3{margin-bottom:5px}
+.plan-map .ev-introduced{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 14px}
+.plan-map .ev-introduced img{width:48px;height:48px;border-radius:50%;margin:0;rotate:0deg}
+.ev-introduced span{display:none}
+.plan-map .ev-introduced h3{margin:0;font-size:24px}
+.ev-introduced p{grid-column:1/-1}
+.plan-map .ev-option{display:flex;align-items:center;justify-content:space-between;gap:9px;text-align:left;min-height:46px;
+  padding:11px 14px;width:100%;border:1px solid #adbbcc;border-radius:19px;margin-top:8px;line-height:1.35;font-size:15px}
+.ev-option svg{width:17px}
+.ev-messages p{padding:10px 14px;border-radius:19px 19px 19px 4px;background:var(--mist);max-width:92%;width:fit-content;margin-top:7px}
+.ev-messages p.ev-you{background:var(--navy);color:white;border-radius:19px 19px 4px 19px;margin-left:auto}
+.ev-ticket{display:flex;gap:14px;align-items:center;line-height:1.4}
+.ev-ticket img{width:52px;height:51px}
+.ev-ticket b{display:block}
+.ev-messages small,.ev-note{display:block;margin:12px 0}
+.ev-note{text-align:center}
+@media(min-height:750px){
+ .demo-view .ev-scroll{padding-top:25px}
+ .demo-view .ev-profile img{width:110px;height:120px}
+ .demo-view .ev-scroll h3{font-size:34px}
+ .demo-view .ev-list button{font-size:15px;padding-block:22px}
+ .demo-view .ev-list b{font-size:21px}
+}
+@media(max-width:360px){
+ .ev-people button{gap:4px;font-size:13px}
+ .ev-face img{width:32px;height:32px}
+ .ev-preview>img{width:48px;height:50px}
+ .demo-view .ev-face img{width:35px;height:35px}
+ .demo-view .ev-preview>img{width:59px;height:60px}
+ .demo-view .ev-preview h3{font-size:23px}
+ .ev-paper span:nth-child(2){left:16%;max-width:4em}
+ .ev-paper span:nth-child(4){left:80%}
+}
+@media(max-height:730px){
+ .inner .studio .demo-view .plan-map .guest-sheet{padding-block:12px;max-height:300px}
+ .demo-view .ev-prompt{margin-top:10px;padding-top:8px}
+ .demo-view .ev-people{margin-block:5px 9px}
+ .demo-view .ev-preview>img{width:56px;height:56px}
+ .demo-view .ev-preview h3{font-size:22px}
+ .demo-view .ev-paper i{font-size:17px}
+ .demo-view .plan-pin img{width:29px;height:29px}
+}
+@media(max-height:540px){
+ .demo-view .ev-explore{grid-template-rows:264px auto}
+ .demo-view .plan-map .lakeshore{min-height:0}
+ .demo-view .ev-top{padding-bottom:0}
+}
+.expanded-text .ev-people button{flex-direction:column;text-align:center;justify-content:start}
+@media(hover:hover){
+ .ev-people button:hover img{outline:2px solid var(--steel);outline-offset:2px}
+ .plan-map .rsvp:hover{background:var(--steel);color:white}
+ .ev-option:hover,.ev-list button:hover{background:var(--mist)}
+ .ev-preview:hover h3{text-decoration:underline;text-underline-offset:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ev-camera{transition:transform .48s var(--ease)}
+ .plan-pin{transition:box-shadow .24s,background .24s,color .24s}
+ .ev-preview,.ev-people,.ev-scroll,.ev-messages p:last-of-type,.ev-ticket{animation:ev-in .34s var(--ease)}
+ @keyframes ev-in{from{transform:translate3d(0,10px,0)}}
+}
+@media(forced-colors:active){
+ .plan-map button{border:1px solid ButtonText}
+ .plan-map .plan-pin[aria-pressed=true]{outline:3px solid Highlight}
+}
+
+/* In landscape the event stays next to its pin. */
+@media(min-width:580px) and (max-height:540px){
+ .studio .demo-view:has(.plan-map.on){width:min(100%,860px);height:100dvh;border-radius:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+ .inner .studio .demo-view .phone .plan-map{--ev-side:14px}
+ .demo-view .ev-explore{grid-template-columns:49% 51%;grid-template-rows:minmax(0,1fr)}
+ .demo-view .ev-explore .lakeshore{margin:0}
+ .inner .studio .demo-view .plan-map .guest-sheet{border-radius:0;max-height:none;align-content:center;align-content:safe center}
+ .demo-view .ev-panel .ev-scroll{padding-inline:max(20px,calc((100% - 480px)/2))}
+ .demo-view .ev-cover img{aspect-ratio:3.6}
+ .demo-view .ev-profile img{width:60px;height:60px}
+ .demo-view .ev-face img{width:34px;height:34px}
+ .demo-view .ev-people button{font-size:14px}
+ .demo-view .ev-paper span{font-size:10px}
+}

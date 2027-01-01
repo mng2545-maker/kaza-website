@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 470" fill="#141f31">
+<title>Chicago across Lake Michigan</title>
+<g id="evening"/>
+<style>
+ .night {display:none}
+ #evening:target ~ .day {display:none}
+ #evening:target ~ .night {display:inline}
+ #evening:target ~ .far {fill:#3e5578}
+ #evening:target ~ .mid {fill:#273e60}
+ #evening:target ~ .water {fill:#243e64}
+ #evening:target ~ .birds {fill:#f5faff}
+ #evening:target ~ defs .lit {fill:#fff5d7}
+ #evening:target ~ defs .unlit {fill:#1c304d}
+ #evening:target ~ defs .glass {fill:#233a5c}
+ #evening:target ~ .neon, #evening:target ~ g .rim {stroke:#ffefcc}
+</style>
+<defs>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#95b4db"/><stop offset="1" stop-color="#486d9a"/></linearGradient>
+ <pattern id="lit" width="24" height="24" patternUnits="userSpaceOnUse">
+  <path class="lit" fill="#eaf3ff" d="M0 2h5v6H0zM16 2h5v6h-5zM8 14h5v6H8z"/>
+  <path class="unlit" fill="#a0bfdf" d="M8 2h5v6H8zM0 14h5v6H0zM16 14h5v6h-5z"/>
+ </pattern>
+ <pattern id="bands" width="16" height="10" patternUnits="userSpaceOnUse">
+  <path class="lit" fill="#b1c8e4" d="M0 0h12v3H0Z"/><path fill="#435e83" d="M0 5h16v3H0z"/>
+ </pattern>
+ <pattern id="pale" width="9" height="8" patternUnits="userSpaceOnUse">
+  <path d="M1 0h4v8H1z" fill="#9eb9df"/>
+ </pattern>
+ <g id="office">
+  <path class="glass" fill="#5375a2" d="M0 0v-103h60V0"/>
+  <path fill="#2d486c" d="M60-103l16 11V0H60zM8-103v-8h16v8z"/>
+  <path fill="url(#lit)" d="M5-95h50V0H5z"/>
+ </g>
+ <g id="marina">
+  <path d="M-19 0v-102q19-8 38 0V0"/><path fill="#b5cde9" d="M-12-104v-6h24v6"/>
+  <path d="M-20-101v101M-10-104V0M0-104V0M10-104V0M20-101V0" stroke="#8faed4" stroke-width="6" stroke-dasharray="3 4"/>
+ </g>
+ <path id="bird" d="M0 0q15-1 23 6Q30-9 49-8 32-5 24 13 13 3 0 0"/>
+ <path id="star" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11"/>
+ <g id="spoke"><path stroke="#39597e" stroke-width="2" d="M0-70V70"/><path d="M-6-74H6v10H-6zM-6 64H6v10H-6z"/></g>
+ <g id="sail">
+  <path d="M-43 0h87l-11 10h-65zM0-104h2V0H0z"/>
+  <path fill="#fff" d="M-4-100V-6h-37Q-31-56-4-100M6-79Q34-39 39-7H6Z"/>
+  <path fill="#b7cee9" d="M-4-100Q-26-38-21-6h-20Q-31-56-4-100"/>
+  <path fill="#35577f" d="M3-100l25 6-25 6Z"/>
+ </g>
+</defs>
+<circle class="day" cx="709" cy="133" r="97" fill="white"/>
+<g class="night" fill="#fff5d7">
+ <path d="M724 25a63 63 0 1 0 35 105A70 70 0 0 1 724 25"/>
+ <use href="#star" x="187" y="56"/><use href="#star" x="382" y="103"/><use href="#star" x="513" y="45"/>
+ <use href="#star" x="779" y="44"/><use href="#star" x="932" y="88"/><use href="#star" x="1120" y="32"/>
+ <use href="#star" x="1281" y="92"/><use href="#star" x="1490" y="127"/>
+ <path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M112 95h.1M208 130h.1M352 76h.1M419 44h.1M626 23h.1M639 106h.1M791 76h.1M870 113h.1M925 40h.1M1197 56h.1M1346 85h.1M1431 38h.1M1554 82h.1"/>
+</g>
+<g class="birds">
+ <use href="#bird" x="248" y="87"/><use href="#bird" transform="translate(303 106) scale(.6)"/>
+ <use href="#bird" x="1071" y="109"/><use href="#bird" transform="translate(1136 85) scale(.64)"/><use href="#bird" transform="translate(1179 78) scale(.4)"/>
+</g>
+<path class="far" fill="#97b2d4" d="M0 318v-99h45v-26h73v24h47v-78h37v49h87v-43h54v-23h25v75h96v-85h48v33h124v43h23v-48h29v-11h18v42h91v-36h65v-7h67v48h49v-55h35v43h97v-16h48v71h103v27h64v-42h32v32h86v13h62v-32h26v20h69v81z"/>
+<path class="mid" fill="#698fbd" d="M0 307v-68h96v-81h47v111h68v-80h60v12h92v-46h29v85h64v-55h39v-22h62v56h88v-31h53v69h64v-80h33v32h52v-18h85v-40h30v61h92v-30h50v23h63v60h244v-24h35v22h54v44z"/>
+<!-- South Loop, the fluted facade of the Aon Center and Willis Tower. -->
+<use href="#office" transform="translate(19 307) scale(1.3 .87)"/>
+<use href="#office" transform="translate(153 307) scale(.78 1.32)"/>
+<use href="#office" transform="translate(281 307) scale(.95 .91)"/>
+<path fill="#f5f9ff" d="M396 306V103h52v203z"/><path fill="url(#pale)" d="M396 306V103h52v203z"/>
+<path fill="#42638d" d="M448 103l14 7v196h-14Z"/>
+<path stroke="#233753" stroke-width="3" d="M557 62V6m24 56V3"/>
+<path stroke="#233753" stroke-width="6" d="M557 60V32m24 28V32"/>
+<path d="M507 308V188h23v-72h17V54h48v50h21v82h17v122Z"/>
+<path fill="#3b577e" d="M582 54h13v50h21v82h17v122h-51Z"/>
+<path fill="url(#bands)" d="M512 193h17v113h-17zM534 122h14v176h-14zM552 59h27v236h-27zM586 111h25v144h-25z"/>
+<path d="M547 99h48v7h-48zM530 179h86v8h-86zM507 251h126v9H507z"/>
+<g class="night" fill="#fff0cc"><circle cx="557" cy="6" r="3"/><circle cx="581" cy="3" r="3"/><circle cx="994" cy="40" r="3"/><circle cx="1030" cy="37" r="3"/></g>
+<!-- Wrigley clock, St. Regis and Marina City -->
+<path fill="#e8f2ff" d="M648 307v-93h41v-38h9v-12h30v12h9v38h31v93z"/>
+<path fill="#39577f" d="M695 164q0-13 13-14v-9h10v9q12 1 13 14zM684 177h58v5h-58zM647 212h121v5H647z"/>
+<circle cx="713" cy="197" r="11" fill="white" stroke="#274264" stroke-width="3"/>
+<path d="M713 188v9l6 2" fill="none" stroke="#141f31" stroke-width="2"/>
+<path fill="url(#pale)" d="M656 222h103v84H656z"/>
+<path fill="#375881" d="M763 307l6-57-6-57h28l-5-47 6-54h41l-5 54 5 47-6 57 6 57z"/>
+<path fill="#a0bde1" d="M792 92l36 54h-42zM786 146l47 47h-42zM791 193l36 57h-42zM785 250l48 57h-42z"/>
+<path fill="#7798c1" d="M833 307l-6-57 6-57-5-47h26l5 47-6 57 6 57z"/>
+<use href="#marina" x="873" y="307"/><use href="#marina" x="919" y="307"/>
+<!-- Twin antennas and five cross-braced sections of the Hancock tower. -->
+<path stroke="#172940" stroke-width="3" d="M994 40v64m36-67v67"/>
+<path d="M965 307l20-209h54l20 209z"/>
+<path fill="url(#bands)" d="M971 307l19-201h40l14 201z"/>
+<path fill="none" stroke="#141f31" stroke-width="5" d="M985 106l52 39h-55l51-39M982 145l58 38h-61l58-38M979 183l64 39h-68l65-39M975 222l71 40h-75l72-40M971 262l78 42h-82l79-42"/>
+<use href="#office" transform="translate(1060 307) scale(.92 1.35)"/>
+<use href="#office" transform="translate(110 307) scale(.93 .65)"/>
+<use href="#office" transform="translate(349 307) scale(1.36 .81)"/>
+<use href="#office" transform="translate(445 307) scale(1.4 .66)"/>
+<use href="#office" transform="translate(587 307) scale(1.1 .78)"/>
+<use href="#office" transform="translate(927 307) scale(.84 .59)"/>
+<!-- Centennial Wheel on Navy Pier -->
+<g transform="translate(1218 220)">
+ <circle class="rim" r="69" fill="none" stroke="#263e5d" stroke-width="4"/>
+ <use href="#spoke"/><use href="#spoke" transform="rotate(20)"/><use href="#spoke" transform="rotate(40)"/>
+ <use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(80)"/><use href="#spoke" transform="rotate(100)"/>
+ <use href="#spoke" transform="rotate(120)"/><use href="#spoke" transform="rotate(140)"/><use href="#spoke" transform="rotate(160)"/>
+ <path d="M-37 86 0-7l37 93h-10L0 16l-27 70Z"/><circle r="10" fill="#fff" stroke="#141f31" stroke-width="4"/>
+</g>
+<path fill="#e5efff" d="M1092 315v-30h197l28-26 28 26h61v30z"/>
+<path d="M1084 287h205l28-25 28 25h65M1104 299h291" fill="none" stroke="#283c59" stroke-width="6"/>
+<path d="M0 295q125-25 304-5t271 2 310 2 214 8v9h321v7H0z"/>
+<path class="water" fill="url(#lake)" d="M0 318h1600v152H0z"/>
+<path fill="#2c486f" opacity=".54" d="M396 318h228l-70 8 41 6-71 7 47 5-53 5 36 4-79 5 15-12-66-4 43-5-89-8zm466 0h238l-53 7 47 7-85 5 43 7-72 6 34-18-133-2 42-5z"/>
+<path stroke="#e6f2ff" stroke-width="3" opacity=".84" d="M44 346h170m72-15h157m-34 18h70m-114 59h101m9 15h202m126-19h66m-101 35h133m-81-108h63m221 86h269m-5-64h197M1313 338h112m-52 50h210"/>
+<path class="neon" stroke="#fff" stroke-width="4" d="M639 323h169m-137 9h67m14 1h39m-141 12h79m-30 10h73m-101 14h92m-80 12h44m-48 19h72m-93 11h98m-48 22h39"/>
+<use href="#sail" transform="translate(358 377) scale(.77)"/>
+<use href="#sail" transform="translate(1194 378) scale(.57)"/>
+<use href="#sail" transform="translate(1448 360) scale(.92)"/>
+<path d="M0 322l488 148H0zM1600 361l-423 109h423z"/>
+<path d="M0 309l362 108m975 0 263-68M362 414v21m975-22v22M70 351v-24m89 52v-24m98 59v-29m1124 32v-13m103-5v-23m89 2v-26" stroke="#141f31" stroke-width="6"/>
+</svg>

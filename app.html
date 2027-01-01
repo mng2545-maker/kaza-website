@@ -1,96 +1,111 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" id="top"><head><meta charset="utf-8">
 <title>The app | Kaza</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="How Kaza works: roommate matching on real habits, groups of friends, communities for the things you love, and a private map of friends’ plans.">
-<meta name="theme-color" content="#121d2d">
-<link rel="icon" href="assets/icon.svg?v=6" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=7">
-<script>document.documentElement.classList.add('js')</script>
-</head><body>
+<meta name="description" content="Try the Kaza roommate finder and sample events hosted by Kaza and by brands with Kaza.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.svg?v=28" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=28">
+<link rel="preload" as="image" href="assets/door-mark.svg?v=28">
+<link rel="stylesheet" href="assets/rooms.css?v=43">
+<script src="assets/boot.js?v=30"></script>
+<link rel="stylesheet" href="assets/tour.css?v=29">
+<link rel="stylesheet" href="assets/matching.css?v=36">
+<link rel="stylesheet" href="assets/map-demo.css?v=38">
+<link rel="stylesheet" href="assets/profile.css?v=36">
+<link rel="stylesheet" href="assets/access.css?v=33">
+<link rel="stylesheet" href="assets/life.css?v=2">
+</head><body class="inner app-page">
+<a class="skip-link" href="#content">Skip to content</a>
 
 <header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
-<a href="app.html" aria-current=page>The app</a>
-<a href="mission.html">Mission</a>
+<a href="index.html#home">Home</a>
+<a href="app.html" aria-current="page">The app</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
 </nav>
+<a class="btn header-cta" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <details class="menu"><summary>Menu</summary><div>
-<a href="index.html">Home</a>
-<a href="app.html" aria-current=page>The app</a>
-<a href="mission.html">Mission</a>
+<a href="index.html#home">Home</a>
+<a href="app.html" aria-current="page">The app</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
+<a href="join.html">Join the waitlist</a>
 </div></details>
 </header>
 
-<main>
-<section class="pad top"><h1 class="enter" style="max-width:8.5em">First a home, then a life in the city</h1></section>
-
-<section class="pad tour"><div>
-<article class="ch" id="roommates"><h2>Roommates</h2>
-<p class="lead">Anyone can agree on rent. Bedtimes, dishes and weekend guests decide whether you’ll get along, so Kaza puts them side by side.</p>
-<p class="lead">If you match but end up living apart, you can stay friends.</p></article>
-<article class="ch" id="friends"><h2>Friends</h2>
-<p class="lead">Invite the people you already know. Look for a place together as a group, or keep growing your circle while you each find your own.</p>
-<p class="lead">Nobody joins your household until everyone in it agrees.</p></article>
-<article class="ch" id="crews"><h2>Crews</h2>
-<p class="lead">Crews are communities you join to meet new people. Pick what you’re into, like Pilates, running or cooking, then read, post and reply with everyone else who loves it.</p>
-<p class="lead">Crews also meet in person, host events and team up with brands.</p></article>
-<article class="ch" id="city"><h2>The map</h2>
-<p class="lead">When you’ve made close friends, you can choose to share where you are. Playing tennis and need one more? Open up your game so they can come join.</p>
-<p class="lead">It works even if you already have a home.</p></article>
+<main id="content" tabindex="-1">
+<section class="life" id="life" aria-labelledby="life-title">
+<h1 id="life-title">Kaza in your life</h1>
+<p>Follow one move from Austin to Chicago: pick the city, find a roommate, and make friends before and after you get there.</p>
+<video controls muted playsinline preload="metadata" width="1280" height="720" poster="assets/kaza-life-poster.webp" aria-label="How someone would use Kaza. No sound.">
+<source src="assets/kaza-life.mp4" type="video/mp4">
+<a href="assets/kaza-life.mp4">Download the video</a>
+</video>
+<details><summary>Read what the video shows</summary>
+<ol>
+<li>You live in Austin and have a summer internship in Chicago.</li>
+<li>Pick your city and move date.</li>
+<li>Swipe for a roommate among everyone on Kaza headed to Chicago.</li>
+<li>You and Zoe both say yes, and start chatting.</li>
+<li>Meet before you move at an event in Austin.</li>
+<li>Arrive knowing people, and make more friends at Kaza and Brand × Kaza events.</li>
+<li>Coming soon: make your own plans and see friends on the map.</li>
+</ol>
+<p>The people, places and events are samples. Kaza hasn’t launched yet.</p>
+</details>
+</section>
+<section class="walkthrough" id="invites">
+<div class="explain">
+<div class="modes" role="group" aria-label="Try Kaza">
+<button id="roommates" aria-pressed="true" data-scene="0">Roommates</button>
+<button id="city" aria-pressed="false" data-scene="1">Events</button>
 </div>
-<aside><div class="phone" role="img" aria-label="App design showing the feature described in the text">
-<div class="scr on"><img class="ph" src="assets/p6.webp?v=6" alt="" style="height:min(214px,25vh);width:172px;margin:auto">
-<div class="big" style="margin-top:20px">Zoe, 23</div><small>Architect, moving in August</small>
-<div class="cmp"><span></span><b>You</b><b>Zoe</b><span>Work</span><span>Office</span><span>Hybrid</span><span>Bedtime</span><span>12:30 am</span><span>1 am</span><span>Dishes</span><span>Same night</span><span>Same night</span><span>Guests</span><span>Weekends</span><b>Rarely</b><span>Budget</span><span>$1,100</span><span>$1,150</span></div></div>
-<div class="scr"><small>Your group</small><div class="big">You and Maya need two more</div>
-<div class="four"><img class="ph" src="assets/p5.webp?v=6" alt=""><img class="ph" src="assets/p2.webp?v=6" alt=""><div class="ar no">+</div><div class="ar no">+</div></div>
-<div class="ln"><small>Budget each</small><span>$1,000 to $1,200</span></div><div class="ln"><small>Moving in</small><span>August</span></div>
-<div style="margin:22px 0 12px"><b>Asked to join</b></div>
-<div class="ln" style="border:0;padding:0"><img class="ph" src="assets/p3.webp?v=6" alt="" style="width:44px;height:56px"><div style="flex:1"><b>Jordan, 24</b><br><small>Engineer</small></div><span class="pill">Review</span></div>
-<p style="margin-top:20px"><small>You both have to say yes.</small></p></div>
-<div class="scr"><small>Your crews</small><div class="big">Run club</div><div class="vid"><img src="assets/arch-run.webp?v=6" alt=""></div><div class="ln" style="border:0"><div><b>Sunday morning 5K</b><br><small>Tomorrow, 9 am, all speeds</small></div><span class="pill">Going</span></div><div class="ln"><div><b>Best shoes for a first 10K?</b><br><small>Priya asked, 14 replies</small></div></div><div class="ln"><div><b>New here, looking for a running buddy</b><br><small>Sam posted, 9 replies</small></div></div><div class="ln" style="border-bottom:1px solid var(--rule)"><div><b>Favorite routes with a view</b><br><small>Leo posted, 22 replies</small></div></div></div>
-<div class="scr map"><img class="bg" src="assets/nyc-tall.webp?v=6" alt="">
-<div class="hd"><small>Saturday, 5:40 pm</small><div class="big">Three friends are out</div></div>
-<div class="pin" style="top:29%;left:52px"><img class="ph" src="assets/p1.webp?v=6" alt=""><span>Tennis, needs one</span></div>
-<div class="pin" style="top:42%;left:190px"><img class="ph" src="assets/p6.webp?v=6" alt=""><span>Coffee</span></div>
-<div class="pin" style="top:55%;left:80px"><img class="ph" src="assets/p2.webp?v=6" alt=""></div>
-<div class="sheet"><div class="ln"><div><b>Ben is playing tennis</b><br><small>Now, 0.6 miles away</small></div><span class="pill">Join</span></div><div class="ln"><div><b>Rooftop dinner at Maya’s</b><br><small>8 pm, two friends going</small></div><span class="pill">RSVP</span></div></div></div>
-</div></aside></section>
-<p class="note pad" style="padding-block:20px 60px">App designs in progress, shown with sample people.</p>
-
-<section class="dark pad sec" id="privacy"><div class="two"><h2 class="rise stick">Private by default</h2><ul class="list">
-<li class="rise"><h3>Friends only</h3><p>Only people you’ve accepted as friends can see you on the map.</p></li>
-<li class="rise"><h3>Live location is optional</h3><p>You turn it on, choose how long it lasts, and it switches itself off.</p></li>
-<li class="rise"><h3>Everyone agrees</h3><p>Joining a household takes a yes from each person in it.</p></li>
-<li class="rise"><h3>A quiet map</h3><p>You see friends, events or homes, one at a time.</p></li>
-</ul></div></section>
-
-<section class="shot"><img src="assets/roof.webp?v=6" width="2000" height="1333" alt="People dancing together on a city rooftop." loading=lazy>
-<div class="over pad"><h2 class="rise" style="max-width:7em;margin-top:auto">Be first through the door</h2>
-<p class="lead rise">Kaza is in development. Join the waitlist and be one of the first in New York.</p>
-<a class="btn rise" href="join.html">Join the waitlist</a></div></section>
-
+<div class="descriptions" aria-live="polite">
+<div class="feature"><h2>Could we<br>live <span>together?</span></h2>
+<p>Start with a sample roommate. Compare rent and routines, then choose Yes or Pass. If you both say yes, you can chat.</p></div>
+<div class="feature" hidden><h2>Events<br>near you</h2><p>Say you’re moving to Chicago. Pick a Friday plan and tap someone’s photo. You don’t need to be looking for a roommate to come.</p></div>
+</div>
+<a class="setup-link go" href="#profile">Try a sample profile <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+<div class="page-turn"><button aria-label="Previous feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><span>1 / 2</span><button aria-label="Next feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+</div>
+<div class="studio"></div>
+</section>
+<section id="profile" class="profile-workshop" aria-label="Profile setup demo"></section>
+<section class="privacy spread" id="privacy">
+<div><h2>Good to<br>know</h2><p>This is a demo. You can try a match or RSVP without messaging anyone or booking a spot.</p></div>
+<div class="questions">
+<details open><summary>Why did I get this roommate suggestion?</summary><p>Kaza compares rent budgets, move dates and everyday habits. You can see what you have in common and where you differ, down to how long you’ll leave dishes in the sink.</p></details>
+<details><summary>When can I message a roommate?</summary><p>Once you both say yes. Start with something you’d want to know before sharing a place, like how often friends stay over.</p></details>
+<details><summary>Can I just come to events?</summary><p>Yes. You can sign up only for events. You can skip the roommate questions and keep your budget to yourself. <a href="join.html?want=plans">Sign up for events</a>.</p></details>
+<details><summary>Who runs the events?</summary><p>Kaza hosts some, and brands host others together with Kaza. A friend map, where you choose whether friends can see you, is coming later.</p></details>
+<details><summary>Do I need an invite?</summary><p>No. You can join the waitlist from anywhere. Tell us which city you’re moving to. We plan to launch in 2027.</p></details>
+<details><summary>What gets saved?</summary><p>Your demo profile disappears when you reload the page. We save the details you submit through the <a href="join.html">waitlist or partner form</a>.</p></details>
+</div></section><a class="threshold" href="mission.html"><div><span>Why we started Kaza</span><strong>Our mission <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div><div class="peek"><img src="assets/dinner.webp" alt=""></div></a>
 </main>
 
 <footer class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Footer">
-<a href="app.html" aria-current=page>The app</a>
-<a href="mission.html">Mission</a>
+<a href="app.html" aria-current="page">The app</a>
+<a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="join.html">Join</a>
+<a href="join.html">Join the waitlist</a>
 </nav>
-<small>Photos from Pexels</small>
+<a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<small><span>Launching 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
-<script src="assets/site.js?v=7"></script>
+<script src="assets/site.js?v=39"></script>
+<script src="assets/life.js?v=2"></script>
+<script src="assets/studio.js?v=42"></script>
+<script src="assets/rooms.js?v=35"></script>
+<script type="module" src="assets/matching.js?v=42"></script>
+<script type="module" src="assets/map-demo.js?v=42"></script>
+<script type="module" src="assets/profile.js?v=35"></script>
 </body></html>
