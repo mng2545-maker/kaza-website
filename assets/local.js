@@ -25,7 +25,7 @@
     panel.querySelector('figcaption').textContent=time;
     panel.querySelector('h3').textContent=title;
     panel.querySelector('p').textContent=text;
-    panel.querySelector('a').href=night?'app.html?event='+link+'#city':'index.html?stop='+link+'#city-guide';
+    panel.querySelector('a').href=night?'app.html?event='+link+'#city':'events.html?stop='+link+'#city-guide';
     panel.querySelector('a').textContent=night?'Meet the group':'See the Saturday guide';
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       panel.animate([{opacity:.45,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});

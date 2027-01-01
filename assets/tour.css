@@ -105,7 +105,7 @@
 }
 
 /* Sunday crew and the conversations that follow. */
-.app-page :is(.feature h1,.privacy h2,.scr .big,.social h3,.social h4){
+.app-page :is(.feature :is(h1,h2),.privacy h2,.scr .big,.social h3,.social h4){
  font-family:var(--display);font-weight:700;letter-spacing:-.065em;line-height:.99
 }
 .app-page .walkthrough{grid-template-columns:47% 53%;padding-block:27px 56px}
@@ -114,9 +114,9 @@
 .app-page .modes button:after{height:3px;border-radius:60%;rotate:-2deg}
 .app-page .explain{display:grid;grid-template-columns:auto 1fr;align-items:center;padding-right:1.6vw}
 .app-page .explain>:is(.modes,.descriptions){grid-column:1/-1}
-.app-page .feature h1{font-size:clamp(60px,7.55vw,135px);text-wrap:initial}
-.app-page .feature h1 span{position:relative;display:inline-block}
-.app-page .feature h1 span svg{position:absolute;top:93%;left:-4%;width:103%;color:var(--slate);overflow:visible}
+.app-page .feature :is(h1,h2){font-size:clamp(60px,7.55vw,135px);text-wrap:initial}
+.app-page .feature :is(h1,h2) span{position:relative;display:inline-block}
+.app-page .feature :is(h1,h2) span svg{position:absolute;top:93%;left:-4%;width:103%;color:var(--slate);overflow:visible}
 .app-page .feature{margin:clamp(34px,3.2vw,62px) 0}
 .app-page .feature p{margin-top:clamp(24px,2.9vw,54px);max-width:23em}
 .app-page .setup-link{grid-column:2;grid-row:3;justify-self:start;margin-left:clamp(20px,3vw,54px);font-size:15px}
@@ -176,7 +176,7 @@
  .app-page .walkthrough .modes{gap:0;max-width:none;margin:0 -3vw;padding-inline:3vw}
  .app-page .modes button{font-size:clamp(11.4px,3.32vw,16px)}
  .app-page .feature{margin:0}
- .app-page .feature h1{font-size:min(15vw,88px)}
+ .app-page .feature :is(h1,h2){font-size:min(15vw,88px)}
  .app-page .feature p{margin-top:22px;max-width:30em}
  .app-page .studio{justify-items:center;padding-right:0}
  .app-page .studio .set{inset:7% -6vw 10%;border-radius:48vw 48vw 0 0}

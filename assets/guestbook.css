@@ -22,7 +22,7 @@
   gap:0 8%;padding:clamp(90px,8vw,160px) var(--gutter);isolation:isolate;overflow:clip;
 }
 .guest-heading{grid-row:1;grid-column:2;align-self:end}
-.home main .guestbook h2{font-size:clamp(48px,6vw,108px);line-height:1.12;letter-spacing:-.066em;text-wrap:initial}
+.inner main .out .guestbook h2{font-size:clamp(48px,6vw,108px);line-height:1.12;letter-spacing:-.066em;text-wrap:initial}
 .guestbook h2 em{color:var(--chalk)}
 .guest-body{grid-column:2;align-self:start}
 .nights,.guest-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(20px,2vw,36px)}
@@ -70,7 +70,7 @@
 .guest-body small{display:block;color:var(--ice);margin-top:18px;font-size:14px}
 @media(max-width:900px){
  .guestbook{display:flex;flex-direction:column;padding-block:62px;text-align:center}
- .home main .guestbook h2{font-size:min(12.3vw,80px)}
+ .inner main .out .guestbook h2{font-size:min(12.3vw,80px)}
  .guestbook .guest-heading,.guestbook .guest-body{align-self:center;width:min(100%,480px)}
  .nights,.guest-actions{justify-content:center}
  .nights{gap:8vw}

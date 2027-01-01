@@ -1,0 +1,9 @@
+/* The "Kaza in your life" video at the top of the app page. */
+.life{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,48px) var(--gutter) clamp(56px,7vw,110px);text-align:center;scroll-margin-top:12px}
+.inner main .life h1{font:720 clamp(44px,6vw,92px)/1 var(--display);letter-spacing:-.07em;text-wrap:balance}
+.life>p{max-width:32em;margin:18px auto 30px;font-size:clamp(17px,1.4vw,21px);line-height:1.5;color:var(--soft);text-wrap:balance}
+.life video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:clamp(14px,2vw,28px);background:var(--navy);box-shadow:0 30px 70px #141f3126}
+.life details{max-width:36em;margin:22px auto 0;text-align:left;color:var(--soft);font-size:16px;line-height:1.55}
+.life summary{cursor:pointer;text-align:center;font-weight:600;color:var(--navy);padding:10px 0;list-style-position:inside}
+.life ol{list-style:decimal;padding-left:1.4em}
+.life li{margin-top:8px}

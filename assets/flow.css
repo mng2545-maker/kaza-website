@@ -1,12 +1,13 @@
-/* The idea map: from the app to meeting in person. */
-.flow{border-top:1px solid #ffffff24;background:var(--navy);color:white;padding:clamp(70px,8.8vw,160px) var(--gutter,max(6vw,(100vw - 1560px)/2))}
+/* The idea map: from the app to meeting in person. White, so it stands apart from the navy first screen. */
+.flow{background:var(--white);color:var(--navy);padding:clamp(70px,8.8vw,160px) var(--gutter,max(6vw,(100vw - 1560px)/2))}
 .flow-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:20px 5vw}
 .home main .flow-head h2{line-height:1.02}
-.flow-head p{max-width:24em;font-size:clamp(18px,1.57vw,26px);line-height:1.42;color:var(--ice)}
+.flow-head h2 em{color:var(--steel)}
+.flow-head p{max-width:24em;font-size:clamp(18px,1.57vw,26px);line-height:1.42;color:var(--soft)}
 
 .flow-zones,.flow-map{display:grid;grid-template-columns:minmax(0,1fr) clamp(28px,3vw,60px) minmax(0,1.35fr) clamp(28px,3vw,60px) minmax(0,1fr) clamp(18px,2vw,40px) minmax(0,1fr) clamp(26px,2.8vw,52px) minmax(0,1fr)}
-.flow-zones{margin:clamp(44px,5vw,84px) 0 22px;font:600 26px/1 Caveat,cursive;color:var(--chalk,#a9cffc)}
-.flow-zones span{border-bottom:2px solid #ffffff38;padding-bottom:12px}
+.flow-zones{margin:clamp(44px,5vw,84px) 0 22px;font:600 26px/1 Caveat,cursive;color:var(--steel)}
+.flow-zones span{border-bottom:2px solid var(--rule);padding-bottom:12px}
 .flow-zones span:first-child{grid-column:1/4}
 .flow-zones span:nth-child(2){grid-column:5/8}
 .flow-zones span.soon{grid-column:9;border-bottom-style:dashed}
@@ -14,10 +15,10 @@
 .flow-node{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .flow-node img{width:min(100%,190px);aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 14px 14px;margin-bottom:18px}
 .flow h3{font-size:clamp(19px,1.55vw,26px);letter-spacing:-.03em;margin-bottom:6px;text-wrap:balance}
-.flow-map p{font-size:15.5px;line-height:1.5;color:var(--ice);max-width:19em;text-wrap:pretty}
-.flow-note{font:600 27px/1 Caveat,cursive;color:var(--chalk,#a9cffc);margin-top:10px;rotate:-3deg}
+.flow-map p{font-size:15.5px;line-height:1.5;color:var(--soft);max-width:19em;text-wrap:pretty}
+.flow-note{font:600 27px/1 Caveat,cursive;color:var(--steel);margin-top:10px;rotate:-3deg}
 .flow-fork ul{height:100%;display:grid;grid-template-rows:1fr 1fr;gap:20px}
-.flow-fork li{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid #ffffff38;border-radius:24px;background:#ffffff0d}
+.flow-fork li{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid var(--rule);border-radius:24px}
 .flow-fork img{width:84px;height:108px;object-fit:cover;border-radius:60px 60px 8px 8px;flex:none}
 .flow-link{position:relative;min-height:2px}
 .flow-link svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -25,7 +26,7 @@
 .flow-link .tall{display:none}
 /* The extension: what comes later. The friends and plan in the drawing are made up. */
 .flow-later path{stroke-dasharray:6 7}
-.flow-map .flow-soon-tag{display:none;font:600 27px/1 Caveat,cursive;color:var(--chalk,#a9cffc);margin-bottom:16px}
+.flow-map .flow-soon-tag{display:none;font:600 27px/1 Caveat,cursive;color:var(--steel);margin-bottom:16px}
 .flow-friends{position:relative;width:calc(min(100%,190px) - 14px);aspect-ratio:4/5;margin-bottom:25px;border-radius:200px 200px 14px 14px;overflow:hidden;background:#dfe8f7;outline:2px dashed var(--highlight);outline-offset:7px}
 .flow-friends svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:white;stroke-width:7}
 .flow-node .flow-friends img{position:absolute;width:24%;height:auto;aspect-ratio:1;margin:0;border:3px solid white;border-radius:50%;box-shadow:0 5px 14px #141f3140}
@@ -35,16 +36,26 @@
 .flow-friends span{position:absolute;left:31%;top:57%;padding:6px 9px;border-radius:99px;background:var(--navy);color:white;font:650 11.5px/1 var(--font);white-space:nowrap}
 
 /* Swiping and events together: a match can meet in person. */
-.match{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px);max-width:880px;margin:clamp(44px,5vw,76px) auto 0;padding:clamp(22px,2.6vw,38px);border:1px solid #ffffff38;border-radius:28px;background:#ffffff0d}
+.match{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px);max-width:880px;margin:clamp(44px,5vw,76px) auto 0;padding:clamp(22px,2.6vw,38px);border:1px solid var(--rule);border-radius:28px}
 .match-faces{display:flex;flex:none}
 .match-faces img{width:clamp(68px,6.4vw,96px);height:auto;aspect-ratio:1;object-fit:cover;border:4px solid white;border-radius:50%}
 .match-faces img+img{margin-left:-20px}
-.match p{font-size:clamp(16px,1.2vw,19px);line-height:1.5;color:var(--ice);text-wrap:pretty}
+.match p{font-size:clamp(16px,1.2vw,19px);line-height:1.5;color:var(--soft);text-wrap:pretty}
 
-.flow-end{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:center;align-items:center;margin-top:clamp(44px,5vw,80px)}
-.flow .flow-end .btn{background:white;color:var(--navy);padding:0 28px;min-height:56px}
-.flow .flow-end .btn:hover{background:var(--mist)}
-.flow-end .go{color:white}
+/* The way into the video on the app page. */
+.life-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);max-width:1080px;margin:clamp(44px,5vw,76px) auto 0;padding:clamp(18px,2.4vw,34px);border-radius:32px;background:var(--navy);color:var(--white);text-decoration:none}
+.life-shot{position:relative;display:block;border-radius:18px;overflow:hidden}
+.life-shot img{display:block;width:100%;height:auto}
+.life-shot i{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:var(--white)}
+.life-shot i:after{content:"";position:absolute;left:25px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent var(--navy)}
+.life-card strong{display:block;font:700 clamp(26px,2.5vw,40px)/1.1 var(--display);letter-spacing:-.045em;text-wrap:balance}
+.life-card small{display:block;margin:12px 0 22px;font-size:16px;line-height:1.5;color:var(--ice)}
+.life-card .btn{background:var(--white);color:var(--navy);gap:12px}
+.life-card:hover .btn{background:var(--ice)}
+
+.flow-end{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:center;align-items:center;margin-top:clamp(36px,4vw,60px)}
+.flow .flow-end .btn{padding:0 28px;min-height:56px}
+.flow-end .go{color:var(--navy)}
 
 @media(min-width:1181px) and (max-width:1420px){
   .flow-fork li{flex-direction:column;justify-content:center;text-align:center;gap:10px;padding:16px 12px}
@@ -56,8 +67,9 @@
   .flow-map .flow-soon-tag{display:block}
   .flow-friends{width:150px}
   .match{flex-direction:column;text-align:center;max-width:620px}
+  .life-card{grid-template-columns:minmax(0,1fr);max-width:620px;text-align:center}
   .flow-map{max-width:620px;margin:44px auto 0}
-  .flow-link{height:54px}
+  .flow-link{height:46px}
   .flow-link .wide{display:none}.flow-link .tall{display:block}
   .flow-fork ul{grid-template-rows:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .flow-fork li{flex-direction:column;text-align:center;justify-content:flex-start;padding:18px 12px}
