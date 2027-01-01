@@ -4,6 +4,9 @@
   "main": "server/cloudflare.mjs",
   "compatibility_date": "2026-12-01",
   "build": {"command": "node server/build-cloudflare.mjs"},
+  // Needed for Cloudflare's test copy of each pull request. Left empty on purpose, so a test
+  // copy has no database and test sign-ups never mix with real ones.
+  "previews": {},
   "assets": {"directory": "./dist", "binding": "ASSETS", "html_handling": "none", "run_worker_first": ["/assets/*.mp4"]},
   // The kaza-waitlist database in Michelle's Cloudflare account. The ID is not a secret.
   "d1_databases": [

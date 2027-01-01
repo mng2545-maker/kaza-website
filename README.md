@@ -13,6 +13,7 @@ _Last updated: December 31, 2026_
 **kazaconnect.com and www.kazaconnect.com have been served by Cloudflare from `main` since the evening of December 31.** Michelle connected it in her own Cloudflare account. Sign-ups go to the D1 database `kaza-waitlist` there.
 
 - Start new work on a branch from `main` and open a pull request into `main`. **Do not merge without an OK from Michelle or Mithul: merging publishes.**
+- Cloudflare also builds a test copy of each pull request and comments its status there. The test copy has no database, so its forms show an error. It needs the empty `previews` block in `wrangler.jsonc`.
 - Sites and `stl-2027-preview` no longer affect kazaconnect.com.
 - GitHub Pages also builds `main`, but it cannot run the sign-up forms and does not serve the domain.
 - The older New York version is in `main`’s history (commit `1b937be`).
