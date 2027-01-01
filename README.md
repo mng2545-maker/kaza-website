@@ -16,13 +16,16 @@ kazaconnect.com is published through Sites from this branch (`stl-2027-preview`)
 - [x] One zoom on the home page: the navy crest opening. The second zoom through the door is gone.
 - [x] First screen: the headline with a short "What is Kaza?" beside it, then "How Kaza works". The "Could we live together?" demo moved below the guest list. The door picture is off the home page.
 - [x] The rooftop photo is off every page. Other photos took its place.
-- [x] "How Kaza works" is a timeline: pick your city, events before you move, events in your new city, then "Coming soon": plan your own events and see friends on a map. The friend map and user-made events are not built. Location sharing is described as a choice.
-- [ ] The Join form asks only where you are moving. Events before a move also need the city you live in now.
+- [x] "How Kaza works" is the original idea map (phone, then real life: events before you move, then in your new city) with a "Coming soon" extension: plan your own events and see friends on a map. The friend map and user-made events are not built. Location sharing is described as a choice.
+- [x] The "Interns & full-time · Launching 2027" line is off the first screen for now.
+- [x] Swiping is with everyone on the app headed to your city, not only people near you. Events are where matches (and new friends) can meet in person, including people who match, live in the same area and attend the same event.
+- [x] The waitlist and the proposal are now two separate screens with different designs: `join.html` asks one question at a time and fills in a ticket; `propose.html` is a single-page proposal builder with a preview of the event.
+- [ ] The waitlist asks only where you are moving. Events before a move also need the city you live in now.
 - [x] "How Kaza works" replaced the first idea map ("Your move, mapped out").
 - [x] Interactive United States events map on Home and on the new Events page, with 26 sample events in 12 cities
 - [x] No launch city. Kaza and Brand × Kaza events are planned city by city. Chicago stays as the worked example in the demos.
-- [x] No interest communities or short videos. The friend map appears only as "Coming soon" on the timeline.
-- [x] The Join form asks which city you are moving to, and offers events only
+- [x] No interest communities or short videos. The friend map appears only as "Coming soon" on the How Kaza works map.
+- [x] The waitlist asks which city you are moving to, and offers events only
 - [ ] Publish to kazaconnect.com (steps below)
 - [ ] After publishing, check that the map shows streets when zoomed in. It could not be tested against the real map service before publishing.
 
@@ -56,21 +59,21 @@ The new opening is in `index.html` and `assets/threshold.css`. It is driven by `
 
 The preview still uses the existing URL and branch name `stl-2027-preview` to preserve shared links. Anyone can join the waitlist. Demo data is set in Chicago as an example. Keep changes to this website separate from the native app and GitHub Pages on `main`.
 
-Scroll down the homepage to the "Could we live together?" demo, or open The app. The Mission page has sample introductions and replies that link to the roommate and event demos. The skyline switch on About also changes each neighborhood’s itinerary. Join previews a signed postcard and shows a photo only when the server confirms the signup. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
+Scroll down the homepage to the "Could we live together?" demo, or open The app. The Mission page has sample introductions and replies that link to the roommate and event demos. The skyline switch on About also changes each neighborhood’s itinerary. Join fills in a ticket as you answer and stamps it only when the server confirms the signup. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
 
 - Try `app.html#roommates`. Tap a photo to see more, compare routines, then swipe or use Yes and Pass. Zoe is a mutual match with the default sample. Choose replies, open the proposed plan and return to the same conversation from Chats. Expand demo keeps the same state and Escape closes it. Use `app.html#profile` to try different answers. The example ranks three profiles by agreements on household habits, rent range, move month and scenarios. It never uses names, schools or job titles.
 - Try `app.html#city`. Each pin opens a Kaza or Brand × Kaza plan. Select a photo pin or swipe between plans. List shows the schedule by time. Open the event photo for details. Tap a guest to try a conversation and arrange to walk in together. Only one meetup is active per event. Removing a meetup keeps the RSVP. Canceling the RSVP clears the meetup. All chats stay in the page until reload. On the homepage the invitations and the guest prints share the same Friday plan. Open an invite, choose Meet the group, then select a portrait and try Say hi. The guestbook has a short fictional exchange for each person. Switching events preserves the page’s sample RSVPs. No live locations or user event posting.
-- Partner proposals open `join.html#partner` and the three event examples use `#partner-1` through `#partner-3`. Changing a sample ticket’s group size pre-fills the proposal via the seats parameter. Proposals require manual review. Submitting does not publish events.
+- Partner proposals open `propose.html` and the three event examples use `#partner-1` through `#partner-3`. Changing a sample ticket’s group size pre-fills the proposal via the seats parameter. Old `join.html#partner` links forward there. Proposals require manual review. Submitting does not publish events.
 
 **Waitlist and hosting**
 
-The Join page sends only the form fields to the same-origin `POST /api/signup`. The Sites Worker writes signups and partner proposals to a private D1 database bound as `DB`. There is no public read route. The Sites owner can review the signups table. A repeat signup with the same email is idempotent. Form success confirms storage, not email delivery. No automated email sender is configured. Do not put contact data in this repo.
+The Join and proposal pages send only the form fields to the same-origin `POST /api/signup`. The proposal’s business name, event type, city, group size, audience and timing are written as lines at the top of the `proposal` column, so the database did not change. The Sites Worker writes signups and partner proposals to a private D1 database bound as `DB`. There is no public read route. The Sites owner can review the signups table. A repeat signup with the same email is idempotent. Form success confirms storage, not email delivery. No automated email sender is configured. Do not put contact data in this repo.
 
 Every footer links to `join.html#privacy`. The private `requests` table receives email, topic and time via `POST /api/request`. Assign an owner to check it regularly. These are requests for human follow-up, with no automatic email, unsubscribe or deletion. Verify control of the address before disclosing data or removing someone. Document the outcome privately. Treat all form values as untrusted text when exporting, especially in spreadsheets.
 
-Before each release, check all seven pages at narrow phone and desktop widths. Tab through the opening and the home page in both directions. Check Escape in the menu and invitation, the event map, both profile paths and form errors. Repeat with reduced motion, large text and screen readers. Use isolated test data for the forms. Automated checks alone cannot establish WCAG conformance.
+Before each release, check all eight pages at narrow phone and desktop widths. Tab through the opening and the home page in both directions. Check Escape in the menu and invitation, the event map, both profile paths and form errors. Repeat with reduced motion, large text and screen readers. Use isolated test data for the forms. Automated checks alone cannot establish WCAG conformance.
 
-Run `node server/test.mjs` with Node 24 for local in-memory storage tests. Run `node server/build.mjs /tmp/kaza-output` for a standalone Worker and ordered SQL migrations. Deploy with Sites using a Worker manifest with the same project ID and `"d1":"DB"`. Keep applied migrations intact. A static HTML server can display the seven pages but cannot collect signups. The Join form reports an error if storage is unavailable.
+Run `node server/test.mjs` with Node 24 for local in-memory storage tests. Run `node server/build.mjs /tmp/kaza-output` for a standalone Worker and ordered SQL migrations. Deploy with Sites using a Worker manifest with the same project ID and `"d1":"DB"`. Keep applied migrations intact. A static HTML server can display the eight pages but cannot collect signups. Both forms report an error if storage is unavailable.
 
 **Logo palette and city guide**
 
@@ -111,17 +114,18 @@ From the website directory run `python3 -m http.server 3000 --bind 127.0.0.1` an
 
 ## What is where
 
-- `index.html`, `app.html`, `events.html`, `mission.html`, `about.html`, `partners.html`, `join.html`: one file per page. The header and footer are repeated in each, so change them in all seven.
+- `index.html`, `app.html`, `events.html`, `mission.html`, `about.html`, `partners.html`, `join.html`, `propose.html`: one file per page. The header and footer are repeated in each, so change them in all eight.
 - `assets/site.css`: colours, layout and transitions. Local fonts and licenses are in `assets/fonts/`.
 - `assets/intro.css` styles the first screen of the home page.
 - `assets/arrival.css` and `assets/arrival.js` control the homepage header, Friday prints and sample invitation conversations. Their door and photo reel styles are no longer used.
 - `assets/threshold.js` zooms through the crest in the opening at the top of the home page, and `assets/threshold.css` lays out the opening. Reduced motion keeps everything in ordinary document flow. Test forward and reverse scrolling, keyboard activation and mobile orientation changes.
 - `assets/studio.js` supplies the same interactive phone to the homepage and standalone tour.
 - `assets/saturday.css` and `assets/saturday.js` handle the new guide. Its drawings are `morning.svg` and `block.svg`.
-- `assets/site.js`: mobile navigation and scroll effects. The Join form is in `assets/postcard.js`.
+- `assets/site.js`: mobile navigation and scroll effects.
+- `assets/waitlist.js` and `assets/waitlist.css` run the step-by-step waitlist and the help form on `join.html`. `assets/propose.js` and `assets/propose.css` run the proposal builder.
 - `assets/rooms.css` and `assets/rooms.js` provide the cross-page doorway transition, product tour and partner links. The transition uses `assets/door-mark.svg` in browsers with cross-document View Transitions enabled. Reduced motion uses ordinary page navigation.
 - The `profile`, `matching` and `map-demo` scripts and stylesheets under `assets/` power the app previews. A local `kaza:profile` event updates the comparison after approval or clears it when roommate mode is off.
-- The `local`, `story`, `host` and `postcard` files cover day and dusk, the Mission story, partner ideas and the Join form respectively.
+- The `local`, `story` and `host` files cover day and dusk, the Mission story and partner ideas. `postcard` (the old shared form) was removed.
 - `assets/city-print.svg` and `assets/boat.svg` illustrate Chicago on Lake Michigan. The old St. Louis skyline and river are archived.
 - Archived and unused in this preview are `assets/nyc.webp`, `assets/nyc-tall.webp`: the map of downtown Manhattan, for wide screens and phones. It is drawn from OpenStreetMap and Overture Maps data, so keep the credit line on the page.
 - `assets/street.webp`, `dinner.webp`, `station.webp`, `tennis.webp`, `roof.webp`, `movein.webp`: the large photos.

@@ -20,8 +20,8 @@
 <script src="assets/boot.js?v=30"></script>
 <link rel="stylesheet" href="assets/access.css?v=32">
 <link rel="stylesheet" href="assets/guestbook.css?v=34">
-<link rel="stylesheet" href="assets/flow.css?v=42">
-<link rel="stylesheet" href="assets/intro.css?v=41">
+<link rel="stylesheet" href="assets/flow.css?v=45">
+<link rel="stylesheet" href="assets/intro.css?v=44">
 <link rel="stylesheet" href="assets/maplibre-gl.css?v=40">
 <link rel="stylesheet" href="assets/events-map.css?v=40">
 </head><body class="home">
@@ -67,13 +67,12 @@
 </header>
 <section id="content" tabindex="-1" class="hello" aria-labelledby="hello">
 <div class="hello-slogan">
-  <p class="hello-tag">Interns &amp; full-time &middot; Launching 2027</p>
   <h1 id="hello"><span>New city.</span> <span>No strangers.</span> <span>Join the club.<svg class="swash" viewBox="0 0 430 40" aria-hidden="true"><path pathLength="1" d="M6 30C112 11 274 6 421 18"/></svg></span></h1>
 </div>
 <div class="hello-brief">
   <h2>What is Kaza?</h2>
   <p>Kaza is an app and a community for people moving to a big city for an internship or a full&#8209;time job.</p>
-  <p>Swipe to find a roommate. Before you move, meet people near you who are headed to the same city. Once you’re there, make more friends at Kaza and Brand&nbsp;×&nbsp;Kaza events.</p>
+  <p>Swipe for a roommate among everyone on Kaza headed to your city, not just people near you. Then meet in real life at Kaza and Brand&nbsp;×&nbsp;Kaza events, where you could find your future roommate or best friend.</p>
 </div>
 <div class="hello-actions">
   <a class="btn" href="join.html">Join the waitlist</a>
@@ -85,30 +84,51 @@
 <section class="flow" id="how" aria-labelledby="how-title">
   <div class="flow-head">
     <h2 id="how-title">How Kaza<br><em>works</em></h2>
-    <p>Say you’re moving to Chicago for an internship or a full-time job. You can start meeting your people before you get there.</p>
+    <p>Say you’re moving to Chicago for an internship or a full-time job. Here’s how Kaza gets you from your phone to real people, starting before you get there.</p>
   </div>
-  <ol class="trip">
-    <li>
-      <p class="trip-when">Start on your phone</p>
-      <div class="trip-art"><img src="assets/arch-roommates.webp" alt="" loading="lazy"></div>
+  <div class="flow-zones" aria-hidden="true"><span>On your phone</span><span>In real life</span><span class="soon">Coming soon</span></div>
+  <ol class="flow-map">
+    <li class="flow-node">
+      <img src="assets/station.webp" alt="" loading="lazy">
       <h3>Pick your city</h3>
-      <p>Tell Kaza where you’re headed. Swipe to find a roommate, or skip that if you already have a place.</p>
+      <p>Tell Kaza where you’re headed and when.</p>
+      <span class="flow-note">say, Chicago</span>
     </li>
-    <li>
-      <p class="trip-when">Before you move</p>
-      <div class="trip-art"><img src="assets/dinner.webp" alt="" loading="lazy"></div>
-      <h3>Meet your people early</h3>
-      <p>Go to events where you live now and meet others moving to the same city. Building friendships first makes the move less intimidating.</p>
+    <li class="flow-link" aria-hidden="true">
+      <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 50C55 50 45 25 96 25M4 50C55 50 45 75 96 75"/></svg>
+      <svg class="tall" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 8C50 55 25 45 25 92M50 8C50 55 75 45 75 92"/></svg>
     </li>
-    <li>
-      <p class="trip-when">In your new city</p>
-      <div class="trip-art"><img src="assets/arch-run.webp" alt="" loading="lazy"></div>
-      <h3>Grow your circle</h3>
-      <p>Go to Kaza-hosted events to widen your social network and make new friends.</p>
+    <li class="flow-fork">
+      <ul aria-label="Two ways in">
+        <li><img src="assets/arch-roommates.webp" alt="" loading="lazy"><div><h3>Swipe for a roommate</h3><p>Swipe everyone on Kaza headed there, wherever they live now. Chat once you both say yes.</p></div></li>
+        <li><img src="assets/arch-pilates.webp" alt="" loading="lazy"><div><h3>Or just come to events</h3><p>Already have a place? Skip the swiping and sign up for events.</p></div></li>
+      </ul>
     </li>
-    <li class="trip-soon">
-      <p class="trip-when">Coming soon</p>
-      <div class="trip-art trip-map" aria-hidden="true">
+    <li class="flow-link" aria-hidden="true">
+      <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 25C55 25 45 50 96 50M4 75C55 75 45 50 96 50"/></svg>
+      <svg class="tall" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M25 8C25 55 50 45 50 92M75 8C75 55 50 45 50 92"/></svg>
+    </li>
+    <li class="flow-node">
+      <img src="assets/arch-run.webp" alt="" loading="lazy">
+      <h3>Meet before you move</h3>
+      <p>Go to events where you live and meet people heading to the same city, so the move feels less intimidating.</p>
+    </li>
+    <li class="flow-link" aria-hidden="true">
+      <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 50H94"/></svg>
+      <svg class="tall" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 8V92"/></svg>
+    </li>
+    <li class="flow-node">
+      <img src="assets/arch-friends.webp" alt="" loading="lazy">
+      <h3>Grow your circle there</h3>
+      <p>In your new city, go to Kaza and Brand × Kaza events and make new friends.</p>
+    </li>
+    <li class="flow-link flow-later" aria-hidden="true">
+      <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 50H94"/></svg>
+      <svg class="tall" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 8V92"/></svg>
+    </li>
+    <li class="flow-node flow-soon">
+      <p class="flow-soon-tag">Coming soon</p>
+      <div class="flow-friends" aria-hidden="true">
         <svg viewBox="0 0 200 250" preserveAspectRatio="none"><path d="M-10 78 210 46M-10 168 210 136M52-10 78 260M146-10 132 260M-10 226 210 214"/></svg>
         <img src="assets/p2.webp" alt="" loading="lazy"><img src="assets/p4.webp" alt="" loading="lazy"><img src="assets/p6.webp" alt="" loading="lazy">
         <span>Tacos, Fri 7 pm</span>
@@ -117,6 +137,13 @@
       <p>Plan events with your new friend group or the friends you already have, and see each other on the map.</p>
     </li>
   </ol>
+  <div class="match">
+    <div class="match-faces" aria-hidden="true"><img src="assets/p2.webp" alt="" loading="lazy"><img src="assets/p4.webp" alt="" loading="lazy"></div>
+    <div>
+      <h3>Swipe, match, then meet at an event</h3>
+      <p>Matched with a roommate who lives in your area? If you’re both going to the same event, that’s your chance to meet in real life, at a time that already works for you both.</p>
+    </div>
+  </div>
   <div class="flow-end">
     <a class="btn" href="join.html">Join the waitlist</a>
     <a class="go" href="join.html?want=plans">Sign up just for events</a>

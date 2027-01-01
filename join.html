@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en" id="top"><head><meta charset="utf-8">
-<title>Join | Kaza</title>
+<title>Join the waitlist | Kaza</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Join the Kaza waitlist for roommates and events, or just for events. Brands can propose an event.">
+<meta name="description" content="Join the Kaza waitlist to find a roommate and events in the city you’re moving to.">
 <meta name="theme-color" content="#141f31">
 <link rel="icon" href="assets/icon.svg?v=28" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=28">
 <link rel="preload" as="image" href="assets/door-mark.svg?v=28">
 <link rel="stylesheet" href="assets/rooms.css?v=42">
-<link rel="stylesheet" href="assets/postcard.css?v=29">
 <script src="assets/boot.js?v=30"></script>
 <link rel="stylesheet" href="assets/access.css?v=32">
 <link rel="stylesheet" href="assets/details.css?v=36">
+<link rel="stylesheet" href="assets/waitlist.css?v=46">
 </head><body class="inner join-page">
 <a class="skip-link" href="#content">Skip to content</a>
 
@@ -38,67 +38,50 @@
 </header>
 
 <main id="content" tabindex="-1">
-<section class="letterbox"><div class="post-title">
-<h1>Count<br> me in.</h1>
-<p>For interns and new full-time hires. We’ll email you when Kaza launches in 2027.</p>
-<figure class="snapshots" aria-hidden="true">
-  <div><img src="assets/station.webp" alt=""></div>
-  <figcaption>Coffee at ten?</figcaption>
-  <svg viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-    <path d="M115 4C106 43 41 78 48 34 52 9 95 49 6 48M21 35L5 48 22 61"/>
-  </svg>
-</figure>
-</div>
-<div class="envelope"><div class="postage" aria-hidden="true">
-<svg class="stamp" viewBox="0 0 120 144" fill="currentColor">
-  <path d="M0 0h120v144H0z" fill="#e9eff7"/>
-  <path d="M8 8h104v128H8z"/>
-  <g fill="#779bcb">
-    <path d="M12 12h96v90H12z"/>
-    <text x="60" y="126" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="18">NEW CITY</text>
-  </g>
-  <circle cx="76" cy="61" r="18" fill="#ffffff"/>
-  <path d="M12 91V64h10v7h6V54h3v-4h5v4h3v23h6v-6h8v11h7V70h8v10h6V66h9v12h8V59h5v-6h4v6h8v32z"/>
-  <path d="M39 85V50h7V32h3V19h1v13h9V19h1v13h4v15h5v18h7v20Z" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/>
-  <path fill="none" stroke="#ffffff" stroke-width="2" d="M13 87h94m-86 6h52m8 0h21m-72 5h60M15 67h1m2 0h1m12-9h1m3 0h1m-5 5h1m3 0h1m59-1h1m4 0h1m-6 5h1m4 0h1"/>
-  <path d="M20 27q5 0 8 4 2-6 8-7-7-2-9 4-3-3-7-1m12 9q3 0 5 3 1-4 6-6-5 0-7 3-2-2-4 0"/>
-</svg>
-<svg class="cancel" viewBox="0 0 174 86" stroke="currentColor" stroke-width="2" fill="none">
-  <circle cx="43" cy="43" r="40"/><circle cx="43" cy="43" r="36" stroke-width="1"/>
-  <path d="M12 31h62M12 55h62M91 21q16-8 40 0t42 0M91 35q16-8 40 0t42 0M91 49q16-8 40 0t42 0M91 63q16-8 40 0t42 0"/>
-  <g fill="currentColor" stroke="none" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="700" letter-spacing="1">
-    <text x="43" y="26" font-size="13">KAZA</text><text x="43" y="50" font-size="19">2027</text><text x="43" y="68" font-size="11">USA</text>
-  </g>
-</svg>
-</div>
+<section class="wl" aria-labelledby="wl-title">
+<div class="wl-main">
+<h1 id="wl-title">Count me in.</h1>
+<p class="wl-lead">For interns and new full-time hires. We’ll email you when Kaza launches in 2027.</p>
 <form id="f" method="post" action="api/signup" novalidate>
 <input type="text" id="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
-<p class="salute">Dear Kaza,</p>
-<fieldset><legend>What brings you here?</legend><div class="seg">
-<label><input type="radio" name="who" id="who-user" value="user" checked><span>Waitlist</span></label>
-<label><input type="radio" name="who" id="who-partner" value="partner"><span>Partner with us</span></label>
-</div></fieldset>
-<div class="f"><label for="name">First name</label><input id="name" maxlength="60" placeholder="Alex" autocomplete="given-name"></div>
-<div class="f"><label for="email">Email (required)</label><input id="email" maxlength="254" placeholder="alex@example.com" required type="email" autocomplete="email" aria-describedby="msg"></div>
-<div class="f" data-for="user"><label for="city">Which city are you moving to?</label><input id="city" maxlength="80" placeholder="Chicago, New York, Seattle…"></div>
-<div class="f" data-for="user"><label for="want">Interested in</label><select id="want"><option value="both">A roommate and events</option><option value="roommates">Finding a roommate</option><option value="plans">Just going to events</option></select></div>
-<div class="f" data-for="partner" hidden><label for="note" id="nl">What would you host, and in which city? (required)</label><textarea id="note" aria-describedby="msg" maxlength="1000" rows="4" placeholder="A Sunday book swap at our shop in Austin…"></textarea></div>
-<p class="signoff" aria-hidden="true" hidden><span>See you there,</span> <b></b></p>
-<div class="dispatch">
-<button class="btn" id="send">Join the waitlist</button>
-<p class="preview-note">Only your email is required for launch updates.</p>
-</div>
+<p class="wl-progress" aria-live="polite"><span id="step-label">Step 1 of 3</span><i></i><i></i><i></i></p>
+<fieldset class="wl-step" data-step="1"><legend tabindex="-1">Where are you moving?</legend>
+<div class="wl-cities"><label><input type="radio" name="spot" value="New York"><span>New York</span></label><label><input type="radio" name="spot" value="Chicago"><span>Chicago</span></label><label><input type="radio" name="spot" value="San Francisco"><span>San Francisco</span></label><label><input type="radio" name="spot" value="Seattle"><span>Seattle</span></label><label><input type="radio" name="spot" value="Boston"><span>Boston</span></label><label><input type="radio" name="spot" value="Austin"><span>Austin</span></label><label><input type="radio" name="spot" value="Los Angeles"><span>Los Angeles</span></label><label><input type="radio" name="spot" value="Washington, DC"><span>Washington, DC</span></label></div>
+<label class="wl-field" for="city">Somewhere else?<input id="city" maxlength="80" placeholder="Type your city" autocomplete="off"></label>
+<div class="wl-nav"><button type="button" class="btn wl-next">Next</button></div>
+</fieldset>
+<fieldset class="wl-step" data-step="2"><legend tabindex="-1">What are you looking for?</legend>
+<div class="wl-wants"><label><input type="radio" name="want" value="both" checked><span><img src="assets/arch-friends.webp" alt=""><b>A roommate and events</b><small>Swipe for a roommate and meet people in person.</small></span></label><label><input type="radio" name="want" value="roommates"><span><img src="assets/arch-roommates.webp" alt=""><b>Just a roommate</b><small>Swipe, and chat once you both say yes.</small></span></label><label><input type="radio" name="want" value="plans"><span><img src="assets/arch-run.webp" alt=""><b>Just events</b><small>Already have a place? Come meet people.</small></span></label></div>
+<div class="wl-nav"><button type="button" class="wl-back">Back</button><button type="button" class="btn wl-next">Next</button></div>
+</fieldset>
+<fieldset class="wl-step" data-step="3"><legend tabindex="-1">Where should we email you?</legend>
+<label class="wl-field" for="name">First name<input id="name" maxlength="60" placeholder="Alex" autocomplete="given-name"></label>
+<label class="wl-field" for="email">Email (required)<input id="email" type="email" maxlength="254" placeholder="alex@example.com" required autocomplete="email" aria-describedby="msg"></label>
+<div class="wl-nav"><button type="button" class="wl-back">Back</button><button class="btn" id="send">Join the waitlist</button></div>
+<p class="wl-small">Only your email is required. <a href="#privacy">How we use your information</a></p>
+</fieldset>
 <p id="msg" role="status" aria-atomic="true"></p>
-<a class="data-link" href="#privacy">How we use your information</a></form><div id="proof" hidden tabindex="-1"><h2 class="salute"></h2><p></p>
-<div class="mail-print" aria-hidden="true"><img alt="" src="assets/station.webp"><span>See you there</span></div><a class="btn" href="app.html">Explore Kaza</a></div></div></section>
+</form>
+<div id="proof" hidden tabindex="-1"><h2>You’re on the list.</h2><p>We’ll email you when the app launches. Until then, you can try the demo.</p><a class="btn" href="app.html">Explore Kaza</a></div>
+</div>
+<aside class="wl-ticket" aria-hidden="true">
+<p class="wl-brand">Your Kaza ticket</p>
+<dl>
+<div class="wl-to"><dt>Moving to</dt><dd data-t="city">Your city</dd></div>
+<div><dt>Looking for</dt><dd data-t="want">A roommate and events</dd></div>
+<div><dt>Name</dt><dd data-t="name">You</dd></div>
+</dl>
+<p class="wl-stamp">See you there</p>
+</aside>
+</section>
 <section class="privacy-help" id="privacy" tabindex="-1" aria-labelledby="privacy-title">
 <div><h2 id="privacy-title">Privacy &amp;<br>accessibility</h2>
-<p>Only the forms on this page send your answers to Kaza. The app demo runs in your browser. Its matches, messages and RSVPs are fictional.</p>
+<p>Only the waitlist, proposal and help forms send your answers to Kaza. The app demo runs in your browser. Its matches, messages and RSVPs are fictional.</p>
 <p>Use Tab to move between controls or turn on reduced motion on your device to skip the doorway zoom. If anything gets in your way, you can request help below.</p></div>
 <div class="questions">
 <details><summary>What does Kaza keep?</summary>
 <p>When you join the waitlist, we store your email, interest and signup time, plus your first name and city if you enter them. We use this to plan the launch and email you when Kaza opens.</p>
-<p>For event proposals we keep your email, first name if supplied, idea and submission time to review your proposal and follow up. Please leave out personal details about guests.</p></details>
+<p>For event proposals we keep your email, first name if supplied, the event details you enter (business or group name, city, type, group size, audience, timing and idea) and submission time, to review your proposal and follow up. Please leave out personal details about guests.</p></details>
 <details><summary>Who can see my information?</summary>
 <p>Kaza stores form entries in a private database on our hosting platform. People with authorized database access and our hosting providers can process this information. Your entry does not appear on the website.</p>
 <p>Our hosting providers may process technical information such as IP addresses to deliver and protect the site. This site doesn’t use advertising trackers.</p>
@@ -134,6 +117,6 @@
 <small><span>Launching 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
 <script src="assets/site.js?v=39"></script>
-<script src="assets/rooms.js?v=35"></script>
-<script type="module" src="assets/postcard.js?v=40"></script>
+<script src="assets/rooms.js?v=46"></script>
+<script src="assets/waitlist.js?v=46"></script>
 </body></html>

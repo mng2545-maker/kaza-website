@@ -52,7 +52,7 @@ plans.forEach(article=>{
     more.disabled=size===12;
     field.querySelector('output').textContent=size+' people';
     stub.textContent=size+' '+unit;
-    link.href='join.html?seats='+size+link.hash;
+    link.href='propose.html?seats='+size+link.hash;
     if(step && !matchMedia('(prefers-reduced-motion: reduce)').matches){
       stub.animate([{transform:'translateY(4px)',opacity:.4},{transform:'none',opacity:1}],{duration:220});
     }

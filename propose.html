@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" id="top"><head><meta charset="utf-8">
+<title>Send a proposal | Kaza</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Brands, businesses and groups can propose a Brand × Kaza event.">
+<meta name="theme-color" content="#141f31">
+<link rel="icon" href="assets/icon.svg?v=28" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=28">
+<link rel="preload" as="image" href="assets/door-mark.svg?v=28">
+<link rel="stylesheet" href="assets/rooms.css?v=42">
+<script src="assets/boot.js?v=30"></script>
+<link rel="stylesheet" href="assets/access.css?v=32">
+<link rel="stylesheet" href="assets/details.css?v=36">
+<link rel="stylesheet" href="assets/propose.css?v=46">
+</head><body class="inner propose-page">
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="pad">
+<a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
+<nav aria-label="Main">
+<a href="app.html">The app</a>
+<a href="events.html">Events</a>
+<a href="mission.html">Our mission</a>
+<a href="about.html">About</a>
+<a href="partners.html">Partners</a>
+</nav>
+<a class="btn header-cta" href="index.html">Back home <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<details class="menu"><summary>Menu</summary><div>
+<a href="index.html">Home</a>
+<a href="app.html">The app</a>
+<a href="events.html">Events</a>
+<a href="mission.html">Our mission</a>
+<a href="about.html">About</a>
+<a href="partners.html">Partners</a>
+<a href="join.html">Join the waitlist</a>
+</div></details>
+</header>
+
+<main id="content" tabindex="-1">
+<section class="pr" aria-labelledby="pr-title">
+<div class="pr-head">
+<p class="pr-kicker">Brand × Kaza</p>
+<h1 id="pr-title">Send a proposal</h1>
+<p>Tell us what you’d like to host for people moving to your city. Kaza reviews every proposal before anything goes on the map.</p>
+</div>
+<div class="pr-grid">
+<form id="pr" method="post" action="api/signup" novalidate>
+<input type="text" id="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+<fieldset class="pr-block"><legend><i aria-hidden="true">1</i>The event</legend>
+<fieldset class="pr-choice pr-wide"><legend>What kind of event?</legend><div><label><input type="radio" name="type" value="Dinner" checked><span>Dinner</span></label><label><input type="radio" name="type" value="Run club"><span>Run club</span></label><label><input type="radio" name="type" value="Fitness class"><span>Fitness class</span></label><label><input type="radio" name="type" value="Coffee meetup"><span>Coffee meetup</span></label><label><input type="radio" name="type" value="Something else"><span>Something else</span></label></div></fieldset>
+<label class="pr-field" for="city">City<input id="city" maxlength="80" placeholder="Chicago"></label>
+<label class="pr-field" for="size">How many people can you welcome?<input id="size" type="number" min="2" max="1000" inputmode="numeric" placeholder="20"></label>
+<fieldset class="pr-choice pr-wide"><legend>Who is it for?</legend><div><label><input type="radio" name="audience" value="People about to move"><span>People about to move</span></label><label><input type="radio" name="audience" value="People who just arrived"><span>People who just arrived</span></label><label><input type="radio" name="audience" value="Both" checked><span>Both</span></label></div></fieldset>
+<fieldset class="pr-choice pr-wide"><legend>When could you host?</legend><div><label><input type="radio" name="when" value="Weeknights"><span>Weeknights</span></label><label><input type="radio" name="when" value="Weekends"><span>Weekends</span></label><label><input type="radio" name="when" value="Flexible" checked><span>Flexible</span></label></div></fieldset>
+</fieldset>
+<fieldset class="pr-block"><legend><i aria-hidden="true">2</i>Your idea</legend>
+<label class="pr-field pr-wide" for="idea">What would you host? (required)<textarea id="idea" maxlength="600" rows="5" required placeholder="A Sunday book swap at our shop, with coffee and one big table…" aria-describedby="msg"></textarea></label>
+<p class="pr-count pr-wide"><span id="count">0</span> of 600</p>
+</fieldset>
+<fieldset class="pr-block"><legend><i aria-hidden="true">3</i>About you</legend>
+<label class="pr-field pr-wide" for="biz">Business or group name<input id="biz" maxlength="80" autocomplete="organization"></label>
+<label class="pr-field" for="name">First name<input id="name" maxlength="60" autocomplete="given-name"></label>
+<label class="pr-field" for="email">Email (required)<input id="email" type="email" maxlength="254" required autocomplete="email" aria-describedby="msg"></label>
+</fieldset>
+<div class="pr-send"><button class="btn" id="send">Send proposal</button>
+<p>We use these details to review your proposal and follow up. <a href="join.html#privacy">How we use your information</a></p></div>
+<p id="msg" role="status" aria-atomic="true"></p>
+</form>
+<aside class="pr-preview" aria-label="Preview of your event">
+<p class="pr-label">Preview of your event</p>
+<div class="pr-card">
+<div class="pr-photo"><img id="pv-photo" src="assets/dinner.webp" alt=""><span id="pv-brand">Your business × Kaza</span></div>
+<div class="pr-body"><h2 id="pv-title">Dinner</h2><p id="pv-meta">Your city · Flexible</p><p id="pv-who">For people about to move and new arrivals</p><p id="pv-idea">Your idea shows up here as you type.</p></div>
+</div>
+<p class="pr-note">A rough preview that only you can see. Nothing is published until Kaza reviews it.</p>
+</aside>
+</div>
+<div id="sent" hidden tabindex="-1"><h2>Proposal sent.</h2>
+<ol><li><b>Received</b><span>We have your idea.</span></li><li><b>Review</b><span>Kaza looks it over.</span></li><li><b>Follow-up</b><span>We email you about next steps.</span></li></ol>
+<a class="btn" href="partners.html#idea">More hosting ideas</a></div>
+</section>
+</main>
+
+<footer class="pad">
+<a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
+<nav aria-label="Footer">
+<a href="app.html">The app</a>
+<a href="events.html">Events</a>
+<a href="mission.html">Our mission</a>
+<a href="about.html">About</a>
+<a href="partners.html">Partners</a>
+<a href="index.html#city-guide">City guide</a>
+<a href="join.html">Join the waitlist</a>
+</nav>
+<a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<small><span>Launching 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
+</footer>
+<script src="assets/site.js?v=39"></script>
+<script src="assets/rooms.js?v=46"></script>
+<script src="assets/propose.js?v=46"></script>
+</body></html>

@@ -7,7 +7,6 @@
   padding:clamp(110px,10vw,170px) var(--gutter,6vw) clamp(56px,6vw,100px);outline:0;
 }
 .hello-slogan{grid-area:slogan;align-self:end}
-.hello-tag{font-size:clamp(15px,1.13vw,20px);font-weight:550;margin-bottom:18px}
 .hello h1{font:725 clamp(46px,min(7.1vw,15svh),142px)/.98 var(--display);letter-spacing:-.07em}
 .hello h1 span{display:table;position:relative}
 .hello-actions{grid-area:actions;align-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px}

@@ -1,48 +1,65 @@
-/* How Kaza works: a timeline from your phone to your own plans. */
+/* The idea map: from the app to meeting in person. */
 .flow{border-top:1px solid #ffffff24;background:var(--navy);color:white;padding:clamp(70px,8.8vw,160px) var(--gutter,max(6vw,(100vw - 1560px)/2))}
 .flow-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:20px 5vw}
 .home main .flow-head h2{line-height:1.02}
 .flow-head p{max-width:24em;font-size:clamp(18px,1.57vw,26px);line-height:1.42;color:var(--ice)}
 
-.trip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(44px,5vw,84px)}
-.trip>li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 clamp(10px,1.4vw,24px)}
-.trip-when{min-height:58px;font:600 clamp(23px,1.9vw,30px)/1 Caveat,cursive;color:var(--chalk,#a9cffc)}
-/* The route: a line through one dot per stop. It turns dashed on the way to what comes later. */
-.trip>li::before{content:"";position:absolute;z-index:1;left:50%;top:58px;width:20px;height:20px;border:5px solid var(--highlight);border-radius:50%;background:white;translate:-50% -50%}
-.trip>li::after{content:"";position:absolute;top:58px;left:0;right:0;border-top:3px solid var(--highlight);translate:0 -50%}
-.trip>li:first-child::after{left:50%}
-.trip>li:nth-child(3)::after{right:50%}
-.trip>li:last-child::after{left:-50%;right:50%;border-top-style:dashed}
-.trip>li.trip-soon::before{background:var(--navy);border-width:3px;border-style:dashed}
-.trip-art{width:min(100%,200px);aspect-ratio:4/5;margin:36px 0 20px;border-radius:200px 200px 14px 14px;overflow:hidden;flex:none}
-.trip-art img{width:100%;height:100%;object-fit:cover}
-.flow h3{font-size:clamp(20px,1.65vw,28px);letter-spacing:-.03em;margin-bottom:8px;text-wrap:balance}
-.trip p:not(.trip-when){font-size:clamp(15.5px,1.1vw,18px);line-height:1.5;color:var(--ice);max-width:19em;text-wrap:pretty}
+.flow-zones,.flow-map{display:grid;grid-template-columns:minmax(0,1fr) clamp(28px,3vw,60px) minmax(0,1.35fr) clamp(28px,3vw,60px) minmax(0,1fr) clamp(18px,2vw,40px) minmax(0,1fr) clamp(26px,2.8vw,52px) minmax(0,1fr)}
+.flow-zones{margin:clamp(44px,5vw,84px) 0 22px;font:600 26px/1 Caveat,cursive;color:var(--chalk,#a9cffc)}
+.flow-zones span{border-bottom:2px solid #ffffff38;padding-bottom:12px}
+.flow-zones span:first-child{grid-column:1/4}
+.flow-zones span:nth-child(2){grid-column:5/8}
+.flow-zones span.soon{grid-column:9;border-bottom-style:dashed}
+.flow-map{align-items:stretch}
+.flow-node{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flow-node img{width:min(100%,190px);aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 14px 14px;margin-bottom:18px}
+.flow h3{font-size:clamp(19px,1.55vw,26px);letter-spacing:-.03em;margin-bottom:6px;text-wrap:balance}
+.flow-map p{font-size:15.5px;line-height:1.5;color:var(--ice);max-width:19em;text-wrap:pretty}
+.flow-note{font:600 27px/1 Caveat,cursive;color:var(--chalk,#a9cffc);margin-top:10px;rotate:-3deg}
+.flow-fork ul{height:100%;display:grid;grid-template-rows:1fr 1fr;gap:20px}
+.flow-fork li{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid #ffffff38;border-radius:24px;background:#ffffff0d}
+.flow-fork img{width:84px;height:108px;object-fit:cover;border-radius:60px 60px 8px 8px;flex:none}
+.flow-link{position:relative;min-height:2px}
+.flow-link svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flow-link path{fill:none;stroke:var(--highlight);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.flow-link .tall{display:none}
+/* The extension: what comes later. The friends and plan in the drawing are made up. */
+.flow-later path{stroke-dasharray:6 7}
+.flow-map .flow-soon-tag{display:none;font:600 27px/1 Caveat,cursive;color:var(--chalk,#a9cffc);margin-bottom:16px}
+.flow-friends{position:relative;width:calc(min(100%,190px) - 14px);aspect-ratio:4/5;margin-bottom:25px;border-radius:200px 200px 14px 14px;overflow:hidden;background:#dfe8f7;outline:2px dashed var(--highlight);outline-offset:7px}
+.flow-friends svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:white;stroke-width:7}
+.flow-node .flow-friends img{position:absolute;width:24%;height:auto;aspect-ratio:1;margin:0;border:3px solid white;border-radius:50%;box-shadow:0 5px 14px #141f3140}
+.flow-friends img:nth-of-type(1){left:15%;top:25%}
+.flow-friends img:nth-of-type(2){right:11%;top:39%}
+.flow-friends img:nth-of-type(3){left:24%;bottom:11%}
+.flow-friends span{position:absolute;left:31%;top:57%;padding:6px 9px;border-radius:99px;background:var(--navy);color:white;font:650 11.5px/1 var(--font);white-space:nowrap}
 
-/* A drawing of the friend map that is coming. The people and plan are made up. */
-.trip-map{position:relative;background:#dfe8f7;outline:2px dashed var(--highlight);outline-offset:7px}
-.trip-map svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:white;stroke-width:7}
-.trip-map img{position:absolute;width:23%;height:auto;aspect-ratio:1;border:3px solid white;border-radius:50%;box-shadow:0 5px 14px #141f3140}
-.trip-map img:nth-of-type(1){left:17%;top:25%}
-.trip-map img:nth-of-type(2){right:13%;top:39%}
-.trip-map img:nth-of-type(3){left:25%;bottom:12%}
-.trip-map span{position:absolute;left:36%;top:57%;padding:6px 10px;border-radius:99px;background:var(--navy);color:white;font:650 12px/1 var(--font);white-space:nowrap}
+/* Swiping and events together: a match can meet in person. */
+.match{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px);max-width:880px;margin:clamp(44px,5vw,76px) auto 0;padding:clamp(22px,2.6vw,38px);border:1px solid #ffffff38;border-radius:28px;background:#ffffff0d}
+.match-faces{display:flex;flex:none}
+.match-faces img{width:clamp(68px,6.4vw,96px);height:auto;aspect-ratio:1;object-fit:cover;border:4px solid white;border-radius:50%}
+.match-faces img+img{margin-left:-20px}
+.match p{font-size:clamp(16px,1.2vw,19px);line-height:1.5;color:var(--ice);text-wrap:pretty}
 
 .flow-end{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:center;align-items:center;margin-top:clamp(44px,5vw,80px)}
 .flow .flow-end .btn{background:white;color:var(--navy);padding:0 28px;min-height:56px}
 .flow .flow-end .btn:hover{background:var(--mist)}
 .flow-end .go{color:white}
 
-@media(max-width:900px){
-  /* Same route, running down the page. */
-  .trip{grid-template-columns:minmax(0,1fr);max-width:520px;margin:44px auto 0}
-  .trip>li{align-items:flex-start;text-align:left;padding:0 0 46px 44px}
-  .trip>li:last-child{padding-bottom:0}
-  .trip-when{min-height:0;line-height:28px}
-  .trip>li::before{left:11px;top:14px}
-  .trip>li::after,.trip>li:first-child::after,.trip>li:nth-child(3)::after{top:14px;bottom:-14px;left:11px;right:auto;border-top:0;border-left:3px solid var(--highlight);translate:-50% 0}
-  .trip>li:nth-child(3)::after{border-left-style:dashed}
-  .trip>li:last-child::after{display:none}
-  .trip-art{width:170px;margin:18px 0 18px}
-  .trip-map{margin-left:7px}
+@media(min-width:1181px) and (max-width:1420px){
+  .flow-fork li{flex-direction:column;justify-content:center;text-align:center;gap:10px;padding:16px 12px}
+  .flow-fork img{width:64px;height:80px}
+}
+@media(max-width:1180px){
+  .flow-zones,.flow-map{grid-template-columns:minmax(0,1fr)}
+  .flow-zones{display:none}
+  .flow-map .flow-soon-tag{display:block}
+  .flow-friends{width:150px}
+  .match{flex-direction:column;text-align:center;max-width:620px}
+  .flow-map{max-width:620px;margin:44px auto 0}
+  .flow-link{height:54px}
+  .flow-link .wide{display:none}.flow-link .tall{display:block}
+  .flow-fork ul{grid-template-rows:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .flow-fork li{flex-direction:column;text-align:center;justify-content:flex-start;padding:18px 12px}
+  .flow-node img{width:150px}
 }
