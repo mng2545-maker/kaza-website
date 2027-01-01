@@ -1,52 +1,7 @@
 import {plans,selectPlan,attending,respondToPlan} from './plans.js?v=40';
-// The photos move on request, never on a timer.
-const hero = document.querySelector('.hangout');
-const frames = [...hero.querySelectorAll('.reel img')];
-const note = hero.querySelector('.scribble');
-const counter = hero.querySelector('.counter');
-const controls = hero.querySelector('.gallery-nav');
+// The sample invite shows the guests of whichever plan was picked last.
 let now = 0;
-function changePhoto(step) {
-  selectPlan(plans[(now + step + frames.length) % frames.length].id);
-}
-document.addEventListener('kaza:plan',({detail:plan})=>{
-  now = plans.indexOf(plan);
-  frames.forEach((image, i) => {
-    image.classList.toggle('current', i === now);
-    image.setAttribute('aria-hidden', String(i !== now));
-  });
-  const line=['pizza at six?', 'up for doubles?', 'dinner at seven?'][now];
-  note.querySelector('span').textContent=line;
-  note.setAttribute('aria-label',line+' Open the '+plan.title+' sample invitation');
-  counter.querySelector('b').textContent=plan.place;
-  counter.querySelector('time').textContent=plan.time;
-  counter.querySelector('time').dateTime=['18:00','17:00','19:00'][now];
-  counter.querySelector('.sr-only').textContent=plan.title+', photo '+(now+1)+' of '+frames.length+'. ';
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const el of [note.querySelector('span'),counter]) {
-      el.animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
-    }
-  }
-});
-controls.querySelectorAll('button').forEach((button,i) => {
-  button.addEventListener('click',()=>changePhoto(i ? 1 : -1));
-});
-controls.addEventListener('keydown', e => {
-  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  e.preventDefault();
-  changePhoto(e.key === 'ArrowRight' ? 1 : -1);
-});
-let origin;
-hero.addEventListener('touchstart', e => {
-  origin = e.touches.length === 1 && !e.target.closest('a,button') ? e.touches[0] : null;
-}, {passive:true});
-hero.addEventListener('touchend', e => {
-  if (!origin) return;
-  const dx = e.changedTouches[0].clientX - origin.clientX;
-  const dy = e.changedTouches[0].clientY - origin.clientY;
-  origin = null;
-  if (Math.abs(dx) > Math.max(50,Math.abs(dy)*1.4)) changePhoto(-Math.sign(dx));
-}, {passive:true});
+document.addEventListener('kaza:plan',({detail:plan})=>{ now = plans.indexOf(plan); });
 
 // A short conversation, including the part that makes showing up alone easier.
 const invites = {
@@ -75,15 +30,6 @@ const invites = {
 const dialog = document.querySelector('.invite-preview');
 const replies = dialog.querySelector('.reply-space');
 const printButtons = [...document.querySelectorAll('[data-hang]')];
-note.addEventListener('click', () => printButtons[now].click());
-// On a narrow screen the Friday prints form a horizontal strip. When the
-// visitor follows See events, land on the photo already in the doorway.
-hero.querySelector('.explore').addEventListener('click',()=>{
-  const strip=document.querySelector('.prints');
-  if(strip.scrollWidth>strip.clientWidth){
-    strip.scrollLeft=printButtons[now].offsetLeft-printButtons[0].offsetLeft;
-  }
-});
 const responses = new Map();
 document.addEventListener('kaza:rsvp',e=>{
   const key=e.detail;

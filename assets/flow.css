@@ -1,5 +1,5 @@
 /* The idea map: from the app to meeting in person. */
-.flow{background:var(--navy);color:white;padding:clamp(70px,8.8vw,160px) var(--gutter,max(6vw,(100vw - 1560px)/2))}
+.flow{border-top:1px solid #ffffff24;background:var(--navy);color:white;padding:clamp(70px,8.8vw,160px) var(--gutter,max(6vw,(100vw - 1560px)/2))}
 .flow-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:20px 5vw}
 .home main .flow-head h2{line-height:1.02}
 .flow-head p{max-width:24em;font-size:clamp(18px,1.57vw,26px);line-height:1.42;color:var(--ice)}
