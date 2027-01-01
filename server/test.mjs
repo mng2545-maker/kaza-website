@@ -2,6 +2,10 @@ import {signup} from './signup.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {schema} from './schema.mjs';
+
+const plain=sql=>sql.replace('IF NOT EXISTS ','').replace(/;\s*$/,'').replace(/\s+/g,' ').trim();
+assert.deepEqual(schema.map(plain),['drizzle/0000_signups.sql','drizzle/0001_requests.sql'].map(file=>plain(readFileSync(file,'utf8'))));
 
 const db=new DatabaseSync(':memory:');
 db.exec(readFileSync('drizzle/0000_signups.sql','utf8'));

@@ -1,0 +1,12 @@
+// Hosting settings for Cloudflare. "name" must match the project name in the Cloudflare dashboard.
+{
+  "name": "kaza-website",
+  "main": "server/cloudflare.mjs",
+  "compatibility_date": "2026-12-01",
+  "build": {"command": "node server/build-cloudflare.mjs"},
+  "assets": {"directory": "./dist", "binding": "ASSETS", "html_handling": "none", "run_worker_first": ["/assets/*.mp4"]},
+  // "database_id" is added once the kaza-waitlist database exists in Cloudflare. It is not a secret.
+  "d1_databases": [
+    {"binding": "DB", "database_name": "kaza-waitlist"}
+  ]
+}

@@ -8,11 +8,26 @@ The company website for Kaza: swipe to find a roommate where you are moving, the
 
 _Last updated: December 31, 2026_
 
-kazaconnect.com is published through Sites from this branch (`stl-2027-preview`). **Pushing or merging on GitHub does not update it.**
+**How the site goes live:** from GitHub, not from an AI tool. `main` is the website. Anyone, including an AI assistant, may write code, preview it and update GitHub. Publishing is Cloudflare’s job: once it is connected (checklist below), every merge into `main` goes live by itself.
 
-`main` was brought up to date with this branch on December 31, at Michelle’s request, so the repository’s front page shows the current site. Keep making changes here, then merge them into `main`. GitHub Pages builds `main`, but it cannot run the sign-up forms (they show an error there), and it does not update kazaconnect.com. The older New York version is in `main`’s history (commit `1b937be`).
+**Until that is done,** kazaconnect.com is still served through Sites and **pushing or merging on GitHub does not update it.**
 
-**Dec 31: swiping plus events (merged into this branch through pull request #6, not yet published)**
+- Start new work on a branch from `main` and open a pull request into `main`.
+- `stl-2027-preview` is only kept for publishing through Sites until the switch. Do not add new work there.
+- GitHub Pages also builds `main`, but it cannot run the sign-up forms and does not update kazaconnect.com.
+- The older New York version is in `main`’s history (commit `1b937be`).
+
+**Connect Cloudflare (one time, in Michelle’s Cloudflare account, which already holds kazaconnect.com)**
+
+- [x] Setup files on `main`: `wrangler.jsonc`, `package.json`, `server/cloudflare.mjs`, `server/build-cloudflare.mjs`, `server/schema.mjs`. Tested on a local copy of Cloudflare (pages, video, both forms), not yet on the real service.
+- [ ] Storage & Databases, D1, Create database, name `kaza-waitlist`. Copy its Database ID into `wrangler.jsonc` as `"database_id"` and merge. Cloudflare’s automatic build key cannot create the database itself, so do this before connecting.
+- [ ] Workers & Pages, Create application, import `kaza-website` from GitHub. Project name `kaza-website`, production branch `main`, build command empty, deploy command `npx wrangler deploy`.
+- [ ] On the `workers.dev` address, run the bear walk, play the video on an iPhone and send one test sign-up.
+- [ ] Copy any existing sign-ups out of the Sites database (ask Mithul).
+- [ ] Switch the domain. In DNS, delete the two `A` records for kazaconnect.com and the `www` `CNAME` to `custom-domains.chatgpt.site`. Then in the Worker: Settings, Domains & Routes, add `kazaconnect.com` and `www.kazaconnect.com`. Do these together, because the site is unreachable in between. Leave the `TXT` records. There are no email (`MX`) records.
+- [ ] Update this section and delete the Sites steps below.
+
+**Dec 31: swiping plus events (on `main`, not yet published)**
 
 - [x] Home headline: "New city. No strangers. Join the club."
 - [x] One zoom on the home page: the navy crest opening. The second zoom through the door is gone.
@@ -31,18 +46,18 @@ kazaconnect.com is published through Sites from this branch (`stl-2027-preview`)
 - [x] No launch city. Kaza and Brand × Kaza events are planned city by city. Chicago stays as the worked example in the demos.
 - [x] No interest communities or short videos. The friend map appears only as "Coming soon" on the How Kaza works map.
 - [x] The waitlist asks which city you are moving to, and offers events only
-- [ ] Publish to kazaconnect.com (steps below)
+- [ ] Publish to kazaconnect.com (either route above)
 
-**Publish**
+**Publish through Sites (only until the switch)**
 
-1. Pull the latest `stl-2027-preview`. Pull request #6 is already merged.
+1. Pull the latest `main` into `stl-2027-preview`.
 2. Run `node server/test.mjs`, then `node server/build.mjs /tmp/kaza-output`.
 3. Deploy that output through the existing Chicago Sites project, keeping its project ID and the `"d1":"DB"` binding. There are no new database migrations.
 4. On kazaconnect.com, click "See Kaza in real life" and check the video plays. Then send one test sign-up with your own email.
 
 **Dec 31 homepage release**
 
-[Standalone introduction](https://kaza-intro.dewy-iris-6584.chatgpt.site) sends signups to kazaconnect.com. To publish on both custom domains, deploy this branch through the existing Chicago Sites project, keeping its Worker and DB binding. The standalone link has no signup storage.
+[Standalone introduction](https://kaza-intro.dewy-iris-6584.chatgpt.site) sends signups to kazaconnect.com. The standalone link has no signup storage.
 
 The entry screen is the white Kaza shield and wordmark on solid navy. Scroll through it to see the homepage, or activate the logo to skip the animation. That opening is the only zoom. The first screen under it is `assets/intro.css`, and the page then scrolls normally. Reduced motion keeps the opening in ordinary document flow.
 
@@ -67,6 +82,8 @@ The Join and proposal pages send only the form fields to the same-origin `POST /
 Every footer links to `join.html#privacy`. The private `requests` table receives email, topic and time via `POST /api/request`. Assign an owner to check it regularly. These are requests for human follow-up, with no automatic email, unsubscribe or deletion. Verify control of the address before disclosing data or removing someone. Document the outcome privately. Treat all form values as untrusted text when exporting, especially in spreadsheets.
 
 Before each release, check all seven pages at narrow phone and desktop widths. Tab through the opening and the home page in both directions. Check Escape in the menu and invitation, the bear walk and its Skip button, Back after it, the video, the events map in the app demo, both profile paths and form errors. Repeat with reduced motion, large text and screen readers. Use isolated test data for the forms. Automated checks alone cannot establish WCAG conformance.
+
+**On Cloudflare**, `server/cloudflare.mjs` handles the two forms and stores them in the D1 database `kaza-waitlist`. It creates the tables on first use from `server/schema.mjs`, so a new migration has to be added there too. It also sends the video in parts, which iPhones need and Cloudflare’s own file serving does not do. To read sign-ups, open the database in the Cloudflare dashboard and run `SELECT * FROM signups;` in its console. To try this version on your computer, run `npm install` and `npm run preview`. The Cloudflare build copies only the pages and `assets/` into `dist/`.
 
 Run `node server/test.mjs` with Node 24 for local in-memory storage tests. Run `node server/build.mjs /tmp/kaza-output` for a standalone Worker and ordered SQL migrations. Deploy with Sites using a Worker manifest with the same project ID and `"d1":"DB"`. Keep applied migrations intact. A static HTML server can display the seven pages but cannot collect signups. Both forms report an error if storage is unavailable.
 
@@ -142,4 +159,4 @@ When you change a file in `assets`, raise the `?v=` number after its name in eve
 
 Read the current status above first, then work on a branch and open a pull request so the other founder can look before it is merged.
 
-For kazaconnect.com, publish this branch through the existing Sites project with its DB binding. The separate GitHub Pages build from `main` does not update the Chicago deployment.
+Merging into `main` is publishing (once Cloudflare is connected), so check the preview before merging.
