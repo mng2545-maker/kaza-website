@@ -21,7 +21,6 @@ kazaconnect.com is published through Sites from this branch (`stl-2027-preview`)
 - [x] Swiping is with everyone on the app headed to your city, not only people near you. Events are where matches (and new friends) can meet in person, including people who match, live in the same area and attend the same event.
 - [x] The waitlist and the proposal are now two separate screens with different designs: `join.html` asks one question at a time and fills in a ticket; `propose.html` is a single-page proposal builder with a preview of the event.
 - [ ] The waitlist asks only where you are moving. Events before a move also need the city you live in now.
-- [x] "How Kaza works" replaced the first idea map ("Your move, mapped out").
 - [x] Interactive United States events map on Home and on the new Events page, with 26 sample events in 12 cities
 - [x] No launch city. Kaza and Brand × Kaza events are planned city by city. Chicago stays as the worked example in the demos.
 - [x] No interest communities or short videos. The friend map appears only as "Coming soon" on the How Kaza works map.
