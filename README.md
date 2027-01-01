@@ -15,10 +15,13 @@ kazaconnect.com is published through Sites from this branch (`stl-2027-preview`)
 - [x] Home headline: "New city. No strangers. Join the club."
 - [x] One zoom on the home page: the navy crest opening. The second zoom through the door is gone.
 - [x] First screen: the headline with a short "What is Kaza?" beside it, then "How Kaza works". The "Could we live together?" demo moved below the guest list. The door picture is off the home page.
-- [x] "Your move, mapped out": the idea map on the home page. Pick a city, swipe for a roommate or just come to events, go to an event, meet in real life.
+- [x] The rooftop photo is off every page. Other photos took its place.
+- [x] "How Kaza works" is a timeline: pick your city, events before you move, events in your new city, then "Coming soon": plan your own events and see friends on a map. The friend map and user-made events are not built. Location sharing is described as a choice.
+- [ ] The Join form asks only where you are moving. Events before a move also need the city you live in now.
+- [x] "How Kaza works" replaced the first idea map ("Your move, mapped out").
 - [x] Interactive United States events map on Home and on the new Events page, with 26 sample events in 12 cities
 - [x] No launch city. Kaza and Brand × Kaza events are planned city by city. Chicago stays as the worked example in the demos.
-- [x] No interest communities or short videos. The friend map is on hold until the idea is worked out; the events map takes its place.
+- [x] No interest communities or short videos. The friend map appears only as "Coming soon" on the timeline.
 - [x] The Join form asks which city you are moving to, and offers events only
 - [ ] Publish to kazaconnect.com (steps below)
 - [ ] After publishing, check that the map shows streets when zoomed in. It could not be tested against the real map service before publishing.
@@ -127,7 +130,7 @@ From the website directory run `python3 -m http.server 3000 --bind 127.0.0.1` an
 
 ## Photos
 
-The opening and the Friday prints use `assets/roof.webp`. The retired sunset (`assets/sunset.webp`) and wide rooftop scene (`assets/rooftop.webp`) are AI-generated images of fictional friends. The other photos come from [Pexels](https://www.pexels.com/license/) and are free for commercial use. The people in them are models, not Kaza users, so don't call them users or give them quotes. Pexels photo numbers: 6140417 (street), 6955659 (dinner), 6140653 (station), 2568551 (tennis), 7502611 (roof), 7464498 (move-in), 26754538, 5319373, 7243114, 7928341, 7228215, 14464893, 40913161, 5370372, 35605779, 16400126. Each one is at `https://www.pexels.com/photo/` followed by its number.
+`assets/roof.webp` and `assets/arch-roof.webp` (the same rooftop shoot) were taken off the site on December 31 at Michelle’s request, so don’t use them again. The opening logo zoom has no photo. The retired sunset (`assets/sunset.webp`) and wide rooftop scene (`assets/rooftop.webp`) are AI-generated images of fictional friends. The other photos come from [Pexels](https://www.pexels.com/license/) and are free for commercial use. The people in them are models, not Kaza users, so don't call them users or give them quotes. Pexels photo numbers: 6140417 (street), 6955659 (dinner), 6140653 (station), 2568551 (tennis), 7502611 (roof), 7464498 (move-in), 26754538, 5319373, 7243114, 7928341, 7228215, 14464893, 40913161, 5370372, 35605779, 16400126. Each one is at `https://www.pexels.com/photo/` followed by its number.
 
 ## Make a change
 

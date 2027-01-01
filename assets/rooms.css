@@ -360,7 +360,7 @@ footer.pad small{grid-column:1/-1;padding-top:20px;border-top:1px solid #ffffff4
     The destination controls the focal point of the full-screen crop. */
  html:has(.mission-page){--scene:url(dinner.webp)}
  html:has(.about-page){--scene:url(station.webp)}
- html:has(.partners-page){--scene:url(roof.webp)}
+ html:has(.partners-page){--scene:url(tennis.webp)}
  html:has(.join-page){--scene:url(arch-video.webp)}
  ::view-transition-image-pair(passage){background:var(--scene) 50% 50% / cover no-repeat;overflow:clip;animation:round-peek .75s cubic-bezier(.45,0,.2,1) both,pass-through .75s ease-in-out both}
  ::view-transition-old(passage){opacity:0;animation:none}

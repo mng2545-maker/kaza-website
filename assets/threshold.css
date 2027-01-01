@@ -21,7 +21,7 @@ body.home .entry:focus-visible{box-shadow:none;outline:none}
   .home .entry.pinned{height:100svh}
   .entry.pinned .entry-panel{
     position:fixed;inset:0;height:100dvh;
-    background:var(--cover) url(roof.webp) center/cover no-repeat
+    background:var(--cover)
   }
   .entry.pinned.through{visibility:hidden;pointer-events:none}
 }
