@@ -21,9 +21,23 @@ kazaconnect.com is published through Sites from this branch (`stl-2027-preview`)
 - [ ] Publish to kazaconnect.com (steps below)
 - [ ] After publishing, check that the map shows streets when zoomed in. It could not be tested against the real map service before publishing.
 
-**Publish**
+**Moving hosting to Cloudflare (started Dec 31)**
 
-1. Merge the open pull request into `stl-2027-preview`, then pull.
+Why: so Michelle can publish from her own accounts. Until the domain is switched, kazaconnect.com is still served by Sites.
+
+- [x] Setup files: `wrangler.jsonc`, `server/cloudflare.mjs`, `server/build-cloudflare.mjs`, `server/schema.mjs`. Tested on a local copy of Cloudflare, not yet on the real service.
+- [ ] Make `stl-2027-preview` the default branch on GitHub (Settings, General, Default branch)
+- [ ] In Cloudflare, create a D1 database named `kaza-waitlist` and add its Database ID to `wrangler.jsonc`
+- [ ] Connect this repository (Workers & Pages, Create application, GitHub). Project name `kaza-website`, deploy command `npx wrangler deploy`.
+- [ ] On the `workers.dev` address, check the map and send one test sign-up
+- [ ] Copy any existing sign-ups out of the Sites database
+- [ ] Point kazaconnect.com at Cloudflare. Check for email records first, then add the custom domain.
+
+Once connected, **every merge into this branch publishes by itself**, so check work before merging.
+
+**Publish through Sites (only until the switch)**
+
+1. Pull the latest `stl-2027-preview`.
 2. Run `node server/test.mjs`, then `node server/build.mjs /tmp/kaza-output`.
 3. Deploy that output through the existing Chicago Sites project, keeping its project ID and the `"d1":"DB"` binding. There are no new database migrations.
 4. On kazaconnect.com, open Events, choose a city, zoom in and tap a pin. Then send one test sign-up with your own email.
@@ -64,6 +78,8 @@ The Join page sends only the form fields to the same-origin `POST /api/signup`. 
 Every footer links to `join.html#privacy`. The private `requests` table receives email, topic and time via `POST /api/request`. Assign an owner to check it regularly. These are requests for human follow-up, with no automatic email, unsubscribe or deletion. Verify control of the address before disclosing data or removing someone. Document the outcome privately. Treat all form values as untrusted text when exporting, especially in spreadsheets.
 
 Before each release, check all seven pages at narrow phone and desktop widths. Tab across the doorway in both directions. Check Escape in the menu and invitation, the event map, both profile paths and form errors. Repeat with reduced motion, large text and screen readers. Use isolated test data for the forms. Automated checks alone cannot establish WCAG conformance.
+
+**On Cloudflare**, `server/cloudflare.mjs` handles the two forms and stores them in the D1 database `kaza-waitlist`. It creates the tables on first use from `server/schema.mjs`, so a new migration has to be added there too. To read sign-ups, open the database in the Cloudflare dashboard and run `SELECT * FROM signups;` in its console. To try this version on your computer, run `npx wrangler dev`.
 
 Run `node server/test.mjs` with Node 24 for local in-memory storage tests. Run `node server/build.mjs /tmp/kaza-output` for a standalone Worker and ordered SQL migrations. Deploy with Sites using a Worker manifest with the same project ID and `"d1":"DB"`. Keep applied migrations intact. A static HTML server can display the seven pages but cannot collect signups. The Join form reports an error if storage is unavailable.
 
@@ -132,4 +148,4 @@ When you change a file in `assets`, raise the `?v=` number after its name in eve
 
 Read the current status above first, then work on a branch and open a pull request so the other founder can look before it is merged.
 
-For kazaconnect.com, publish this branch through the existing Sites project with its DB binding. The separate GitHub Pages build from `main` does not update the Chicago deployment.
+Until the Cloudflare switch is done, publish this branch for kazaconnect.com through the existing Sites project with its DB binding. The separate GitHub Pages build from `main` does not update the Chicago deployment.

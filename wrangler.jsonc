@@ -1,0 +1,11 @@
+// Hosting settings for Cloudflare. "name" must match the project name in the Cloudflare dashboard.
+{
+  "name": "kaza-website",
+  "main": "server/cloudflare.mjs",
+  "compatibility_date": "2026-12-01",
+  "build": {"command": "node server/build-cloudflare.mjs"},
+  "assets": {"directory": "./dist", "binding": "ASSETS", "html_handling": "none"},
+  "d1_databases": [
+    {"binding": "DB", "database_name": "kaza-waitlist"}
+  ]
+}
