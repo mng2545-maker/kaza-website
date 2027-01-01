@@ -68,7 +68,7 @@
 .modes button:after,.week-nav button:after{content:"";position:absolute;bottom:3px;left:0;right:0;background:var(--slate);height:2px;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
 :is(.modes,.week-nav) :is([aria-pressed=true],button:hover):after{transform:scaleX(1)}
 .feature{margin:clamp(34px,3.7vw,78px) 0}
-.feature h1{font-size:clamp(80px,8.4vw,175px);line-height:.93}
+.feature :is(h1,h2){font-size:clamp(80px,8.4vw,175px);line-height:.93}
 .feature p{margin-top:30px;max-width:22em;text-wrap:pretty;min-height:6em}
 .page-turn{gap:22px;font:500 15px var(--font);font-variant-numeric:tabular-nums}
 .page-turn button{height:48px;width:48px;border-radius:50%;border:1px solid;display:grid;place-items:center;transition:background .3s,color .3s}
@@ -197,7 +197,7 @@
  .inner header nav{gap:2vw;left:47%}
  .inner header nav a{font-size:14px}
  .inner .header-cta{padding-inline:17px}
- .inner .feature h1,.venue-title h1{font-size:8.5vw}
+ .inner .feature :is(h1,h2),.venue-title h1{font-size:8.5vw}
  .modes{gap:14px}
  .week-nav{gap:12px}
  .modes button,.week-nav button{font-size:14px}
@@ -231,7 +231,7 @@
 }
 @media(max-width:800px){
  .walkthrough,.venues{grid-template-columns:1fr;min-height:0;gap:36px;padding:26px var(--gutter) 54px}
- .inner h1,.inner .feature h1,.inner .venue-title h1{font-size:clamp(64px,14vw,104px)}
+ .inner h1,.inner .feature :is(h1,h2),.inner .venue-title h1{font-size:clamp(64px,14vw,104px)}
  .explain{padding:0}
  .feature{margin:18px 0}
  .feature p{margin-top:20px;max-width:26em;min-height:0}
@@ -360,7 +360,7 @@ footer.pad small{grid-column:1/-1;padding-top:20px;border-top:1px solid #ffffff4
     The destination controls the focal point of the full-screen crop. */
  html:has(.mission-page){--scene:url(dinner.webp)}
  html:has(.about-page){--scene:url(station.webp)}
- html:has(.partners-page){--scene:url(roof.webp)}
+ html:has(.partners-page){--scene:url(tennis.webp)}
  html:has(.join-page){--scene:url(arch-video.webp)}
  ::view-transition-image-pair(passage){background:var(--scene) 50% 50% / cover no-repeat;overflow:clip;animation:round-peek .75s cubic-bezier(.45,0,.2,1) both,pass-through .75s ease-in-out both}
  ::view-transition-old(passage){opacity:0;animation:none}

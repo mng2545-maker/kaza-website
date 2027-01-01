@@ -29,7 +29,7 @@ const people = [
   {
     name:'Kai', age:25, move:'August 15', image:'p4', mutual:true,
     habits:['Remote', 'Midnight', 'Next day', 'Most days', '$1,200'],
-    photos:['arch-roof', 'arch-run'],
+    photos:['dinner', 'arch-run'],
     about:'New to Chicago. I collect vinyl and cook for way too many people. I have a spare desk if you need one.',
     home:'I work from my bedroom with the door closed. Friday nights are for board games.',
     scenarios:['Fine with me', 'Ask directly', 'Join in'],

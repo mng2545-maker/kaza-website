@@ -4,7 +4,7 @@ import {plans, guests, attending, respondToPlan, selectPlan} from './plans.js?v=
 // other parts of the website. A reload clears the whole sample conversation.
 const friday = {
   roof: {
-    x:49, y:76, photo:'arch-roof', at:'5:55 pm', spot:'Lobby stairs',
+    x:49, y:76, photo:'street', at:'5:55 pm', spot:'Lobby stairs',
     detail:'Maya has the pizza and a little speaker. Pick a song for the walk up. We’ll take a group photo just before sunset.',
     people:{
       2:['I’ll be downstairs with two pizza boxes.','Can I pick the first song?', 'Please do. I’ve played the same three songs all summer.'],

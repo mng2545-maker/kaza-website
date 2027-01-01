@@ -8,30 +8,30 @@
 <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=28">
 <link rel="preload" as="image" href="assets/door-mark.svg?v=28">
-<link rel="stylesheet" href="assets/rooms.css?v=28">
+<link rel="stylesheet" href="assets/rooms.css?v=43">
 <script src="assets/boot.js?v=30"></script>
-<link rel="stylesheet" href="assets/tour.css?v=28">
+<link rel="stylesheet" href="assets/tour.css?v=29">
 <link rel="stylesheet" href="assets/matching.css?v=36">
 <link rel="stylesheet" href="assets/map-demo.css?v=38">
 <link rel="stylesheet" href="assets/profile.css?v=36">
-<link rel="stylesheet" href="assets/access.css?v=32">
+<link rel="stylesheet" href="assets/access.css?v=33">
+<link rel="stylesheet" href="assets/life.css?v=2">
 </head><body class="inner app-page">
 <a class="skip-link" href="#content">Skip to content</a>
 
 <header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
+<a href="index.html#home">Home</a>
 <a href="app.html" aria-current="page">The app</a>
-<a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
 </nav>
 <a class="btn header-cta" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <details class="menu"><summary>Menu</summary><div>
-<a href="index.html">Home</a>
+<a href="index.html#home">Home</a>
 <a href="app.html" aria-current="page">The app</a>
-<a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
@@ -40,6 +40,26 @@
 </header>
 
 <main id="content" tabindex="-1">
+<section class="life" id="life" aria-labelledby="life-title">
+<h1 id="life-title">Kaza in your life</h1>
+<p>Follow one move from Austin to Chicago: pick the city, find a roommate, and make friends before and after you get there.</p>
+<video controls muted playsinline preload="metadata" width="1280" height="720" poster="assets/kaza-life-poster.webp" aria-label="How someone would use Kaza. No sound.">
+<source src="assets/kaza-life.mp4" type="video/mp4">
+<a href="assets/kaza-life.mp4">Download the video</a>
+</video>
+<details><summary>Read what the video shows</summary>
+<ol>
+<li>You live in Austin and have a summer internship in Chicago.</li>
+<li>Pick your city and move date.</li>
+<li>Swipe for a roommate among everyone on Kaza headed to Chicago.</li>
+<li>You and Zoe both say yes, and start chatting.</li>
+<li>Meet before you move at an event in Austin.</li>
+<li>Arrive knowing people, and make more friends at Kaza and Brand × Kaza events.</li>
+<li>Coming soon: make your own plans and see friends on the map.</li>
+</ol>
+<p>The people, places and events are samples. Kaza hasn’t launched yet.</p>
+</details>
+</section>
 <section class="walkthrough" id="invites">
 <div class="explain">
 <div class="modes" role="group" aria-label="Try Kaza">
@@ -47,9 +67,9 @@
 <button id="city" aria-pressed="false" data-scene="1">Events</button>
 </div>
 <div class="descriptions" aria-live="polite">
-<div class="feature"><h1>Could we<br>live <span>together?</span></h1>
+<div class="feature"><h2>Could we<br>live <span>together?</span></h2>
 <p>Start with a sample roommate. Compare rent and routines, then choose Yes or Pass. If you both say yes, you can chat.</p></div>
-<div class="feature" hidden><h1>Events<br>near you</h1><p>Say you’re moving to Chicago. Pick a Friday plan and tap someone’s photo. You don’t need to be looking for a roommate to come.</p></div>
+<div class="feature" hidden><h2>Events<br>near you</h2><p>Say you’re moving to Chicago. Pick a Friday plan and tap someone’s photo. You don’t need to be looking for a roommate to come.</p></div>
 </div>
 <a class="setup-link go" href="#profile">Try a sample profile <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
 <div class="page-turn"><button aria-label="Previous feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><span>1 / 2</span><button aria-label="Next feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
@@ -62,8 +82,8 @@
 <div class="questions">
 <details open><summary>Why did I get this roommate suggestion?</summary><p>Kaza compares rent budgets, move dates and everyday habits. You can see what you have in common and where you differ, down to how long you’ll leave dishes in the sink.</p></details>
 <details><summary>When can I message a roommate?</summary><p>Once you both say yes. Start with something you’d want to know before sharing a place, like how often friends stay over.</p></details>
-<details><summary>Can I just come to events?</summary><p>Yes. You can sign up only for events. You can skip the roommate questions and keep your budget to yourself. <a href="events.html">See the events map</a>.</p></details>
-<details><summary>Who runs the events?</summary><p>Kaza hosts some, and brands host others together with Kaza. The map shows where the event is. It never shows your live location.</p></details>
+<details><summary>Can I just come to events?</summary><p>Yes. You can sign up only for events. You can skip the roommate questions and keep your budget to yourself. <a href="join.html?want=plans">Sign up for events</a>.</p></details>
+<details><summary>Who runs the events?</summary><p>Kaza hosts some, and brands host others together with Kaza. A friend map, where you choose whether friends can see you, is coming later.</p></details>
 <details><summary>Do I need an invite?</summary><p>No. You can join the waitlist from anywhere. Tell us which city you’re moving to. We plan to launch in 2027.</p></details>
 <details><summary>What gets saved?</summary><p>Your demo profile disappears when you reload the page. We save the details you submit through the <a href="join.html">waitlist or partner form</a>.</p></details>
 </div></section><a class="threshold" href="mission.html"><div><span>Why we started Kaza</span><strong>Our mission <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></div><div class="peek"><img src="assets/dinner.webp" alt=""></div></a>
@@ -73,20 +93,19 @@
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Footer">
 <a href="app.html" aria-current="page">The app</a>
-<a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="index.html#city-guide">City guide</a>
 <a href="join.html">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <small><span>Launching 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
 <script src="assets/site.js?v=39"></script>
-<script src="assets/studio.js?v=37"></script>
+<script src="assets/life.js?v=2"></script>
+<script src="assets/studio.js?v=42"></script>
 <script src="assets/rooms.js?v=35"></script>
-<script type="module" src="assets/matching.js?v=40"></script>
-<script type="module" src="assets/map-demo.js?v=40"></script>
+<script type="module" src="assets/matching.js?v=42"></script>
+<script type="module" src="assets/map-demo.js?v=42"></script>
 <script type="module" src="assets/profile.js?v=35"></script>
 </body></html>

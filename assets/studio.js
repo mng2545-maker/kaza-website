@@ -3,7 +3,7 @@ document.querySelector('.studio').innerHTML = `
 <h2 class="sr-only">Interactive demo with fictional profiles and events</h2>
 <div class="set" aria-hidden="true">
 <img src="assets/station.webp" alt="" class="now">
-<img src="assets/arch-roof.webp" alt="">
+<img src="assets/arch-friends.webp" alt="">
 </div>
 <svg class="cheers" aria-hidden="true" viewBox="0 0 110 94"><path d="M9 49Q16 20 19 8M29 59Q55 23 72 13M42 81Q77 68 101 68" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" pathLength="1"/></svg>
 <div class="phone" role="group" aria-label="Interactive demo with fictional people and plans">

@@ -73,38 +73,6 @@
     fromHash();
     addEventListener('hashchange',fromHash);
   }
-  const form = one('#f');
-  if(form) {
-    const host = one('#who-partner');
-    const note = one('#note');
-    const size=Number(new URLSearchParams(location.search).get('seats'));
-    const group=defaultSize=>Number.isInteger(size) && size>=2 && size<=12 ? size : defaultSize;
-    const prompts = [
-      'I’d like to host a beginner Pilates class for '+group(8)+' people and serve tea after.',
-      'I’d like to lead an easy mile in Lincoln Park for '+group(8)+' people, then stop for coffee.',
-      'I’d like to host a rooftop pizza dinner for '+group(6)+' people at sunset.'
-    ];
-    function routeForm(){
-      const match = location.hash.match(/^#partner(?:-([123]))?$/);
-      if (!match && location.hash && location.hash !== '#user') return;
-      const choice = match ? host : one('#who-user');
-      choice.checked = true;
-      choice.dispatchEvent(new Event('change'));
-      if (!note.value || prompts.includes(note.value)) {
-        note.value = match?.[1] ? prompts[Number(match[1])-1] : '';
-      }
-      one('#proof').hidden = true;
-      form.hidden = false;
-      update();
-    }
-    addEventListener('hashchange',routeForm);
-    routeForm();
-    function update(){
-      one('#send').textContent = host.checked ? 'Send proposal' : 'Join the waitlist';
-    }
-    update();
-    form.addEventListener('change',update);
-  }
 })();
 
 // Only the illustrated next-page link opens its own arch. Other navigation

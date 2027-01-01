@@ -9,22 +9,15 @@
 <link rel="stylesheet" href="assets/site.css?v=28">
 
 <link rel="preload" href="assets/word.png?v=5" as="image">
-<link rel="preload" href="assets/roof.webp" as="image" fetchpriority="high">
-<link rel="preload" as="image" href="assets/door-mark.svg?v=28">
 
-<link rel="stylesheet" href="assets/rooms.css?v=28">
-<link rel="stylesheet" href="assets/saturday.css?v=28">
-<link rel="stylesheet" href="assets/tour.css?v=28">
-<link rel="stylesheet" href="assets/matching.css?v=36">
-<link rel="stylesheet" href="assets/map-demo.css?v=38">
+<link rel="stylesheet" href="assets/rooms.css?v=43">
 <link rel="stylesheet" href="assets/arrival.css?v=33">
-<link rel="stylesheet" href="assets/threshold.css?v=39">
+<link rel="stylesheet" href="assets/threshold.css?v=42">
 <script src="assets/boot.js?v=30"></script>
-<link rel="stylesheet" href="assets/access.css?v=32">
-<link rel="stylesheet" href="assets/guestbook.css?v=34">
-<link rel="stylesheet" href="assets/flow.css?v=40">
-<link rel="stylesheet" href="assets/maplibre-gl.css?v=40">
-<link rel="stylesheet" href="assets/events-map.css?v=40">
+<link rel="stylesheet" href="assets/access.css?v=33">
+<link rel="stylesheet" href="assets/flow.css?v=47">
+<link rel="stylesheet" href="assets/intro.css?v=44">
+<link rel="stylesheet" href="assets/bear.css?v=2">
 </head><body class="home">
 <a class="skip-link" href="#content">Skip to content</a>
 
@@ -49,89 +42,45 @@
 <header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
+<a href="#home" aria-current="page">Home</a>
 <a href="app.html">The app</a>
-<a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
 </nav>
 <a class="btn header-cta" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <details class="menu"><summary>Menu</summary><div>
-<a href="index.html" aria-current="page">Home</a>
+<a href="#home" aria-current="page">Home</a>
 <a href="app.html">The app</a>
-<a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
 <a href="join.html">Join the waitlist</a>
 </div></details>
 </header>
-<section id="content" tabindex="-1" class="hangout" aria-labelledby="hello">
-<div class="architecture">
-  <div class="wall" aria-hidden="true"></div>
-  <div class="floor" aria-hidden="true">
-    <div class="spill"></div>
-  </div>
-  <a class="portal" href="#inside" aria-label="Step through the doorway to open the Kaza app preview">
-    <div class="reel"><div class="outside">
-
-        <img src="assets/roof.webp" alt="Friends on a rooftop overlooking the city" fetchpriority="high" class="current">
-        <img src="assets/arch-tennis.webp" alt="Taking a break together by the tennis court" fetchpriority="low" aria-hidden="true">
-        <img src="assets/dinner.webp" alt="Friends passing dishes around the dinner table" fetchpriority="low" aria-hidden="true">
-      </div>
-    </div>
-    <img src="assets/door-mark.svg?v=28" class="mark" alt="" width="644" height="628">
-  </a>
+<section id="content" tabindex="-1" class="hello" aria-labelledby="hello">
+<div class="hello-slogan">
+  <h1 id="hello"><span>New city.</span> <span>No strangers.</span> <span>Join the club.<svg class="swash" viewBox="0 0 430 40" aria-hidden="true"><path pathLength="1" d="M6 30C112 11 274 6 421 18"/></svg></span></h1>
 </div>
-<div class="welcome">
-  <p class="launch-city"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5.8-8 12-8 12s-8-6.2-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Interns &amp; full-time <i></i> Launching 2027</p>
-  <h1 id="hello"><span>New city.</span> <br><span>No strangers.</span> <br><span>Join the club.<svg class="swash" viewBox="0 0 430 40" aria-hidden="true"><path pathLength="1" d="M6 30C112 11 274 6 421 18"/></svg></span></h1>
-  <p class="intro">Swipe to find a roommate where you’re moving. Then meet people in person at Kaza and brand events.</p>
-  <div class="hero-actions">
-    <a class="btn enter" href="#inside">Try the demo <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    <a class="explore" href="#events">See events <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-  </div>
+<div class="hello-brief">
+  <h2>What is Kaza?</h2>
+  <p>Kaza is an app and a community for people moving to a big city for an internship or a full&#8209;time job.</p>
+  <p>Swipe for a roommate among everyone on Kaza headed to your city, not just people near you. Then meet in real life at Kaza and Brand&nbsp;×&nbsp;Kaza events, where you could find your future roommate or best friend.</p>
 </div>
-<button type="button" class="scribble" aria-label="pizza at six? Open the Sunset on the roof sample invitation" aria-haspopup="dialog">
-<svg viewBox="0 0 121 73" aria-hidden="true"><path pathLength="1" d="M3 66C51 68 75 33 54 29S47 79 112 6M94 10 114 4 111 24"/></svg>
-<span>pizza at six?</span></button>
-<div class="edges">
-  <a href="#inside" class="scroll-hint"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Scroll to enter</a>
-  <div class="gallery-nav" role="group" aria-label="Hangout photos">
-    <span class="counter" role="status" aria-live="polite" aria-atomic="true"><span class="sr-only">Sunset on the roof, photo 1 of 3. </span><b>West Loop</b><span aria-hidden="true">·</span><time datetime="18:00">6 pm</time></span>
-    <button type="button" aria-label="Previous photo"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
-    <button type="button" aria-label="Next photo"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
-  </div>
+<div class="hello-actions">
+  <a class="btn" href="join.html">Join the waitlist</a>
+  <a class="btn see-life" href="app.html#life"><span data-bear-face aria-hidden="true"></span>See Kaza in real life</a>
+  <a class="hello-more" href="#how">How Kaza works &darr;</a>
 </div>
-</section>
-</div>
-<h1 class="sr-only demo-heading">Kaza roommate and events demo</h1>
-<span id="inside" tabindex="-1" role="group" aria-label="Kaza app demo"></span>
-<div class="home-app inner app-page">
-<section class="walkthrough" id="invites" aria-label="Interactive Kaza app preview">
-<div class="explain">
-<div class="modes" role="group" aria-label="Try Kaza">
-<button id="roommates" aria-pressed="true" data-scene="0">Roommates</button>
-<button id="city" aria-pressed="false" data-scene="1">Events</button>
-</div>
-<div class="descriptions" aria-live="polite">
-<div class="feature"><h2>Could we<br>live <span>together?</span></h2>
-<p>Start with a sample roommate. Compare rent and routines, then choose Yes or Pass. If you both say yes, you can chat.</p></div>
-<div class="feature" hidden><h2>Events<br>near you</h2><p>Say you’re moving to Chicago. Pick a Friday plan and tap someone’s photo. You don’t need to be looking for a roommate to come.</p></div>
-</div>
-<a class="setup-link go" href="app.html#profile">Try a sample profile <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<div class="page-turn"><button aria-label="Previous feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><span>1 / 2</span><button aria-label="Next feature"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
-</div>
-<div class="studio"></div>
 </section>
 </div>
 </div>
 <section class="flow" id="how" aria-labelledby="how-title">
   <div class="flow-head">
-    <h2 id="how-title">Your move,<br><em>mapped out</em></h2>
-    <p>Say you’re moving to Chicago for an internship or a full-time job. Here’s how Kaza gets you from your phone to real people.</p>
+    <h2 id="how-title">How Kaza<br><em>works</em></h2>
+    <p>Say you’re moving to Chicago for an internship or a full-time job. Here’s how Kaza gets you from your phone to real people, starting before you get there.</p>
   </div>
-  <div class="flow-zones" aria-hidden="true"><span>On your phone</span><span>In real life</span></div>
+  <div class="flow-zones" aria-hidden="true"><span>On your phone</span><span>In real life</span><span class="soon">Coming soon</span></div>
   <ol class="flow-map">
     <li class="flow-node">
       <img src="assets/station.webp" alt="" loading="lazy">
@@ -145,8 +94,8 @@
     </li>
     <li class="flow-fork">
       <ul aria-label="Two ways in">
-        <li><img src="assets/arch-roommates.webp" alt="" loading="lazy"><div><h3>Swipe for a roommate</h3><p>Compare rent, move dates and routines. Chat once you both say yes.</p></div></li>
-        <li><img src="assets/arch-roof.webp" alt="" loading="lazy"><div><h3>Or just come to events</h3><p>Already have a place? Skip the swiping and sign up for events.</p></div></li>
+        <li><img src="assets/arch-roommates.webp" alt="" loading="lazy"><div><h3>Swipe for a roommate</h3><p>Swipe everyone on Kaza headed there, wherever they live now. Chat once you both say yes.</p></div></li>
+        <li><img src="assets/arch-pilates.webp" alt="" loading="lazy"><div><h3>Or just come to events</h3><p>Already have a place? Skip the swiping and sign up for events.</p></div></li>
       </ul>
     </li>
     <li class="flow-link" aria-hidden="true">
@@ -155,8 +104,8 @@
     </li>
     <li class="flow-node">
       <img src="assets/arch-run.webp" alt="" loading="lazy">
-      <h3>Go to an event</h3>
-      <p>Hosted by Kaza, or by a brand together with Kaza.</p>
+      <h3>Meet before you move</h3>
+      <p>Go to events where you live and meet people heading to the same city, so the move feels less intimidating.</p>
     </li>
     <li class="flow-link" aria-hidden="true">
       <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 50H94"/></svg>
@@ -164,137 +113,57 @@
     </li>
     <li class="flow-node">
       <img src="assets/arch-friends.webp" alt="" loading="lazy">
-      <h3>Meet in real life</h3>
-      <p>Get to know people moving there too, whether or not they need a roommate.</p>
+      <h3>Grow your circle there</h3>
+      <p>In your new city, go to Kaza and Brand × Kaza events and make new friends.</p>
+    </li>
+    <li class="flow-link flow-later" aria-hidden="true">
+      <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 50H94"/></svg>
+      <svg class="tall" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 8V92"/></svg>
+    </li>
+    <li class="flow-node flow-soon">
+      <p class="flow-soon-tag">Coming soon</p>
+      <div class="flow-friends" aria-hidden="true">
+        <svg viewBox="0 0 200 250" preserveAspectRatio="none"><path d="M-10 78 210 46M-10 168 210 136M52-10 78 260M146-10 132 260M-10 226 210 214"/></svg>
+        <img src="assets/p2.webp" alt="" loading="lazy"><img src="assets/p4.webp" alt="" loading="lazy"><img src="assets/p6.webp" alt="" loading="lazy">
+        <span>Tacos, Fri 7 pm</span>
+      </div>
+      <h3>Make your own plans</h3>
+      <p>Plan events with your new friend group or the friends you already have, and see each other on the map.</p>
     </li>
   </ol>
+  <div class="match">
+    <div class="match-faces" aria-hidden="true"><img src="assets/p2.webp" alt="" loading="lazy"><img src="assets/p4.webp" alt="" loading="lazy"></div>
+    <div>
+      <h3>Swipe, match, then meet at an event</h3>
+      <p>Matched with a roommate who lives in your area? If you’re both going to the same event, that’s your chance to meet in real life, at a time that already works for you both.</p>
+    </div>
+  </div>
+  <div class="real">
+    <h3>Want to see it in real life?</h3>
+    <div class="real-peek">
+      <span data-bear-face aria-hidden="true"></span><i aria-hidden="true"></i>
+      <a class="btn see-life" href="app.html#life">See Kaza in real life</a><i aria-hidden="true"></i>
+    </div>
+  </div>
   <div class="flow-end">
     <a class="btn" href="join.html">Join the waitlist</a>
     <a class="go" href="join.html?want=plans">Sign up just for events</a>
   </div>
-</section>
-<section class="evmap-section" id="events" aria-labelledby="events-title">
-  <div class="evmap-head">
-    <h2 id="events-title">Events<br><em>near you</em></h2>
-    <p>Kaza and brands will host events city by city. Pick where you’re moving, then tap a pin. Every event here is a sample.</p>
-  </div>
-  <div class="evmap" data-events-map><noscript><p>Turn on JavaScript to see the events map.</p></noscript></div>
-  <div class="evmap-key"><span><i></i>Kaza</span><span><i></i>Brand × Kaza</span><a href="events.html">Open the Events page</a></div>
-</section>
-<section class="lineup" id="demo" aria-labelledby="pick">
-  <div class="lineup-title"><h2 id="pick">Friday in<br><em>Chicago</em></h2>
-  <p>Our Chicago example. Open a sample invite to see who’s going and ask the host to meet you outside.</p></div>
-  <div class="prints">
-  <button type="button" aria-haspopup="dialog" data-hang="roof">
-    <img fetchpriority="low" src="assets/roof.webp" alt="Friends dancing on a rooftop">
-    <span>6 pm · West Loop</span><strong>Sunset on the roof</strong>
-    <svg class="open-plan" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19"/></svg>
-  </button>
-  <button type="button" aria-haspopup="dialog" data-hang="tennis">
-    <img fetchpriority="low" src="assets/arch-tennis.webp" alt="Two friends taking a water break on court">
-    <span>5 pm · Lincoln Park</span><strong>Very casual tennis</strong>
-    <svg class="open-plan" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19"/></svg>
-  </button>
-  <button type="button" aria-haspopup="dialog" data-hang="dinner">
-    <img loading="lazy" src="assets/dinner.webp" alt="Friends together at dinner">
-    <span>7 pm · Wicker Park</span><strong>Dinner for six</strong>
-    <svg class="open-plan" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19"/></svg>
-  </button>
-  </div>
-  <dialog aria-labelledby="invite-title" class="invite-preview">
-    <button type="button" aria-label="Close invitation" class="dismiss">×</button>
-    <img alt="" class="invite-photo">
-    <div class="invite-details">
-      <span class="where"></span><h3 id="invite-title"></h3>
-      <div class="host"><img alt=""><div><strong></strong><p></p></div></div>
-      <a href="#guests" class="meet-group"><span aria-hidden="true"></span>Meet the group</a>
-      <div class="reply-space" aria-live="polite"></div>
-      <small>Preview only. Nothing gets sent.</small>
-    </div>
-  </dialog>
-</section>
-<section class="guestbook" id="guests" tabindex="-1" aria-labelledby="guest-title">
-  <div class="guest-heading">
-    <h2 id="guest-title">Who’s <em>going?</em></h2>
-    <div class="nights" role="group" aria-label="Choose a sample guest list">
-      <button type="button" aria-pressed="true" data-night="roof">Rooftop</button>
-      <button type="button" aria-pressed="false" data-night="tennis">Tennis</button>
-      <button type="button" aria-pressed="false" data-night="dinner">Dinner</button>
-    </div>
-  </div>
-  <div class="album" role="group" aria-label="Choose a guest to meet">
-    <button class="print-guest" type="button" aria-pressed="false"><img loading="lazy" src="assets/p6.webp" alt=""><span>Zoe</span></button>
-    <button class="print-guest" type="button" aria-pressed="true"><img loading="lazy" src="assets/p2.webp" alt=""><span>Maya</span></button>
-    <button class="print-guest" type="button" aria-pressed="false"><img loading="lazy" src="assets/p1.webp" alt=""><span>Ben</span></button>
-  </div>
-  <div class="guest-body">
-    <div class="guest-story" aria-live="polite" aria-atomic="true">
-      <h3>Maya is hosting</h3>
-      <p>Just moved here for the summer. Looking for someone who runs as slowly as I do on Sundays.</p>
-    </div>
-    <div class="guest-actions">
-      <button type="button" class="btn hello-guest">Say hi to Maya</button>
-      <button type="button" class="guest-invite" aria-haspopup="dialog">Open invite</button>
-    </div>
-    <small>Fictional guests. Nothing gets sent.</small>
-  </div>
-</section>
-<section class="saturday" id="city-guide" aria-labelledby="saturday-title">
-<div class="guide-title">
-<h2 id="saturday-title" tabindex="-1">Free Saturday?</h2>
-<p>Met someone at an event in Chicago? Pick a neighborhood and copy an invite to send them.</p>
-</div>
-<div class="stops" role="group" aria-label="Chicago meetup ideas">
-<button aria-pressed="true" aria-controls="picnic">Lincoln Park</button>
-<button aria-pressed="false" aria-controls="books">Wicker Park</button>
-<button aria-pressed="false" aria-controls="market">West Loop</button>
-</div>
-<div class="panorama" aria-hidden="true">
-<div class="sky-strip"></div>
-<div class="streetscape"></div>
-</div>
-<div class="plan">
-<div aria-live="polite">
-<article id="picnic"><h3>Lunch by the lake</h3><p>Meet at the North Avenue Beach House at noon on Saturday? I’ll bring a blanket if you bring snacks.</p></article>
-<article hidden id="books"><h3>A paperback swap</h3><p>Book swap Saturday? Bring me a book you loved and I’ll do the same. Meet outside Myopic Books at two?</p></article>
-<article hidden id="market"><h3>Breakfast on Fulton</h3><p>Want to grab breakfast in Fulton Market on Saturday? I can meet you at the Morgan stop at nine.</p></article>
-</div>
-<div class="copy">
-<button class="btn" type="button">Copy invite <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="14" rx="2"/><path d="M15 5V4q0-2-2-2H5Q3 2 3 4v10q0 2 2 2"/></svg></button>
-<span role="status"></span>
-</div>
-</div>
-</section>
-
-<section class="launch" id="launch">
-  <h2>Join the <span>club.</span></h2>
-  <p>We’re launching in 2027. Tell us where you’re headed and we’ll email you when Kaza opens.</p>
-  <a class="btn" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-  <a class="room-link" href="app.html#roommates">Try roommate matching</a>
 </section>
 </main>
 <footer class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Footer">
 <a href="app.html">The app</a>
-<a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
 <a href="about.html">About</a>
 <a href="partners.html">Partners</a>
-<a href="#city-guide">City guide</a>
 <a href="join.html">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <small><span>Launching 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
 <script src="assets/site.js?v=39"></script>
-<script type="module" src="assets/events-map.js?v=40"></script>
-<script type="module" src="assets/arrival.js?v=40"></script>
-<script src="assets/studio.js?v=37"></script>
-<script type="module" src="assets/map-demo.js?v=40"></script>
-<script type="module" src="assets/matching.js?v=40"></script>
-<script type="module" src="assets/threshold.js?v=39"></script>
-<script src="assets/rooms.js?v=35"></script>
-<script type="module" src="assets/guestbook.js?v=40"></script>
-<script type="module" src="assets/saturday.js?v=35"></script>
+<script type="module" src="assets/bear.js?v=2"></script>
+<script type="module" src="assets/threshold.js?v=41"></script>
 </body></html>

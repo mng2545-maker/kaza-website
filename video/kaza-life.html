@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kaza in your life: video source</title>
+<!-- Source of assets/kaza-life.mp4. render.py draws window.render(seconds) frame by frame. Not part of the website. -->
+<style>
+@font-face{font-family:"DM Sans";src:url(../assets/fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000}
+@font-face{font-family:Caveat;src:url(../assets/fonts/caveat-latin-600-normal.woff2) format("woff2");font-weight:600}
+:root{--navy:#141f31;--mist:#e9eff7;--ice:#c4d6ed;--chalk:#a9cffc;--steel:#3c5d89;--soft:#475a74;--rule:#c5d0e0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;position:relative;font-family:"DM Sans",sans-serif;color:var(--navy);background:var(--navy);-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden;background:var(--mist)}
+.dark{background:var(--navy);color:white}
+.step{font:600 46px/1 Caveat,cursive;color:var(--steel)}
+.dark .step{color:var(--chalk)}
+.cap{position:absolute;left:84px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+h1{font-size:76px;line-height:1.04;letter-spacing:-.055em;font-weight:720}
+h2{font-size:70px;line-height:1.05;letter-spacing:-.05em;font-weight:720}
+.sub{font-size:32px;line-height:1.38;letter-spacing:-.018em;color:var(--soft);max-width:18em}
+.dark .sub{color:var(--ice)}
+.note{position:absolute;left:84px;bottom:28px;font-size:18px;color:var(--soft);z-index:5}
+.dark .note{color:#8fa4c2}
+.phone{position:absolute;left:820px;top:30px;width:336px;height:668px;border-radius:52px;background:#0b1322;padding:10px;box-shadow:0 30px 60px #141f3135}
+.screen{position:relative;width:100%;height:100%;border-radius:43px;background:white;overflow:hidden}
+.bar{position:absolute;left:0;right:0;top:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0;font-size:13px;font-weight:700;z-index:4}
+.bar i{position:absolute;left:50%;top:11px;width:86px;height:24px;margin-left:-43px;border-radius:20px;background:#0b1322}
+.bar b{width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;background:currentColor;background-clip:content-box;padding:1.5px}
+.app{position:absolute;inset:52px 20px 20px}
+.app h3{font-size:30px;line-height:1.08;letter-spacing:-.045em;margin:10px 0 18px}
+.small{font-size:14px;color:var(--soft)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{position:relative;border:1.5px solid var(--rule);border-radius:99px;padding:13px 4px;text-align:center;font-size:15px;font-weight:600}
+.chip.on{background:var(--navy);border-color:var(--navy);color:white}
+.field{position:relative;margin-top:20px;border:1.5px solid var(--rule);border-radius:18px;padding:12px 18px;font-size:18px;font-weight:700}
+.field span{display:block;font-size:12px;font-weight:500;color:var(--soft)}
+.main{position:absolute;left:0;right:0;bottom:6px;height:56px;border-radius:99px;background:var(--navy);color:white;display:grid;place-items:center;font-size:17px;font-weight:700}
+.tap{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#5176a670;border:3px solid white;box-shadow:0 2px 12px #141f3150;opacity:0;z-index:9;pointer-events:none}
+.card{position:absolute;left:0;right:0;top:0;bottom:76px;border-radius:26px;overflow:hidden;background:white;border:1px solid var(--rule);transform-origin:50% 100%}
+.card .pic{position:relative;height:330px}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.card .who{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:white;background:linear-gradient(transparent,#0b1322e6);font-size:28px;font-weight:750;letter-spacing:-.035em}
+.card .who small{display:block;font-size:14px;font-weight:500;letter-spacing:0}
+.card .info{padding:16px 18px;font-size:15px;line-height:1.45}
+.card .info strong{font-size:24px;letter-spacing:-.03em}
+.stamp{position:absolute;top:26px;padding:6px 18px;border:4px solid white;border-radius:14px;color:white;font-size:28px;font-weight:800;opacity:0;z-index:2}
+.stamp.yes{left:20px;rotate:-12deg;background:#141f31cc}
+.stamp.no{right:20px;rotate:12deg;background:#5176a6cc}
+.choices{position:absolute;left:0;right:0;bottom:6px;display:flex;gap:12px}
+.choices div{position:relative;flex:1;height:56px;border-radius:99px;border:1.5px solid var(--rule);display:grid;place-items:center;font-size:17px;font-weight:700}
+.choices div+div{background:var(--navy);border-color:var(--navy);color:white}
+.faces{display:flex;justify-content:center;margin-top:16px}
+.faces img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:5px solid white;box-shadow:0 8px 22px #141f3130}
+.faces img+img{margin-left:-24px}
+.center{text-align:center}
+.bubble{width:fit-content;max-width:230px;margin-top:12px;padding:11px 16px;border-radius:20px 20px 20px 5px;background:var(--mist);font-size:15.5px;line-height:1.4}
+.bubble.mine{margin-left:auto;border-radius:20px 20px 5px 20px;background:var(--navy);color:white}
+.event img{width:100%;height:270px;object-fit:cover;border-radius:24px}
+.event h3{margin:14px 0 4px;font-size:27px}
+.going{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px;border-radius:18px;background:var(--mist);font-size:15px;font-weight:600}
+.going img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.photo{position:absolute;border-radius:300px 300px 26px 26px;overflow:hidden;background:var(--rule)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;display:flex;align-items:center;gap:14px;padding:13px 22px 13px 13px;border-radius:99px;background:white;box-shadow:0 14px 34px #141f3130;white-space:nowrap}
+.tag img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.tag b{display:block;font-size:22px;letter-spacing:-.025em}
+.tag span{display:block;font-size:15px;color:var(--soft)}
+.map{position:absolute;left:760px;top:70px;width:440px;height:570px;border-radius:220px 220px 30px 30px;overflow:hidden;background:#dfe8f7}
+.map svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.pin{position:absolute;width:86px;height:86px;border-radius:50%;object-fit:cover;border:5px solid white;box-shadow:0 10px 24px #141f3140}
+.plan{position:absolute;left:150px;top:320px;padding:15px 24px;border-radius:99px;background:var(--navy);color:white;font-size:22px;font-weight:700;white-space:nowrap}
+.mark{width:84px;height:82px;color:white}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:30px}
+.end h1{font-size:92px}
+.pill{padding:22px 44px;border-radius:99px;background:white;color:var(--navy);font-size:28px;font-weight:720}
+</style></head><body>
+
+<section class="scene dark" data-from="0" data-to="4.6">
+  <div class="cap" style="width:1100px">
+    <div class="step a">Kaza in your life</div>
+    <h1 class="a">Say you live in Austin.</h1>
+    <h1 class="a" style="color:var(--chalk)">This summer, you’re<br>interning in Chicago.</h1>
+  </div>
+  <div class="note">Sample people, places and events. Kaza hasn’t launched yet.</div>
+</section>
+
+<section class="scene" data-from="4.6" data-to="10.4">
+  <div class="cap"><div class="step a">1</div><h2 class="a">Pick your city</h2><p class="sub a">Tell Kaza where you’re headed and when.</p></div>
+  <div class="phone"><div class="screen"><div class="bar"><span>9:41</span><i></i><b></b></div><div class="app">
+    <h3>Where are you headed?</h3>
+    <div class="chips">
+      <div class="chip" id="chicago">Chicago<i class="tap" id="t-city"></i></div><div class="chip">New York</div>
+      <div class="chip">San Francisco</div><div class="chip">Boston</div>
+      <div class="chip">Austin</div><div class="chip">Seattle</div>
+    </div>
+    <div class="field" id="when"><span>Moving in</span>June 1</div>
+    <div class="field" id="from"><span>Living now in</span>Austin</div>
+    <div class="main">Find my people<i class="tap" id="t-find"></i></div>
+  </div></div></div>
+</section>
+
+<section class="scene" data-from="10.4" data-to="17.4">
+  <div class="cap"><div class="step a">2</div><h2 class="a">Swipe for a<br>roommate</h2><p class="sub a">Everyone on Kaza headed to Chicago, wherever they live now.</p></div>
+  <div class="phone"><div class="screen"><div class="bar"><span>9:41</span><i></i><b></b></div><div class="app">
+    <div class="card"><div class="pic"><img src="../assets/p3.webp" alt=""><div class="who">Noah, 24<small>Denver → Chicago · June 8</small></div></div>
+      <div class="info"><strong>$1,300</strong> / month<br>Cooks on Sundays. Out on Fridays.</div></div>
+    <div class="card" id="card2"><div class="pic"><img src="../assets/p6.webp" alt=""><div class="who">Zoe, 23<small>Austin → Chicago · June 1</small></div></div>
+      <div class="stamp yes" id="yes">Yes</div>
+      <div class="info"><strong>$1,150</strong> / month<br>I’ll make the tiramisu if you make the coffee.</div></div>
+    <div class="card" id="card1"><div class="pic"><img src="../assets/p5.webp" alt=""><div class="who">Theo, 22<small>Atlanta → Chicago · May 18</small></div></div>
+      <div class="stamp no" id="no">Pass</div>
+      <div class="info"><strong>$900</strong> / month<br>Early riser. Quiet weeknights.</div></div>
+    <div class="choices"><div>Pass<i class="tap" id="t-no"></i></div><div>Yes<i class="tap" id="t-yes"></i></div></div>
+  </div></div></div>
+</section>
+
+<section class="scene" data-from="17.4" data-to="23.2">
+  <div class="cap"><div class="step a">3</div><h2 class="a">You both<br>say yes</h2><p class="sub a">Now you can chat. Zoe lives in Austin too.</p></div>
+  <div class="phone"><div class="screen"><div class="bar"><span>9:41</span><i></i><b></b></div><div class="app">
+    <div class="faces" id="faces"><img src="../assets/p2.webp" alt=""><img src="../assets/p6.webp" alt=""></div>
+    <h3 class="center">It’s a match</h3>
+    <div class="bubble" id="b1">Hi! You’re in Austin too?</div>
+    <div class="bubble mine" id="b2">Yes! Want to meet before we move?</div>
+    <div class="bubble" id="b3">There’s a Kaza run on Saturday. Going?</div>
+    <div class="bubble mine" id="b4">See you there.</div>
+  </div></div></div>
+</section>
+
+<section class="scene" data-from="23.2" data-to="29">
+  <div class="cap"><div class="step a">4</div><h2 class="a">Meet before<br>you move</h2><p class="sub a">Go to an event where you live, with people headed to the same city.</p></div>
+  <div class="phone"><div class="screen"><div class="bar"><span>9:41</span><i></i><b></b></div><div class="app event">
+    <img src="../assets/arch-run.webp" alt="">
+    <h3>Saturday run club</h3>
+    <div class="small">Kaza · Austin · 9 am · For people moving to Chicago</div>
+    <div class="going" id="going"><img src="../assets/p6.webp" alt="">Zoe is going too</div>
+    <div class="main" id="join"><span id="join-label">I’m going</span><i class="tap" id="t-join"></i></div>
+  </div></div></div>
+</section>
+
+<section class="scene" data-from="29" data-to="35">
+  <div class="cap"><div class="step a">5</div><h2 class="a">Arrive knowing<br>people</h2><p class="sub a">Kaza and Brand × Kaza events in Chicago help you make more friends, whether or not you need a roommate.</p></div>
+  <div class="photo" style="left:780px;top:60px;width:420px;height:600px"><img id="zoom5" src="../assets/arch-friends.webp" alt=""></div>
+  <div class="tag" id="e1" style="left:690px;top:300px"><img src="../assets/dinner.webp" alt=""><div><b>Dinner for six</b><span>Wicker Park · Brand × Kaza</span></div></div>
+  <div class="tag" id="e2" style="left:880px;top:420px"><img src="../assets/arch-tennis.webp" alt=""><div><b>Very casual tennis</b><span>Lincoln Park · Kaza</span></div></div>
+  <div class="tag" id="e3" style="left:730px;top:540px"><img src="../assets/arch-pilates.webp" alt=""><div><b>Morning pilates</b><span>West Loop · Brand × Kaza</span></div></div>
+</section>
+
+<section class="scene" data-from="35" data-to="40.2">
+  <div class="cap"><div class="step a">Coming soon</div><h2 class="a">Make your<br>own plans</h2><p class="sub a">Invite new friends and old ones, and see each other on the map.</p></div>
+  <div class="map">
+    <svg viewBox="0 0 440 570" preserveAspectRatio="none" stroke="white" stroke-width="14"><path d="M-10 190 450 120M-10 390 450 330M110-10 165 580M315-10 290 580M-10 520 450 490"/></svg>
+    <img class="pin" id="f1" src="../assets/p2.webp" alt="" style="left:80px;top:170px">
+    <img class="pin" id="f2" src="../assets/p6.webp" alt="" style="left:285px;top:235px">
+    <img class="pin" id="f3" src="../assets/p4.webp" alt="" style="left:130px;top:420px">
+    <div class="plan" id="tacos">Tacos, Fri 7 pm</div>
+  </div>
+</section>
+
+<section class="scene dark" data-from="40.2" data-to="44">
+  <div class="end">
+    <svg class="mark a" viewBox="0 0 644 628"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg>
+    <h1 class="a">New city. No strangers.<br><span style="color:var(--chalk)">Join the club.</span></h1>
+    <div class="pill a">Join the waitlist</div>
+  </div>
+</section>
+
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+const $=id=>document.getElementById(id);
+const clamp=v=>Math.max(0,Math.min(1,v));
+const out=v=>1-Math.pow(1-clamp(v),3);
+const inOut=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
+const show=(el,p,dy=24)=>{el.style.opacity=p;el.style.translate='0 '+(1-p)*dy+'px'};
+function tap(id,t,at){const p=clamp((t-at+.25)/.6);const el=$(id);el.style.opacity=p>0&&p<1?Math.sin(p*Math.PI):0;el.style.scale=1.3-.6*p;}
+window.render=t=>{
+  scenes.forEach((s,i)=>{
+    const from=+s.dataset.from,to=+s.dataset.to,local=t-from;
+    s.style.visibility=t>=from&&t<to+.5?'visible':'hidden';
+    s.style.opacity=i===0?1:clamp(local/.45);
+    s.querySelectorAll('.a').forEach((el,k)=>show(el,out((local-.15-(i===0?k*.9:k*.14))/.7)));
+    const phone=s.querySelector('.phone');
+    if(phone)show(phone,out((local-.1)/.8),70);
+  });
+  // 1. pick a city (scene starts 4.6)
+  let s=t-4.6;
+  tap('t-city',s,1.5);$('chicago').classList.toggle('on',s>=1.55);
+  show($('when'),out((s-2.1)/.5),14);show($('from'),out((s-2.6)/.5),14);tap('t-find',s,4.4);
+  // 2. swipe (10.4)
+  s=t-10.4;
+  tap('t-no',s,2.1);
+  const p1=inOut((s-2.2)/.8);
+  $('no').style.opacity=clamp((s-1.7)/.35);
+  $('card1').style.transform='translateX('+(-430*p1)+'px) rotate('+(-16*p1)+'deg)';
+  tap('t-yes',s,4.9);
+  const p2=inOut((s-5)/.9);
+  $('yes').style.opacity=clamp((s-4.4)/.35);
+  $('card2').style.transform='translateX('+(430*p2)+'px) rotate('+(16*p2)+'deg)';
+  // 3. match (17.4)
+  s=t-17.4;
+  $('faces').style.scale=.7+.3*out((s-.5)/.8);
+  ['b1','b2','b3','b4'].forEach((id,k)=>show($(id),out((s-1.3-k*.9)/.4),14));
+  // 4. event (23.2)
+  s=t-23.2;
+  show($('going'),out((s-1.5)/.5),14);tap('t-join',s,3.4);
+  $('join-label').textContent=s>=3.45?'You’re going ✓':'I’m going';
+  // 5. events in the new city (29)
+  s=t-29;
+  $('zoom5').style.scale=1+.07*clamp(s/6);
+  ['e1','e2','e3'].forEach((id,k)=>show($(id),out((s-1-k*.8)/.6),30));
+  // Coming soon (35)
+  s=t-35;
+  ['f1','f2','f3'].forEach((id,k)=>{const p=out((s-.8-k*.4)/.6);$(id).style.opacity=p;$(id).style.scale=.5+.5*p;});
+  show($('tacos'),out((s-2.4)/.6),18);
+};
+window.render(0);
+</script>
+</body></html>

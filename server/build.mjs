@@ -4,7 +4,7 @@ import {extname,join} from 'node:path';
 const output=process.argv[2];
 if(!output) throw Error('Pass an output directory.');
 const types={'.svg':'image/svg+xml','.css':'text/css','.js':'text/javascript','.png':'image/png',
-  '.html':'text/html; charset=utf-8','.woff2':'font/woff2','.webp':'image/webp','.txt':'text/plain'};
+  '.html':'text/html; charset=utf-8','.woff2':'font/woff2','.webp':'image/webp','.mp4':'video/mp4','.txt':'text/plain'};
 const text=path=>readFileSync(path,'utf8');
 const files={};
 function add(path){
