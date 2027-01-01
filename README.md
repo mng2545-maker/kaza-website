@@ -20,7 +20,7 @@ _Last updated: December 31, 2026_
 **Connect Cloudflare (one time, in Michelle’s Cloudflare account, which already holds kazaconnect.com)**
 
 - [x] Setup files on `main`: `wrangler.jsonc`, `package.json`, `server/cloudflare.mjs`, `server/build-cloudflare.mjs`, `server/schema.mjs`. Tested on a local copy of Cloudflare (pages, video, both forms), not yet on the real service.
-- [ ] Storage & Databases, D1, Create database, name `kaza-waitlist`. Copy its Database ID into `wrangler.jsonc` as `"database_id"` and merge. Cloudflare’s automatic build key cannot create the database itself, so do this before connecting.
+- [x] Michelle created the D1 database `kaza-waitlist` (Dec 31). Its Database ID is in `wrangler.jsonc`.
 - [ ] Workers & Pages, Create application, import `kaza-website` from GitHub. Project name `kaza-website`, production branch `main`, build command empty, deploy command `npx wrangler deploy`.
 - [ ] On the `workers.dev` address, run the bear walk, play the video on an iPhone and send one test sign-up.
 - [ ] Copy any existing sign-ups out of the Sites database (ask Mithul).

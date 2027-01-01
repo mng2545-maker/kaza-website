@@ -5,8 +5,8 @@
   "compatibility_date": "2026-12-01",
   "build": {"command": "node server/build-cloudflare.mjs"},
   "assets": {"directory": "./dist", "binding": "ASSETS", "html_handling": "none", "run_worker_first": ["/assets/*.mp4"]},
-  // "database_id" is added once the kaza-waitlist database exists in Cloudflare. It is not a secret.
+  // The kaza-waitlist database in Michelle's Cloudflare account. The ID is not a secret.
   "d1_databases": [
-    {"binding": "DB", "database_name": "kaza-waitlist"}
+    {"binding": "DB", "database_name": "kaza-waitlist", "database_id": "86cedcbf-cc81-43fe-8f0a-aa67c4f49550"}
   ]
 }
