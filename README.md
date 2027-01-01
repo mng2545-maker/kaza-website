@@ -10,7 +10,7 @@ _Last updated: December 31, 2026_
 
 kazaconnect.com is published through Sites from this branch (`stl-2027-preview`). **Pushing or merging on GitHub does not update it.**
 
-**Dec 31: swiping plus events (code ready, not yet published)**
+**Dec 31: swiping plus events (merged into this branch through pull request #6, not yet published)**
 
 - [x] Home headline: "New city. No strangers. Join the club."
 - [x] One zoom on the home page: the navy crest opening. The second zoom through the door is gone.
@@ -33,7 +33,7 @@ kazaconnect.com is published through Sites from this branch (`stl-2027-preview`)
 
 **Publish**
 
-1. Merge the open pull request into `stl-2027-preview`, then pull.
+1. Pull the latest `stl-2027-preview`. Pull request #6 is already merged.
 2. Run `node server/test.mjs`, then `node server/build.mjs /tmp/kaza-output`.
 3. Deploy that output through the existing Chicago Sites project, keeping its project ID and the `"d1":"DB"` binding. There are no new database migrations.
 4. On kazaconnect.com, click "See Kaza in real life" and check the video plays. Then send one test sign-up with your own email.
