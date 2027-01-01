@@ -57,7 +57,7 @@
 <label class="wl-field" for="name">First name<input id="name" maxlength="60" placeholder="Alex" autocomplete="given-name"></label>
 <label class="wl-field" for="email">Email (required)<input id="email" type="email" maxlength="254" placeholder="alex@example.com" required autocomplete="email" aria-describedby="msg"></label>
 <div class="wl-nav"><button type="button" class="wl-back">Back</button><button class="btn" id="send">Join the waitlist</button></div>
-<p class="wl-small">Only your email is required. <a href="#privacy">How we use your information</a></p>
+<p class="wl-small">Only your email is required. By joining, you confirm you’re 18 or older and agree to our <a href="terms.html">Terms</a>. <a href="#privacy">How we use your information</a></p>
 </fieldset>
 <p id="msg" role="status" aria-atomic="true"></p>
 </form>
@@ -76,16 +76,22 @@
 <section class="privacy-help" id="privacy" tabindex="-1" aria-labelledby="privacy-title">
 <div><h2 id="privacy-title">Privacy &amp;<br>accessibility</h2>
 <p>Only the waitlist, proposal and help forms send your answers to Kaza. The app demo runs in your browser. Its matches, messages and RSVPs are fictional.</p>
+<p>Privacy information last updated December 31, 2026.</p>
 <p>Use Tab to move between controls or turn on reduced motion on your device to skip the doorway zoom. If anything gets in your way, you can request help below.</p></div>
 <div class="questions">
 <details><summary>What does Kaza keep?</summary>
 <p>When you join the waitlist, we store your email, interest and signup time, plus your first name and city if you enter them. We use this to plan the launch and email you when Kaza opens.</p>
 <p>For event proposals we keep your email, first name if supplied, the event details you enter (business or group name, city, type, group size, audience, timing and idea) and submission time, to review your proposal and follow up. Please leave out personal details about guests.</p></details>
 <details><summary>Who can see my information?</summary>
-<p>Kaza stores form entries in a private database on our hosting platform. People with authorized database access and our hosting providers can process this information. Your entry does not appear on the website.</p>
-<p>Our hosting providers may process technical information such as IP addresses to deliver and protect the site. This site doesn’t use advertising trackers.</p></details>
+<p>Kaza stores form entries in a private database with Cloudflare, which hosts this site. People Kaza has authorized can read it, and Cloudflare processes it to run the site. Your entry does not appear on the website. We don’t sell your information or share it with advertisers.</p>
+<p>Cloudflare may process technical information such as IP addresses to deliver and protect the site. This site doesn’t use advertising or analytics trackers, and doesn’t follow you across other websites, so it works the same if your browser sends a “Do Not Track” signal.</p></details>
 <details><summary>How can I leave the waitlist?</summary>
-<p>Choose “Remove me from the waitlist” below and enter the email you used. Entries stay on file until removed. Requests need manual review and we may need to verify your email first.</p></details>
+<p>Choose “Remove me from the waitlist” below and enter the email you used. Entries stay on file until removed. Requests need manual review and we may need to verify your email first.</p>
+<p>To see or correct what we hold about you, choose “Ask about my information” below.</p></details>
+<details><summary>Is Kaza for children?</summary>
+<p>No. The waitlist and proposals are for people 18 and older. If someone younger has sent us their details, ask us to remove them.</p></details>
+<details><summary>Will this change?</summary>
+<p>If we change how we handle information, we’ll post it here with a new date.</p></details>
 <details id="help"><summary>Request help or removal</summary>
 <form id="request-help" action="api/request" method="post">
 <label for="topic">What do you need?</label>
@@ -110,7 +116,8 @@
 <a href="join.html" aria-current="page">Join the waitlist</a>
 </nav>
 <a class="to-top" aria-label="Back to top" href="#top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<small><span>Launching 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
+<small><span>Launching 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="terms.html">Terms</a><a href="partners.html#idea">Partner with us</a></small>
+<small>Kaza hasn’t launched yet. Photos show models, and the people, matches and events shown are examples.</small>
 </footer>
 <script src="assets/site.js?v=39"></script>
 <script src="assets/rooms.js?v=46"></script>
