@@ -10,6 +10,8 @@ _Last updated: December 31, 2026_
 
 kazaconnect.com is published through Sites from this branch (`stl-2027-preview`). **Pushing or merging on GitHub does not update it.**
 
+`main` was brought up to date with this branch on December 31, at Michelle’s request, so the repository’s front page shows the current site. Keep making changes here, then merge them into `main`. GitHub Pages builds `main`, but it cannot run the sign-up forms (they show an error there), and it does not update kazaconnect.com. The older New York version is in `main`’s history (commit `1b937be`).
+
 **Dec 31: swiping plus events (merged into this branch through pull request #6, not yet published)**
 
 - [x] Home headline: "New city. No strangers. Join the club."
@@ -50,7 +52,7 @@ The new opening is in `index.html` and `assets/threshold.css`. It is driven by `
 
 [Public preview](https://kaza-stl-2027.codergautam.chatgpt.site/)
 
-The preview still uses the existing URL and branch name `stl-2027-preview` to preserve shared links. Anyone can join the waitlist. Demo data is set in Chicago as an example. Keep changes to this website separate from the native app and GitHub Pages on `main`.
+The preview still uses the existing URL and branch name `stl-2027-preview` to preserve shared links. Anyone can join the waitlist. Demo data is set in Chicago as an example. Keep changes to this website separate from the native app.
 
 Open The app for the video and the "Could we live together?" demo. The Mission page has sample introductions and replies that link to the roommate and event demos. The skyline switch on About also changes each neighborhood’s itinerary. Join fills in a ticket as you answer and stamps it only when the server confirms the signup. The same two modes are in the standalone app tour. People, profiles, matches, reservations and conversations are fictional and clear on reload.
 
@@ -87,6 +89,10 @@ Photos on the app page expand during navigation in supported browsers.
 - [x] Dec 28: separate pages with smooth transitions
 
 
+
+**Not live**
+
+- [ ] Internships page: built on the `internships` branch in the older New York design. It needs an application form that saves what people send.
 
 **Waiting on Michelle**
 
