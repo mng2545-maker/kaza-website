@@ -7,3 +7,5 @@
 .life summary{cursor:pointer;text-align:center;font-weight:600;color:var(--navy);padding:10px 0;list-style-position:inside}
 .life ol{list-style:decimal;padding-left:1.4em}
 .life li{margin-top:8px}
+/* On screens with room, stay at the top so the menu is in view on arrival. */
+@media(min-height:600px){.life{scroll-margin-top:220px}}
