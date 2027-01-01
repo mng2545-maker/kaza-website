@@ -18,11 +18,17 @@
 .flow .real .btn:hover{background:var(--highlight)}
 .flow .real+.flow-end{margin-top:30px}
 
-.walk{position:fixed;inset:0;z-index:1000;background:#141f31;overflow:hidden;cursor:pointer}
-.walk-door{position:absolute;left:50%;top:50%;width:calc(50 * var(--u));height:auto;translate:-50% -50%;overflow:visible}
-.walk-bear{position:absolute;left:0;top:0;width:calc(26 * var(--u));transform-origin:50% 100%}
-.walk-bear svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 calc(1.4 * var(--u)) calc(1.6 * var(--u)) #05091466)}
+/* The walk happens on the page itself; this cover only catches clicks and holds the door. */
+.walk{position:fixed;inset:0;z-index:1000;overflow:hidden;cursor:pointer;touch-action:none}
+.walk-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:1001;pointer-events:none}
+.walk-bear{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform}
+.walk-bear svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 1.5px #141f31) drop-shadow(0 6px 8px #05091480)}
 .walk-bear .arm-r{transform-box:view-box;transform-origin:143px 158px}
-.walk-say{position:absolute;margin:0;padding:8px 20px 12px;border-radius:24px 24px 24px 4px;background:white;color:var(--navy);font:600 clamp(28px,calc(5 * var(--u)),44px)/1 Caveat,cursive;opacity:0;white-space:nowrap;box-shadow:0 10px 30px #0509143d}
-.walk-light{position:absolute;background:white;opacity:0;pointer-events:none}
+.walk-say{position:absolute;margin:0;padding:7px 18px 10px;border-radius:22px 22px 22px 4px;background:white;color:var(--navy);font:600 clamp(26px,3vw,40px)/1 Caveat,cursive;opacity:0;white-space:nowrap;box-shadow:0 10px 30px #0509143d}
+.walk-glow{position:absolute;border-radius:50% 50% 0 0/28% 28% 0 0;background:linear-gradient(#cbdff8,white);box-shadow:0 0 14px 5px #cbdff8b3,0 0 40px 14px #7aa3e066;opacity:0}
+.walk-zoom{position:absolute;overflow:visible;pointer-events:none;visibility:hidden}
+.walk-peek,.walk-window{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;visibility:hidden}
+.walk-peek{background:white}
+.walk-window{background:linear-gradient(#cbdff8,white)}
+.walk.opening :is(.walk-zoom,.walk-peek,.walk-window){visibility:visible}
 .walk-skip{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:2;border:1px solid #ffffff66;border-radius:99px;background:#141f31cc;color:white;font:600 15px/1 var(--font);padding:12px 20px;cursor:pointer}
