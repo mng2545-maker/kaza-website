@@ -1,3 +1,4 @@
+import {profile, avatar, escape} from './demo-answers.js?v=43';
 import {plans, guests, attending, respondToPlan, selectPlan} from './plans.js?v=40';
 
 // Each introduction belongs to one Friday plan. Only the shared RSVP changes
@@ -100,7 +101,7 @@ function drawMap(){
       <div><small>${where(p)}</small><h3>${p.title}</h3></div>
       <button data-details aria-label="View details for ${p.title}">${arrow}</button>
     </div>
-    <div class="ev-prompt"><b>Meet the group</b><span>Tap a photo</span></div>
+    <div class="ev-prompt"><b>Meet the group</b>${profile?.event.plan===p?'<span class="ev-picked">For you</span>':'<span>Tap a photo</span>'}</div>
     ${roster(p)}${action(p)}`;
   sheet.scrollTop=0;
 }
@@ -108,13 +109,14 @@ function eventList(){
   return `<p class="ev-script">Friday in Chicago</p><h3>Where to?</h3>
     <div class="ev-list">${[1,0,2].map(i=>{
       const p=plans[i], id=meeting.get(p.id);
-      return `<button data-choose="${i}">${cover(p)}<span><small>${where(p)}</small><b>${p.title}</b>${id?'Meet '+guests[id].name+' at '+friday[p.id].at:attending(p.id)?'You’re going':'Hosted by '+host(p)}</span>${arrow}</button>`;
+      return `<button data-choose="${i}">${cover(p)}<span><small>${where(p)}</small><b>${p.title}</b>${p===profile?.event.plan?'<em>For you</em> ':''}${id?'Meet '+guests[id].name+' at '+friday[p.id].at:attending(p.id)?'You’re going':'Hosted by '+host(p)}</span>${arrow}</button>`;
     }).join('')}</div>`;
 }
 function details(p){
   const info=friday[p.id];
   return `<div class="ev-cover">${cover(p)}<span>Friday · ${p.time}</span></div>
     <small>${p.place} · ${p.host} event</small><h3>${p.title}</h3>
+    ${p===profile?.event.plan?`<div class="ev-suggestion">${avatar(profile)}<span><b>For ${escape(profile.name)}</b>${profile.event.reason}</span></div>`:''}
     <p>${info.detail}</p>
     <div class="ev-when"><b>Meet ${guests[meeting.get(p.id) || p.guests[0]].name} at ${info.at}</b><br>${info.spot}</div>
     <b>Meet the group</b>${roster(p)}${action(p)}`;
@@ -123,7 +125,8 @@ function conversation(p,id){
   const g=guests[id], info=friday[p.id];
   const [clue,question,reply]=info.people[id];
   const thread=threads.get(threadKey(p,id));
-  const meet='I’m coming solo. Can we walk in together?';
+  const greeting=profile?`Hi ${g.name}, I’m ${escape(profile.name)}. `:'';
+  const meet=greeting+(profile?.intro?escape(profile.intro)+' ':'I’m coming solo. ')+'Can we walk in together?';
   const answer=`Yes! Let’s meet at ${info.at}. ${clue}`;
   const other=meeting.get(p.id);
   const button=other===id?'Remove meetup':other?'Meet '+g.name+' instead':attending(p.id)?'Meet '+g.name:'RSVP & meet '+g.name;
@@ -266,5 +269,15 @@ explore.addEventListener('pointerup',e=>{
   pick((plans.indexOf(current)+(dx<0?1:-1)+plans.length)%plans.length);
 });
 drawMap();
+document.addEventListener('kaza:profile',({detail:{previous}})=>{
+  if(!profile || !previous){
+    threads.clear();
+    meeting.clear();
+    for(const plan of plans)if(attending(plan.id))respondToPlan(plan.id,false);
+  }
+  const wanted=profile?.event.plan || plans[0];
+  if(wanted===current)show('map');
+  else selectPlan(wanted.id);
+});
 const linkedPlan=new URLSearchParams(location.search).get('event');
 if(linkedPlan)selectPlan(linkedPlan);

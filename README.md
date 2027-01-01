@@ -6,7 +6,7 @@ The company website for Kaza: swipe to find a roommate where you are moving, the
 
 **Read this before every change and again before you finish, and update it each time.** Pull the latest version first, because someone else may be editing too.
 
-_Last updated: December 31, 2026_
+_Last updated: January 1, 2027_
 
 **How the site goes live:** from GitHub, not from an AI tool. `main` is the website. Anyone, including an AI assistant, may write code, preview it and update GitHub. Publishing is Cloudflare’s job: once it is connected (checklist below), every merge into `main` goes live by itself.
 
@@ -17,6 +17,12 @@ _Last updated: December 31, 2026_
 - Sites and `stl-2027-preview` no longer affect kazaconnect.com.
 - GitHub Pages also builds `main`, but it cannot run the sign-up forms and does not serve the domain.
 - The older New York version is in `main`’s history (commit `1b937be`).
+
+**Profile setup demo**
+
+Open `app.html#profile` or tap the bear in the expanded demo. Quick setup and chat both support roommates plus events or events only. A draft can be closed and resumed. Use my demo profile applies it to both demos. Starting over or reloading clears the sample profile. No account is created and no profile data goes to the waitlist.
+
+For a sample run pick tennis at 5 pm, August, $1,200, remote work, midnight, next-day dishes and frequent visitors. Compare with Kai and open the tennis pin. Change the time to 7 pm and check the dinner suggestion. Switching to events only hides the home answers and skips roommate suggestions. Job and school stay private in the draft. The real waitlist and partner proposal are separate.
 
 **Still open after the switch**
 

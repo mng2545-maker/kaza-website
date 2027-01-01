@@ -1,3 +1,4 @@
+import {profile as member, questions, escape, avatar} from './demo-answers.js?v=43';
 import {plans,selectPlan} from './plans.js?v=40';
 // Fictional, local-only profiles. No addresses, social accounts or messages leave the demo.
 const screen = document.querySelector('.phone .matching');
@@ -39,9 +40,8 @@ const people = [
     chat:'Do you have room for a record player?', replies:['There’s space in the living room.', 'Let’s measure first.']
   }
 ];
-const habits = [['Work','work'],['Bedtime','bedtime'],['Dishes','dishes'],['Guests','guests'],['Budget','budget']];
+const habits = [['Work','work'],['Bedtime','bedtime'],['Dishes','dishes'],['Guests','guests'],['Budget','budget'],['Move','move']];
 const situations = ['A guest stays five nights in a row.', 'Someone else’s dishes sit for three days.', 'Friends are over at midnight before an early shift.'];
-const questions = {music:'How do you feel about music in the kitchen?', chores:'What’s the one chore you’d happily trade?'};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let you = sample, index = 0, matched = false, answer = '', message = '', drag;
 const past = [];
@@ -91,10 +91,10 @@ function profile(p) {
   const matchLine = overlap.length ? overlap.join(' · ') : 'Discuss rent and routines';
   if (comparison) return `
     <div class="rm-compare">
-      <div class="rm-person">${photo(p.image)}<h3>You &amp; ${p.name}</h3></div>
+      <div class="rm-person">${member?.home?avatar(member):''}${photo(p.image)}<h3>${member?.home?escape(member.name):'You'} &amp; ${p.name}</h3></div>
       <p class="rm-fit"><b>What lines up</b> ${matchLine}</p>
-      <table aria-label="Living habits"><thead><tr><th scope="col">Topic</th><th scope="col">You</th><th scope="col">${p.name}</th></tr></thead>
-      <tbody>${habits.map(([label,key], i) => `<tr><th scope="row">${label}</th><td data-self="${key}"></td><td>${p.habits[i]}</td></tr>`).join('')}</tbody></table>
+      <table aria-label="Living habits"><thead><tr><th scope="col">Topic</th><th scope="col">${member?.home?escape(member.name):'You'}</th><th scope="col">${p.name}</th></tr></thead>
+      <tbody>${habits.map(([label,key], i) => `<tr><th scope="row">${label}</th><td data-self="${key}"></td><td>${p.habits[i] || p.move}</td></tr>`).join('')}</tbody></table>
       <div class="rm-bio">
         <h4>Worth asking</h4><p>${you.guests!==p.habits[3]?'How much notice do you like before friends come over?':you.bedtime!==p.habits[1]?'What time should we keep the apartment quiet?':'How would we split the cost of groceries?'}</p>
         <h4>What would you do?</h4>
@@ -199,7 +199,7 @@ function connection(p) {
   return `<div class="rm-note rm-intro">
     <div class="rm-avatar">${photo(p.image)}<svg viewBox="0 0 48 44" aria-hidden="true"><path pathLength="1" d="M5 25Q10 12 9 4M14 30Q24 16 34 12M21 39Q32 34 43 36"/></svg></div>
     <h3>You both said yes!</h3>
-    <small>${p.name} has a question for you.</small>
+    <small>${member?.home?escape(member.name)+', ':''}${p.name} has a question for you.</small>
     <div class="rm-message">${personal}
       <p class="rm-ask">${p.ask}</p>
       ${exchange && !exchange.reply ? '' : p.answers.map((text,i) => button('answer'+i,text)).join('')}
@@ -228,8 +228,8 @@ function draw(focus = true) {
   const browsing = you && p && !matched && !inbox && !comparison;
   let body, actions;
   if (!you) {
-    body = '<div class="rm-note"><h3>Roommates is off</h3><p>Living habits are hidden. Try this with a fictional profile instead.</p></div>';
-    actions = button('sample','Try sample profile','rm-primary');
+    body = '<div class="rm-note"><h3>Roommates is off</h3><p>You picked events only. Add your home routine to start comparing profiles.</p></div>';
+    actions = button('enable','Set up roommates','rm-primary');
   } else if (inbox) {
     body = listChats();
     actions = button('resume','Back to profiles','rm-primary');
@@ -318,8 +318,8 @@ screen.addEventListener('click', event => {
     target?.focus({preventScroll:true});
     return;
   }
-  if(action==='sample') you=sample;
-  if(action==='reset'||action==='sample'){reset();screen.firstElementChild.focus();return;}
+  if(action==='enable')return document.dispatchEvent(new Event('kaza:enable-home'));
+  if(action==='reset'){reset();screen.firstElementChild.focus();return;}
   if(action==='accept'||action==='pass')return decide(action==='accept');
   if(action==='compare'||action==='back') comparison=action==='compare';
   if(action==='inbox'||action==='go-inbox'||action==='resume'){
@@ -346,9 +346,27 @@ screen.addEventListener('click', event => {
 });
 
 document.addEventListener('kaza:profile', event => {
-  you = event.detail;
-  reset();
+  const {previous}=event.detail;
+  const next=member ? member.home : sample;
+  const same=previous && member && JSON.stringify(you)===JSON.stringify(next);
+  you=next;
+  if(same)draw(false);
+  else reset();
 });
+
+// The profile finish screen shows the same result as the deck, even on ties.
+export function firstRoommate(){
+  if(!you)return null;
+  const top=people[0];
+  const [work,bedtime,dishes,,budget]=top.habits;
+  let note='Compare your routines';
+  if(you.move===top.move.split(' ')[0])note=`You’re both moving in ${you.move}.`;
+  if(you.budget===budget)note=`You both budgeted ${budget} a month.`;
+  if(you.dishes===dishes)note=({ 'Same night':'You both do the dishes before bed.', 'Right away':'Neither of you leaves dishes in the sink.', 'Next day':'You both leave the dishes for tomorrow.' })[dishes];
+  if(you.bedtime===bedtime)note=`You both turn in at ${bedtime.toLowerCase()}.`;
+  if(work==='Remote' && you.work===work)note='You both work from home.';
+  return {name:top.name,image:top.image,note,started:index>0 || matched || inbox};
+}
 
 // Leave vertical movement to native scrolling. Capture only intentional side swipes.
 screen.addEventListener('pointerdown', event => {
