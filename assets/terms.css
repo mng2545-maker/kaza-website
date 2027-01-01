@@ -1,0 +1,7 @@
+/* The terms page: one readable column. */
+.terms{max-width:calc(700px + 2 * var(--pad));margin:0 auto;padding:clamp(40px,7vw,96px) var(--pad) clamp(72px,9vw,128px)}
+.terms h1{font-size:clamp(42px,6vw,72px)}
+.terms h2{margin:40px 0 8px;font-size:clamp(22px,2vw,26px);letter-spacing:-.02em;line-height:1.25}
+.terms p{text-wrap:pretty}
+.terms .terms-date{margin-top:14px;color:var(--soft)}
+.terms a{text-underline-offset:4px}
