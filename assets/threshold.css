@@ -21,7 +21,7 @@ body.home .entry:focus-visible{box-shadow:none;outline:none}
   .home .entry.pinned{height:100svh}
   .entry.pinned .entry-panel{
     position:fixed;inset:0;height:100dvh;
-    background:var(--cover) url(roof.webp) center/cover no-repeat
+    background:var(--cover)
   }
   .entry.pinned.through{visibility:hidden;pointer-events:none}
 }
@@ -29,7 +29,6 @@ body.home .entry:focus-visible{box-shadow:none;outline:none}
 /* Keep the complete 644 × 628 mark. Its 200-unit opening is the camera path. */
 .journey{
   overflow-anchor:none;isolation:isolate;background:white;
-  --travel:118svh;
   --frame:max(100svh,660px);
   position:relative;
 }
@@ -71,7 +70,7 @@ body.home .entry:focus-visible{box-shadow:none;outline:none}
   @keyframes beckon{0%,62%,100%{translate:none}75%{translate:0 5px}}
 }
 @media(max-width:800px){
-  .journey{--frame:max(100svh,720px);--travel:103svh}
+  .journey{--frame:max(100svh,720px)}
   .lobby .hangout{--axis:50%;--line:54%;--span:min(78vw,max(270px,41svh))}
   .lobby .spill{height:28%}
 }
@@ -115,21 +114,10 @@ body.home .entry:focus-visible{box-shadow:none;outline:none}
   .home-app .studio>small{margin-top:22px}
   .home-app .studio{padding-top:7px}
 }
-#inside{display:block;position:absolute;top:var(--frame);left:0;width:1px;height:1px;pointer-events:none;outline:0}
-/* Pinning is optional. The initial state is a plain sequence for reduced motion. */
-@media(prefers-reduced-motion:no-preference){
-  .travelling .lobby{
-    position:sticky;top:0;height:max(100lvh,var(--frame));overflow:clip;
-    margin-bottom:calc(var(--travel) - max(100lvh,var(--frame)))
-  }
-  .travelling .lobby[inert]{pointer-events:none}
-  .travelling .architecture,.travelling .hangout{overflow:visible}
-  .travelling #inside{top:var(--travel);bottom:auto}
-}
-
+#inside{display:block;height:0;outline:0}
 /* Short landscape screens keep the threshold beside the headline. */
 @media(max-height:519px) and (min-width:540px){
-  .journey{--frame:max(100svh,320px);--travel:125svh}
+  .journey{--frame:max(100svh,320px)}
   .home .lobby header.pad{padding-block:5px}
   .lobby .hangout{--axis:74%;--line:80%;--span:min(32vw,60svh);padding:0}
   .lobby .welcome{position:absolute;inset:24% auto auto var(--gutter);text-align:left;padding:0;margin:0}
