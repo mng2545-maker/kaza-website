@@ -42,17 +42,6 @@
 .match-faces img+img{margin-left:-20px}
 .match p{font-size:clamp(16px,1.2vw,19px);line-height:1.5;color:var(--soft);text-wrap:pretty}
 
-/* The way into the video on the app page. */
-.life-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);max-width:1080px;margin:clamp(44px,5vw,76px) auto 0;padding:clamp(18px,2.4vw,34px);border-radius:32px;background:var(--navy);color:var(--white);text-decoration:none}
-.life-shot{position:relative;display:block;border-radius:18px;overflow:hidden}
-.life-shot img{display:block;width:100%;height:auto}
-.life-shot i{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:var(--white)}
-.life-shot i:after{content:"";position:absolute;left:25px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent var(--navy)}
-.life-card strong{display:block;font:700 clamp(26px,2.5vw,40px)/1.1 var(--display);letter-spacing:-.045em;text-wrap:balance}
-.life-card small{display:block;margin:12px 0 22px;font-size:16px;line-height:1.5;color:var(--ice)}
-.life-card .btn{background:var(--white);color:var(--navy);gap:12px}
-.life-card:hover .btn{background:var(--ice)}
-
 .flow-end{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:center;align-items:center;margin-top:clamp(36px,4vw,60px)}
 .flow .flow-end .btn{padding:0 28px;min-height:56px}
 .flow-end .go{color:var(--navy)}
@@ -67,7 +56,6 @@
   .flow-map .flow-soon-tag{display:block}
   .flow-friends{width:150px}
   .match{flex-direction:column;text-align:center;max-width:620px}
-  .life-card{grid-template-columns:minmax(0,1fr);max-width:620px;text-align:center}
   .flow-map{max-width:620px;margin:44px auto 0}
   .flow-link{height:46px}
   .flow-link .wide{display:none}.flow-link .tall{display:block}

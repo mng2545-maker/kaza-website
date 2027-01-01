@@ -14,8 +14,9 @@ kazaconnect.com is published through Sites from this branch (`stl-2027-preview`)
 
 - [x] Home headline: "New city. No strangers. Join the club."
 - [x] One zoom on the home page: the navy crest opening. The second zoom through the door is gone.
-- [x] The home page is short: the headline with a short "What is Kaza?", "How Kaza works" on white, and a button to the video. The door picture is off the home page.
-- [x] "See how Kaza works in your life" opens the app page (`app.html#life`) and plays a 44-second video with no sound: one sample move from Austin to Chicago. The app page starts with the video, then the "Could we live together?" demo.
+- [x] The home page is short: the headline with a short "What is Kaza?" and "How Kaza works" on white. No video is shown there. The door picture is off the home page.
+- [x] "Home" is in the top menu on every page. It opens `index.html#home`, the headline screen, without the logo cover.
+- [x] "See Kaza in real life" (on the first screen and under How Kaza works) sends out a little blue bear: he waves "follow me", walks through the door in the Kaza mark, and the app page opens and plays a 44-second video with no sound (one sample move from Austin to Chicago). Skip, Escape or a click jumps ahead. With reduced motion, or without scripts, the button is a plain link. The app page starts with the video, then the "Could we live together?" demo.
 - [x] Friday in Chicago, the guest list and the Saturday city guide moved to the Events page. The second copy of the demo and the map on the home page were removed.
 - [x] The "Join the club. We're launching in 2027" block at the bottom of the home page was removed.
 - [ ] Before or right after publishing, play the video on an iPhone. Safari only plays it if the host can send part of a file. `server/worker.mjs` does this; it has not been tried on the real hosting.
@@ -74,7 +75,7 @@ The Join and proposal pages send only the form fields to the same-origin `POST /
 
 Every footer links to `join.html#privacy`. The private `requests` table receives email, topic and time via `POST /api/request`. Assign an owner to check it regularly. These are requests for human follow-up, with no automatic email, unsubscribe or deletion. Verify control of the address before disclosing data or removing someone. Document the outcome privately. Treat all form values as untrusted text when exporting, especially in spreadsheets.
 
-Before each release, check all eight pages at narrow phone and desktop widths. Tab through the opening and the home page in both directions. Check Escape in the menu and invitation, the video, the event map, both profile paths and form errors. Repeat with reduced motion, large text and screen readers. Use isolated test data for the forms. Automated checks alone cannot establish WCAG conformance.
+Before each release, check all eight pages at narrow phone and desktop widths. Tab through the opening and the home page in both directions. Check Escape in the menu and invitation, the bear walk and its Skip button, Back after it, the video, the event map, both profile paths and form errors. Repeat with reduced motion, large text and screen readers. Use isolated test data for the forms. Automated checks alone cannot establish WCAG conformance.
 
 Run `node server/test.mjs` with Node 24 for local in-memory storage tests. Run `node server/build.mjs /tmp/kaza-output` for a standalone Worker and ordered SQL migrations. Deploy with Sites using a Worker manifest with the same project ID and `"d1":"DB"`. Keep applied migrations intact. A static HTML server can display the eight pages but cannot collect signups. Both forms report an error if storage is unavailable.
 
@@ -125,6 +126,7 @@ From the website directory run `python3 -m http.server 3000 --bind 127.0.0.1` an
 - `assets/studio.js` supplies the interactive phone on the app page.
 - `assets/saturday.css` and `assets/saturday.js` handle the city guide on the Events page. Its drawings are `morning.svg` and `block.svg`.
 - `assets/kaza-life.mp4` and `assets/kaza-life-poster.webp` are the video and its cover picture; `assets/life.css` and `assets/life.js` place it on the app page. To change the video, edit `video/kaza-life.html`, then run `python3 video/render.py` (needs Playwright, ffmpeg and Pillow). The `video/` folder is not part of the website. If the words or scenes change, update the written version under the video in `app.html`.
+- `assets/bear.js` and `assets/bear.css` draw the blue bear and run his walk from the home page to the app page. He is drawn in the script, so there is no picture file. Any link with the class `see-life` starts the walk.
 - `assets/site.js`: mobile navigation and scroll effects.
 - `assets/waitlist.js` and `assets/waitlist.css` run the step-by-step waitlist and the help form on `join.html`. `assets/propose.js` and `assets/propose.css` run the proposal builder.
 - `assets/rooms.css` and `assets/rooms.js` provide the cross-page doorway transition, product tour and partner links. The transition uses `assets/door-mark.svg` in browsers with cross-document View Transitions enabled. Reduced motion uses ordinary page navigation.

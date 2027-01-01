@@ -1,0 +1,28 @@
+/* "See Kaza in real life": the buttons and the bear who leads the way. */
+.hello .btn.see-life{background:transparent;color:white;box-shadow:inset 0 0 0 1.5px #ffffff8c;padding-left:16px;gap:10px}
+.hello .btn.see-life:hover{background:#ffffff1a}
+.see-life [data-bear-face]{display:inline-block;width:30px;line-height:0;transition:rotate .25s}
+.see-life:hover [data-bear-face]{rotate:-12deg}
+[data-bear-face] svg{display:block;width:100%;height:auto}
+
+/* At the end of How Kaza works, the bear peeks over the button. */
+.real{margin-top:clamp(48px,5vw,84px);text-align:center}
+.real h3{margin-bottom:18px}
+.real-peek{position:relative;display:inline-block;padding-top:52px}
+.real-peek>[data-bear-face]{position:absolute;left:50%;top:0;width:86px;translate:-50% 0;transition:top .3s var(--ease,ease)}
+.real-peek:hover>[data-bear-face]{top:-8px}
+.real-peek i{position:absolute;top:44px;z-index:2;width:22px;height:18px;border-radius:50%;background:#86ace6;pointer-events:none}
+.real-peek i:first-of-type{left:calc(50% - 46px)}
+.real-peek i:last-of-type{right:calc(50% - 46px)}
+.flow .real .btn{position:relative;z-index:1;background:var(--ice);color:var(--navy);padding:0 34px;min-height:62px;font-size:18px}
+.flow .real .btn:hover{background:var(--highlight)}
+.flow .real+.flow-end{margin-top:30px}
+
+.walk{position:fixed;inset:0;z-index:1000;background:#141f31;overflow:hidden;cursor:pointer}
+.walk-door{position:absolute;left:50%;top:50%;width:calc(50 * var(--u));height:auto;translate:-50% -50%;overflow:visible}
+.walk-bear{position:absolute;left:0;top:0;width:calc(26 * var(--u));transform-origin:50% 100%}
+.walk-bear svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 calc(1.4 * var(--u)) calc(1.6 * var(--u)) #05091466)}
+.walk-bear .arm-r{transform-box:view-box;transform-origin:143px 158px}
+.walk-say{position:absolute;margin:0;padding:8px 20px 12px;border-radius:24px 24px 24px 4px;background:white;color:var(--navy);font:600 clamp(28px,calc(5 * var(--u)),44px)/1 Caveat,cursive;opacity:0;white-space:nowrap;box-shadow:0 10px 30px #0509143d}
+.walk-light{position:absolute;background:white;opacity:0;pointer-events:none}
+.walk-skip{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:2;border:1px solid #ffffff66;border-radius:99px;background:#141f31cc;color:white;font:600 15px/1 var(--font);padding:12px 20px;cursor:pointer}

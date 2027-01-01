@@ -15,8 +15,9 @@
 <link rel="stylesheet" href="assets/threshold.css?v=42">
 <script src="assets/boot.js?v=30"></script>
 <link rel="stylesheet" href="assets/access.css?v=33">
-<link rel="stylesheet" href="assets/flow.css?v=46">
+<link rel="stylesheet" href="assets/flow.css?v=47">
 <link rel="stylesheet" href="assets/intro.css?v=44">
+<link rel="stylesheet" href="assets/bear.css?v=1">
 </head><body class="home">
 <a class="skip-link" href="#content">Skip to content</a>
 
@@ -41,6 +42,7 @@
 <header class="pad">
 <a class="logo" href="index.html" aria-label="Kaza home"><svg viewBox="0 0 644 628" aria-hidden="true"><path fill="currentColor" d="M0 0H312V177Q222 194 222 290V628C76 552 0 472 0 348ZM332 0H644V348C644 472 568 552 422 628V290Q422 194 332 177Z"/></svg><i></i></a>
 <nav aria-label="Main">
+<a href="#home" aria-current="page">Home</a>
 <a href="app.html">The app</a>
 <a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
@@ -49,7 +51,7 @@
 </nav>
 <a class="btn header-cta" href="join.html">Join the waitlist <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <details class="menu"><summary>Menu</summary><div>
-<a href="index.html" aria-current="page">Home</a>
+<a href="#home" aria-current="page">Home</a>
 <a href="app.html">The app</a>
 <a href="events.html">Events</a>
 <a href="mission.html">Our mission</a>
@@ -69,6 +71,7 @@
 </div>
 <div class="hello-actions">
   <a class="btn" href="join.html">Join the waitlist</a>
+  <a class="btn see-life" href="app.html#life"><span data-bear-face aria-hidden="true"></span>See Kaza in real life</a>
   <a class="hello-more" href="#how">How Kaza works &darr;</a>
 </div>
 </section>
@@ -137,12 +140,13 @@
       <p>Matched with a roommate who lives in your area? If you’re both going to the same event, that’s your chance to meet in real life, at a time that already works for you both.</p>
     </div>
   </div>
-  <a class="life-card" href="app.html#life">
-    <span class="life-shot"><img src="assets/kaza-life-poster.webp" alt="" width="1280" height="720" loading="lazy"><i aria-hidden="true"></i></span>
-    <span><strong>See how Kaza works in your life</strong>
-    <small>A 44-second video of one move, from picking a city to making friends there.</small>
-    <span class="btn">Watch the video</span></span>
-  </a>
+  <div class="real">
+    <h3>Want to see it in real life?</h3>
+    <div class="real-peek">
+      <span data-bear-face aria-hidden="true"></span><i aria-hidden="true"></i>
+      <a class="btn see-life" href="app.html#life">See Kaza in real life</a><i aria-hidden="true"></i>
+    </div>
+  </div>
   <div class="flow-end">
     <a class="btn" href="join.html">Join the waitlist</a>
     <a class="go" href="join.html?want=plans">Sign up just for events</a>
@@ -164,5 +168,6 @@
 <small><span>Launching 2027</span><a href="join.html#privacy">Privacy &amp; accessibility</a><a href="partners.html#idea">Partner with us</a></small>
 </footer>
 <script src="assets/site.js?v=39"></script>
+<script type="module" src="assets/bear.js?v=1"></script>
 <script type="module" src="assets/threshold.js?v=41"></script>
 </body></html>
